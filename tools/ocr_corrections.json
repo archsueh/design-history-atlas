@@ -1,0 +1,429 @@
+{
+  "version": 1,
+  "note": "构建层 OCR 校正规则；只影响私有预览，不回写原始 JSONL。context 用于区分同形误识，sources 为公开核验资料。",
+  "rules": [
+    {
+      "pattern": "彩陶；黑隆",
+      "replacement": "彩陶；黑陶",
+      "confidence": "high",
+      "reason": "下一句为黑陶工艺，黑隆应为黑陶。",
+      "sources": []
+    },
+    {
+      "pattern": "鼎、壶、钠、樽、孟、尼",
+      "replacement": "鼎、壶、钫、樽、盂、卮",
+      "confidence": "medium",
+      "reason": "汉代漆器常见器类为鼎、壶、钫、樽、盂、卮。",
+      "sources": [
+        "https://m.baike.com/wiki/%E7%A7%A6%E6%B1%89%E9%81%97%E7%89%A9/1548526",
+        "http://www.jzmsm.org/news-362.html?page=4"
+      ]
+    },
+    {
+      "pattern": "黄大成：《卷漆录》",
+      "replacement": "黄成（号大成）：《髹饰录》",
+      "confidence": "high",
+      "reason": "明代漆工黄成，号大成，著《髹饰录》。",
+      "sources": [
+        "http://culture.people.com.cn/n/2013/0610/c172318-21807761.html",
+        "https://www.dpm.org.cn/Uploads/pdf/1546/T00001_00.pdf"
+      ]
+    },
+    {
+      "pattern": "夹频；蜡[.．]；绞绩",
+      "replacement": "夹缬；蜡缬；绞缬",
+      "confidence": "high",
+      "reason": "唐代印染工艺常见夹缬、蜡缬、绞缬。",
+      "sources": [
+        "https://epaper.gmw.cn/wzb/html/2019-06/01/nw.D110000wzb_20190601_2-06.htm",
+        "https://www.sxlib.org.cn/dfzy/sczl/slgs_1/cbyydsczl/201808/t20180806_928514.html"
+      ]
+    },
+    {
+      "pattern": "兵马桶",
+      "replacement": "兵马俑",
+      "confidence": "high",
+      "reason": "秦始皇陵兵马俑。",
+      "sources": []
+    },
+    {
+      "pattern": "陶桶",
+      "replacement": "陶俑",
+      "confidence": "high",
+      "reason": "上下文指兵马俑陶俑。",
+      "sources": []
+    },
+    {
+      "pattern": "秦桶",
+      "replacement": "秦俑",
+      "confidence": "high",
+      "reason": "上下文指秦代陶俑。",
+      "sources": []
+    },
+    {
+      "pattern": "碟漆",
+      "replacement": "漆器",
+      "confidence": "medium",
+      "reason": "汉代漆器上下文。",
+      "sources": []
+    },
+    {
+      "pattern": "品自甚多",
+      "replacement": "品种甚多",
+      "confidence": "high",
+      "reason": "常见搭配。",
+      "sources": []
+    },
+    {
+      "pattern": "查、盒",
+      "replacement": "奁、盒",
+      "confidence": "medium",
+      "reason": "奁为古代盛放梳妝用品的器具。",
+      "sources": [
+        "http://www.jzmsm.org/news-362.html?page=4"
+      ]
+    },
+    {
+      "pattern": "漆钠",
+      "replacement": "漆钫",
+      "confidence": "medium",
+      "reason": "钫为汉代常见方壶类器型。",
+      "sources": [
+        "https://m.baike.com/wiki/%E7%A7%A6%E6%B1%89%E9%81%97%E7%89%A9/1548526"
+      ]
+    },
+    {
+      "pattern": "未胎",
+      "replacement": "木胎",
+      "confidence": "medium",
+      "reason": "汉代漆器胎质常见木胎。",
+      "sources": []
+    },
+    {
+      "pattern": "猪色",
+      "replacement": "赭色",
+      "confidence": "high",
+      "reason": "颜色词 OCR 错误。",
+      "sources": []
+    },
+    {
+      "pattern": "雪宦绣谱",
+      "replacement": "雪宧绣谱",
+      "confidence": "high",
+      "reason": "沈寿口述、张謇整理的绣谱，题名多作《雪宧绣谱》；部分档案网页亦写作“雪宦”。",
+      "sources": [
+        "http://www.js.xinhuanet.com/20230829/5fb3a244d1c04626ac25bb9cdb98e4d3/c.html",
+        "https://wglj.nantong.gov.cn/ntswgxj/whhd/content/73ed3383-b534-4fda-bf47-f53178b288f1.html"
+      ]
+    },
+    {
+      "pattern": "桑饰录|卷漆录",
+      "replacement": "髹饰录",
+      "confidence": "high",
+      "reason": "明代漆艺专著名称。",
+      "sources": [
+        "http://culture.people.com.cn/n/2013/0610/c172318-21807761.html"
+      ]
+    },
+    {
+      "pattern": "歇砚",
+      "replacement": "歙砚",
+      "confidence": "medium",
+      "reason": "与端砚等并列时，应为四大名砚之一歙砚。",
+      "sources": [
+        "https://www.ihchina.cn/art/detail/id/19606.html"
+      ]
+    },
+    {
+      "pattern": "临兆",
+      "replacement": "临洮",
+      "confidence": "high",
+      "reason": "马家窑文化发现于甘肃临洮。",
+      "sources": [
+        "http://lintao.gov.cn/col/col322/",
+        "http://wwj.gansu.gov.cn/wwj/c105438/202606/174347566.shtml"
+      ]
+    },
+    {
+      "pattern": "跳河(?=、大夏河)",
+      "replacement": "洮河",
+      "confidence": "high",
+      "reason": "马家窑文化分布于洮河、大夏河、湟水流域。",
+      "sources": [
+        "http://majiayao.com/htmm/202111/29_7019.htm"
+      ]
+    },
+    {
+      "pattern": "马踏凶奴",
+      "replacement": "马踏匈奴",
+      "confidence": "high",
+      "reason": "霍去病墓石刻名称。",
+      "sources": []
+    },
+    {
+      "pattern": "螺铂",
+      "replacement": "螺钿",
+      "confidence": "high",
+      "reason": "镶嵌工艺名。",
+      "sources": []
+    },
+    {
+      "pattern": "塘瓷",
+      "replacement": "搪瓷",
+      "confidence": "high",
+      "reason": "常见工艺材料词。",
+      "sources": []
+    },
+    {
+      "pattern": "治炼",
+      "replacement": "冶炼",
+      "confidence": "high",
+      "reason": "冶金术语。",
+      "sources": []
+    },
+    {
+      "pattern": "升辟|开劈",
+      "replacement": "开辟",
+      "confidence": "high",
+      "reason": "常见 OCR 形近错误。",
+      "sources": []
+    },
+    {
+      "pattern": "追潮",
+      "replacement": "追溯",
+      "confidence": "high",
+      "reason": "常见 OCR 形近错误。",
+      "sources": []
+    },
+    {
+      "pattern": "半官司方",
+      "replacement": "半官方",
+      "confidence": "high",
+      "reason": "常见词语。",
+      "sources": []
+    },
+    {
+      "pattern": "锦底开光",
+      "replacement": "锦地开光",
+      "confidence": "medium",
+      "reason": "装饰纹样术语。",
+      "sources": []
+    },
+    {
+      "pattern": "雕朔",
+      "replacement": "雕塑",
+      "confidence": "high",
+      "reason": "形近错误。",
+      "sources": []
+    },
+    {
+      "pattern": "陶磁",
+      "replacement": "陶瓷",
+      "confidence": "high",
+      "reason": "形近错误。",
+      "sources": []
+    },
+    {
+      "pattern": "青华(?=瓷)",
+      "replacement": "青花",
+      "confidence": "high",
+      "reason": "陶瓷术语。",
+      "sources": []
+    },
+    {
+      "pattern": "斗采",
+      "replacement": "斗彩",
+      "confidence": "high",
+      "reason": "陶瓷术语。",
+      "sources": []
+    },
+    {
+      "pattern": "粉采",
+      "replacement": "粉彩",
+      "confidence": "high",
+      "reason": "陶瓷术语。",
+      "sources": []
+    },
+    {
+      "pattern": "景太蓝",
+      "replacement": "景泰蓝",
+      "confidence": "high",
+      "reason": "金属工艺名。",
+      "sources": []
+    },
+    {
+      "pattern": "珐郎",
+      "replacement": "珐琅",
+      "confidence": "high",
+      "reason": "工艺名词。",
+      "sources": []
+    },
+    {
+      "pattern": "(?<!珐)琅彩",
+      "replacement": "珐琅彩",
+      "confidence": "medium",
+      "reason": "陶瓷术语，OCR 常缺“珐”字。",
+      "sources": []
+    },
+    {
+      "pattern": "掐丝琅(?!珐)",
+      "replacement": "掐丝珐琅",
+      "confidence": "medium",
+      "reason": "景泰蓝正式工艺名。",
+      "sources": []
+    },
+    {
+      "pattern": "县耀五[宸宏]|县曜五宏",
+      "replacement": "昙曜五窟",
+      "confidence": "high",
+      "reason": "云冈石窟昙曜五窟。",
+      "sources": []
+    },
+    {
+      "pattern": "沙门统县曜",
+      "replacement": "沙门统昙曜",
+      "confidence": "high",
+      "reason": "北魏僧官昙曜。",
+      "sources": []
+    },
+    {
+      "pattern": "县耀",
+      "replacement": "昙曜",
+      "confidence": "medium",
+      "reason": "云冈石窟相关人名。",
+      "sources": []
+    },
+    {
+      "pattern": "莫高[篇宸雀]",
+      "replacement": "莫高窟",
+      "confidence": "high",
+      "reason": "敦煌莫高窟。",
+      "sources": []
+    },
+    {
+      "pattern": "云岗(?:古[篇宸]|石[篇宸管震])",
+      "replacement": "云冈石窟",
+      "confidence": "high",
+      "reason": "云冈石窟。",
+      "sources": []
+    },
+    {
+      "pattern": "龙门石[篇宸震鲨]",
+      "replacement": "龙门石窟",
+      "confidence": "high",
+      "reason": "龙门石窟。",
+      "sources": []
+    },
+    {
+      "pattern": "石[宸篇震管鲨]",
+      "replacement": "石窟",
+      "confidence": "medium",
+      "reason": "石窟上下文的系统性 OCR 误识。",
+      "sources": []
+    },
+    {
+      "pattern": "右篇(?=艺术|是|有|中)",
+      "replacement": "石窟",
+      "confidence": "medium",
+      "reason": "石窟艺术/一处石窟等上下文。",
+      "sources": []
+    },
+    {
+      "pattern": "洞篇",
+      "replacement": "洞窟",
+      "confidence": "high",
+      "reason": "莫高窟洞窟。",
+      "sources": []
+    },
+    {
+      "pattern": "开菌",
+      "replacement": "开凿",
+      "confidence": "high",
+      "reason": "石窟开凿。",
+      "sources": []
+    },
+    {
+      "pattern": "开南(?=\\d+所)",
+      "replacement": "开凿",
+      "confidence": "medium",
+      "reason": "开凿五所石窟。",
+      "sources": []
+    },
+    {
+      "pattern": "[馨餐]{1,2}餐纹",
+      "replacement": "饕餮纹",
+      "confidence": "high",
+      "reason": "商周青铜器纹样。",
+      "sources": []
+    },
+    {
+      "pattern": "餐餐(?=是宋)",
+      "replacement": "饕餮",
+      "confidence": "medium",
+      "reason": "饕餮纹的主体称谓。",
+      "sources": []
+    },
+    {
+      "pattern": "夹频",
+      "replacement": "夹缬",
+      "confidence": "high",
+      "reason": "唐代织物印染上下文中的夹缬。",
+      "sources": [
+        "https://www.chinasilkmuseum.com/yz/info_18.aspx?itemid=25774"
+      ]
+    },
+    {
+      "pattern": "夹维",
+      "replacement": "夹纻",
+      "confidence": "high",
+      "reason": "漆器胎/脱空像上下文中的夹纻工艺。",
+      "sources": [
+        "http://www.hhh.gov.cn/article/4671.html"
+      ]
+    },
+    {
+      "pattern": "绞绩",
+      "replacement": "绞缬",
+      "confidence": "high",
+      "reason": "绞缬即扎染。",
+      "sources": [
+        "https://epaper.gmw.cn/wzb/html/2019-06/01/nw.D110000wzb_20190601_2-06.htm"
+      ]
+    },
+    {
+      "pattern": "器血",
+      "replacement": "器皿",
+      "confidence": "high",
+      "reason": "常见 OCR 形近错误。",
+      "sources": []
+    },
+    {
+      "pattern": "、{2,}",
+      "replacement": "、",
+      "confidence": "high",
+      "reason": "重复顿号。",
+      "sources": []
+    },
+    {
+      "pattern": "，{2,}",
+      "replacement": "，",
+      "confidence": "high",
+      "reason": "重复逗号。",
+      "sources": []
+    },
+    {
+      "pattern": "。{2,}",
+      "replacement": "。",
+      "confidence": "high",
+      "reason": "重复句号。",
+      "sources": []
+    },
+    {
+      "pattern": "；，",
+      "replacement": "；",
+      "confidence": "medium",
+      "reason": "OCR 产生的异常标点组合。",
+      "sources": []
+    }
+  ]
+}

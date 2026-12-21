@@ -31,14 +31,17 @@
     atlasLoaded: false,
     compareYear: D.atlas.compareYears[0]?.year,
     compareLoaded: false,
-    examType: 'all'
+    examType: 'all',
+    examMode: 'paper',
+    examAnswers: false
   };
 
   const normalizeQuestion = q => {
     const options = (q.options || []).map(o => (typeof o === 'string' ? o : o.text));
     let answerIndex = q.answerIndex;
     if (q.type === 'choice' && !Number.isInteger(answerIndex)) {
-      const match = String(q.answerText || q.answer?.summary || '').match(/[A-D]/);
+      const keySource = String(q.answerKeyBlob || q.answerText || q.answer?.summary || '');
+      const match = keySource.match(/[A-D]/);
       if (match) answerIndex = 'ABCD'.indexOf(match[0]);
     }
     return { ...q, options, answerIndex };
@@ -403,7 +406,7 @@
       </div>`;
   }
 
-  function examView() {
+  function practiceExamView() {
     const counts = QUESTIONS.reduce((acc, q) => {
       acc[q.type] = (acc[q.type] || 0) + 1;
       return acc;
@@ -463,6 +466,171 @@
       }).join('')}`;
   }
 
+  const EXAM_SECTION_ORDER = ['choice', 'fill', 'tf', 'term', 'short', 'essay', 'material'];
+  const EXAM_SECTION_FALLBACK = {
+    choice: '选择题',
+    fill: '填空题',
+    tf: '判断题',
+    term: '名词解释',
+    short: '简答题',
+    essay: '论述题',
+    material: '材料分析题'
+  };
+  const CN_NUMBERS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+  function examSubjectName(q) {
+    return q.subject === 'china'
+      ? '中国工艺美术史'
+      : q.subject === 'theory'
+        ? '设计概论'
+        : q.subject === 'world' ? '世界现代设计史' : '设计史论';
+  }
+
+  function examSections(questions) {
+    const map = new Map();
+    questions.forEach(q => {
+      if (!map.has(q.type)) map.set(q.type, []);
+      map.get(q.type).push(q);
+    });
+    const orderedKeys = [
+      ...EXAM_SECTION_ORDER.filter(id => map.has(id)),
+      ...[...map.keys()].filter(id => !EXAM_SECTION_ORDER.includes(id))
+    ];
+    return orderedKeys.map((id, index) => ({
+      id,
+      index,
+      name: EXAM_SECTION_FALLBACK[id] || typeName(id),
+      questions: map.get(id)
+    }));
+  }
+
+  function paperAnswer(q, revealed) {
+    if (!revealed) {
+      return `<button class="btn paper-reveal" data-reveal="${esc(q.id)}">显示参考答案</button>`;
+    }
+    const choiceAnswer = Number.isInteger(q.answerIndex)
+      ? String.fromCharCode(65 + q.answerIndex)
+      : '';
+    const body = q.answerText || q.answer?.summary || q.explanation || '';
+    return `
+      <div class="paper-answer">
+        <div class="paper-answer-head">参考答案</div>
+        ${choiceAnswer ? `<p class="paper-choice-key"><strong>${choiceAnswer}</strong></p>` : ''}
+        ${body ? `<div class="paper-answer-text">${longText(body)}</div>` : ''}
+        ${q.explanation && q.answerText ? `<div class="paper-explanation">${longText(q.explanation)}</div>` : ''}
+        ${q.answerKeyBlob ? `<p class="paper-warning">原始答案键：${esc(q.answerKeyBlob)}。该记录疑似把多题答案/解析粘连在一起，需回原卷拆分。</p>` : ''}
+      </div>`;
+  }
+
+  function paperQuestion(q, number, forceAnswers) {
+    const r = responseOf(q.id);
+    const revealed = forceAnswers || r.revealed;
+    const options = q.options || [];
+    const longOptions = options.some(opt => String(opt).length > 24);
+    const refs = (q.examRefs || []).filter(Boolean);
+    const proofBits = [];
+    if (q.chapter) proofBits.push(q.chapter);
+    if (q.correctionCount) proofBits.push(`构建层校词 ${q.correctionCount} 处`);
+    if (q.reviewStatus === 'needs_structural_split') proofBits.push('结构待拆分');
+    else if (q.reviewStatus === 'needs_proofread') proofBits.push('文字待校对');
+
+    return `
+      <article class="paper-q" data-qid="${esc(q.id)}">
+        <span class="paper-q-no">${number}.</span>
+        <div class="paper-q-body">
+          <div class="paper-q-text">${longText(q.question)}</div>
+          ${refs.length ? `<div class="paper-exam-ref">（${refs.map(x => esc(x)).join('；')}）</div>` : ''}
+          ${options.length ? `
+            <ol class="paper-options ${longOptions ? 'is-long' : ''}">
+              ${options.map((opt, i) => `<li><span class="opt-key">${String.fromCharCode(65 + i)}.</span><span>${longText(opt)}</span></li>`).join('')}
+            </ol>` : ''}
+          ${proofBits.length ? `<div class="paper-proof">${proofBits.map(x => esc(x)).join(' · ')}</div>` : ''}
+          ${paperAnswer(q, revealed)}
+        </div>
+      </article>`;
+  }
+
+  function paperExamView(visibleQuestions, counts, filterTypes) {
+    const sections = examSections(visibleQuestions);
+    const scopeName = state.examType === 'all'
+      ? '设计史论综合练习'
+      : `${typeName(state.examType)}专项练习`;
+    const answerMode = state.examAnswers;
+    return `
+      <div class="page-head exam-page-head">
+        <h1>题库试卷版</h1>
+        <p>按真实试题纸的连续题号、题型分区和选项排版组织；答案默认隐藏，可逐题展开或切换为答案卷。</p>
+      </div>
+      <div class="exam-toolbar no-print">
+        <div class="segmented">
+          <button class="${state.examMode === 'paper' ? 'active' : ''}" data-exam-mode="paper">试卷模式</button>
+          <button class="${state.examMode === 'practice' ? 'active' : ''}" data-exam-mode="practice">自测卡片</button>
+        </div>
+        <div class="segmented">
+          <button class="${answerMode ? 'active' : ''}" data-exam-answers="show">答案卷</button>
+          <button class="${!answerMode ? 'active' : ''}" data-exam-answers="hide">试题卷</button>
+        </div>
+        <button class="btn" data-print>打印 / 导出 PDF</button>
+      </div>
+      <div class="segmented exam-filters no-print">
+        ${filterTypes.map(id => `
+          <button class="${state.examType === id ? 'active' : ''}" data-qtype="${esc(id)}">
+            ${id === 'all' ? `全部 ${QUESTIONS.length}` : `${typeName(id)} ${counts[id] || 0}`}
+          </button>`).join('')}
+      </div>
+      <section class="exam-sheet">
+        <header class="paper-header">
+          <div class="paper-kicker">DESIGN HISTORY QUESTION BANK · PRIVATE STUDY COPY</div>
+          <h2>${esc(scopeName)}</h2>
+          <p class="paper-subtitle">题库排版预览 · 非特定院校真题原卷；未结构化的分值、科目代码与考试时间不做虚构。</p>
+          <div class="paper-info-grid">
+            <label>姓名<span></span></label>
+            <label>学号<span></span></label>
+            <label>报考单位<span></span></label>
+            <label>日期<span></span></label>
+          </div>
+          <table class="paper-score-table">
+            <thead>
+              <tr><th>题号</th>${sections.map((s, i) => `<th>${CN_NUMBERS[i] || i + 1}</th>`).join('')}<th>总分</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>题量</td>${sections.map(s => `<td>${s.questions.length}</td>`).join('')}<td>${visibleQuestions.length}</td></tr>
+              <tr><td>得分</td>${sections.map(() => '<td></td>').join('')}<td></td></tr>
+            </tbody>
+          </table>
+          <div class="paper-notice">
+            <strong>考生须知：</strong>请按题号顺序在答题纸或指定答题区域内作答；选择题填写对应选项，名词解释、简答与论述题应分点作答。本页为学习题库排版，不替代正式答题纸。
+          </div>
+        </header>
+        ${sections.map(section => `
+          <section class="paper-section">
+            <h3>${CN_NUMBERS[section.index] || section.index + 1}、${esc(section.name)}
+              <span>（共 ${section.questions.length} 题${section.id === 'choice' ? '，请将正确选项填入答题位置' : ''}）</span>
+            </h3>
+            ${section.questions.map((q, i) => paperQuestion(q, i + 1, answerMode)).join('')}
+          </section>
+        `).join('')}
+        <footer class="paper-footer">设计史论与设计坐标总库 · 私有解析版 · 原始资料版权归原作者及出版机构所有</footer>
+      </section>`;
+  }
+
+  function examView() {
+    const counts = QUESTIONS.reduce((acc, q) => {
+      acc[q.type] = (acc[q.type] || 0) + 1;
+      return acc;
+    }, {});
+    const filterTypes = ['all', ...D.framework.questionTypes.map(x => x.id).filter(id => counts[id])];
+    Object.keys(counts).forEach(id => {
+      if (!filterTypes.includes(id)) filterTypes.push(id);
+    });
+    const visibleQuestions = state.examType === 'all'
+      ? QUESTIONS
+      : QUESTIONS.filter(q => q.type === state.examType);
+
+    if (state.examMode === 'practice') return practiceExamView();
+    return paperExamView(visibleQuestions, counts, filterTypes);
+  }
+
   function sourcesView() {
     return `
       <div class="page-head"><h1>资料来源与数据边界</h1><p>本地资料只记录路径和整理摘要；公开链接仅作为题型与通用范围样例。</p></div>
@@ -518,7 +686,7 @@
   }
 
   document.addEventListener('click', event => {
-    const routeBtn = event.target.closest('[data-route],[data-go]');
+    const routeBtn = event.target.closest('button[data-route], a[data-route], button[data-go], a[data-go]');
     if (routeBtn) {
       go(routeBtn.dataset.route || routeBtn.dataset.go);
       return;
@@ -594,6 +762,26 @@
     if (typeBtn) {
       state.examType = typeBtn.dataset.qtype;
       render();
+      return;
+    }
+
+    const examModeBtn = event.target.closest('[data-exam-mode]');
+    if (examModeBtn) {
+      state.examMode = examModeBtn.dataset.examMode;
+      render();
+      return;
+    }
+
+    const examAnswersBtn = event.target.closest('[data-exam-answers]');
+    if (examAnswersBtn) {
+      state.examAnswers = examAnswersBtn.dataset.examAnswers === 'show';
+      render();
+      return;
+    }
+
+    const printBtn = event.target.closest('[data-print]');
+    if (printBtn) {
+      window.print();
       return;
     }
 

@@ -20,6 +20,8 @@ DEFAULT_INPUTS = [
 ]
 DEFAULT_DIST = ROOT / "dist" / "index.html"
 DEFAULT_OUT = ROOT / "private-data" / "设计史题库-私有解析版.html"
+CORRECTIONS_PATH = ROOT / "tools" / "ocr_corrections.json"
+CORRECTABLE_FIELDS = ("question", "answerText", "explanation", "chapter", "section")
 
 
 SOURCE_YEAR_RE = re.compile(r"(?:\d{4}|考研|研考|真题|联考|年研)")
@@ -34,6 +36,87 @@ PUNCTUATION_REF_RE = re.compile(
     r"([^。！？；;]*(?:大学|学院)[^。！？；;]*"
     r"(?:\d{4}|考研|研考|真题|联考|年研)[^。！？；;]*)$"
 )
+CHOICE_MARKER_RE = re.compile(r"(?<![A-Za-z])([A-D])\s*[．.、]\s*")
+ANSWER_KEY_BLOB_RE = re.compile(r"^\s*(?:[A-D]{4,}\s*[．.。、]?\s*)+")
+
+
+def load_ocr_corrections() -> list[dict]:
+    data = json.loads(CORRECTIONS_PATH.read_text(encoding="utf-8"))
+    rules = []
+    for rule in data.get("rules", []):
+        rules.append({**rule, "regex": re.compile(rule["pattern"])})
+    return rules
+
+
+OCR_CORRECTION_RULES = load_ocr_corrections()
+
+
+def apply_ocr_corrections(q: dict) -> dict:
+    count = 0
+    for field in CORRECTABLE_FIELDS:
+        text = q.get(field)
+        if not isinstance(text, str) or not text:
+            continue
+        for rule in OCR_CORRECTION_RULES:
+            text, changed = rule["regex"].subn(rule["replacement"], text)
+            count += changed
+        q[field] = text
+    if count:
+        q["correctionCount"] = q.get("correctionCount", 0) + count
+    return q
+
+
+def split_inline_choice_options(q: dict) -> dict:
+    """Split OCR choice options that were captured as one A-D text blob."""
+    if q.get("type") != "choice":
+        return q
+    options = q.get("options") or []
+    if len(options) != 1:
+        return q
+
+    raw_option = options[0]
+    raw = raw_option.get("text", "") if isinstance(raw_option, dict) else str(raw_option)
+    if not isinstance(raw, str) or len(raw) < 8:
+        return q
+
+    markers = list(CHOICE_MARKER_RE.finditer(raw))
+    letters = [m.group(1) for m in markers]
+    segments: list[tuple[str, str]] = []
+
+    if letters[:4] == ["A", "B", "C", "D"]:
+        for i, marker in enumerate(markers[:4]):
+            end = markers[i + 1].start() if i + 1 < 4 else len(raw)
+            segments.append((marker.group(1), raw[marker.end():end].strip()))
+    elif letters[:3] == ["B", "C", "D"]:
+        first = markers[0]
+        segments.append(("A", raw[:first.start()].strip()))
+        for i, marker in enumerate(markers[:3]):
+            end = markers[i + 1].start() if i + 1 < 3 else len(raw)
+            segments.append((marker.group(1), raw[marker.end():end].strip()))
+
+    segments = [(key, text) for key, text in segments if text]
+    if len(segments) >= 3:
+        q["options"] = [{"key": key, "text": text} for key, text in segments]
+    return q
+
+
+def strip_answer_key_blob(q: dict) -> dict:
+    """Mark and remove answer-key runs accidentally joined to explanations."""
+    if q.get("type") != "choice" or not isinstance(q.get("answerText"), str):
+        return q
+    answer = q["answerText"]
+    match = ANSWER_KEY_BLOB_RE.match(answer)
+    if not match:
+        return q
+    rest = answer[match.end():].strip()
+    blob = answer[:match.end()].strip()
+    q["answerKeyBlob"] = blob
+    q["answerText"] = rest
+    compact_blob = re.sub(r"[\W_]+", "", blob)
+    embedded_questions = re.search(r"\n\s*\d+\s*[（(．.]", q.get("explanation", ""))
+    if len(compact_blob) >= 6 or len(rest) < 20 or embedded_questions:
+        q["reviewStatus"] = "needs_structural_split"
+    return q
 
 
 def is_source_ref(text: str) -> bool:
@@ -83,6 +166,9 @@ def clean_question_record(q: dict) -> dict:
     q["question"], q["examRefs"] = extract_trailing_exam_refs(
         q.get("question", ""), q.get("examRefs", [])
     )
+    q = split_inline_choice_options(q)
+    q = strip_answer_key_blob(q)
+    q = apply_ocr_corrections(q)
     return q
 
 
@@ -107,6 +193,8 @@ def public_record(q: dict) -> dict:
         "section": q.get("section", ""),
         "examRefs": q.get("examRefs", []),
         "reviewStatus": q.get("reviewStatus", "needs_proofread"),
+        "correctionCount": q.get("correctionCount", 0),
+        "answerKeyBlob": q.get("answerKeyBlob", ""),
         "private": True,
         "sourceDoc": source.get("fileName") or source.get("docId") or "",
         "duplicateCount": q.get("duplicateCount", 1),
