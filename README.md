@@ -42,6 +42,7 @@ tools/
   ocr_corrections.json      # 可追溯的构建层 OCR 校正规则与资料来源
   source_catalog.json       # 不含本机路径的底本书目、资料形态和公开核验链接
   provenance.py             # 题目到底本书目、PDF/OCR 页码的映射
+  source_block_repair.py    # 构建层重建答案键粘连的选择题块
   audit_ocr_quality.py     # 扫描低置信 OCR 块、错词和解析结构异常
   extract_pdf_text.py       # 文本型 PDF 抽取
   ocr_pdf_pages.py          # 扫描 PDF 逐页 OCR 缓存
