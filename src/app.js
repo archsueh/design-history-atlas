@@ -23,11 +23,23 @@
   const state = {
     route: D.meta.defaultRoute || 'home',
     periodId: D.worldHistory.periods[0]?.id,
-    subject: D.framework.subjects[0]?.id
+    subject: D.framework.subjects[0]?.id,
+    atlasId: D.atlas.links[0]?.id,
+    atlasLoaded: false
   };
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
   const periodName = id => D.worldHistory.periods.find(x => x.id === id)?.title || '';
+  function atlasUrl(link, embed = false) {
+    const url = new URL(D.atlas.provider.demo);
+    Object.entries(link.target || {}).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        url.searchParams.set(key, String(value));
+      }
+    });
+    if (embed) url.searchParams.set('embed', '1');
+    return url.toString();
+  }
   const responseOf = id => progress.responses[id] ||= {};
   const isAnswered = q => {
     const r = progress.responses[q.id];
@@ -51,6 +63,7 @@
               <h3>学习</h3>
               <button class="nav-btn" data-route="home">总览</button>
               <button class="nav-btn" data-route="history">世界史坐标</button>
+              <button class="nav-btn" data-route="atlas">历史地图</button>
               <button class="nav-btn" data-route="framework">知识框架</button>
               <button class="nav-btn" data-route="exam">题库自测</button>
               <button class="nav-btn" data-route="sources">资料来源</button>
@@ -84,7 +97,10 @@
         <section class="card hero">
           <h2>从历史坐标进入</h2>
           <p>按古代、中古、近代、两次大战之间和战后六个阶段，查看政治经济脉络如何影响工艺、设计运动和职业设计师的出现。</p>
-          <div class="actions"><button class="btn dark" data-go="history">打开世界史坐标</button></div>
+          <div class="actions">
+            <button class="btn dark" data-go="history">打开世界史坐标</button>
+            <button class="btn" data-go="atlas">中国史地图</button>
+          </div>
         </section>
         <section class="card">
           <h2>题库闭环</h2>
@@ -130,6 +146,54 @@
           <div>${period.events.map(e => `
             <div class="timeline-event"><span class="year">${esc(e.year)}</span>${esc(e.label)}</div>
           `).join('')}</div>
+        </section>
+      </div>`;
+  }
+
+  function atlasView() {
+    const provider = D.atlas.provider;
+    const link = D.atlas.links.find(x => x.id === state.atlasId) || D.atlas.links[0];
+    const fullUrl = atlasUrl(link, false);
+    const embedUrl = atlasUrl(link, true);
+    return `
+      <div class="page-head">
+        <h1>历史地图</h1>
+        <p>把中国设计史时期定位到江山时序的疆域、城市、事件和人物路线。地图由上游站点渲染，当前仓库只维护设计史专题与地图参数的映射。</p>
+      </div>
+      <div class="notice">
+        <strong>${esc(provider.name)}</strong><br>
+        ${esc(provider.license)}<br>
+        ${esc(provider.integration)}
+        <div class="actions">
+          <a class="btn" href="${esc(provider.repo)}" target="_blank" rel="noreferrer">上游代码仓库</a>
+          <a class="btn primary" href="${esc(provider.demo)}" target="_blank" rel="noreferrer">打开完整地图</a>
+        </div>
+      </div>
+      <div class="split atlas-layout">
+        <section class="card list">
+          ${D.atlas.links.map(x => `
+            <button class="list-btn ${x.id === link.id ? 'active' : ''}" data-atlas="${x.id}">
+              <strong>${esc(x.designPeriod)}</strong>
+              <span class="range">${esc(x.title)}</span>
+            </button>`).join('')}
+        </section>
+        <section class="card">
+          <h2>${esc(link.designPeriod)} · ${esc(link.title)}</h2>
+          <p>${esc(link.why)}</p>
+          <div class="actions">
+            <button class="btn primary" data-atlas-load>${state.atlasLoaded ? '刷新嵌入地图' : '加载嵌入地图'}</button>
+            <a class="btn" href="${esc(fullUrl)}" target="_blank" rel="noreferrer">在新窗口定位</a>
+          </div>
+          <div class="atlas-stage">
+            ${state.atlasLoaded ? `
+              <iframe class="atlas-frame" src="${esc(embedUrl)}" title="${esc(link.title)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            ` : `
+              <div class="atlas-placeholder">
+                <strong>地图按需加载</strong>
+                <p>点击“加载嵌入地图”后会连接上游站点；也可以在新窗口打开完整交互。</p>
+              </div>
+            `}
+          </div>
         </section>
       </div>`;
   }
@@ -242,6 +306,7 @@
   const views = {
     home: homeView,
     history: historyView,
+    atlas: atlasView,
     framework: frameworkView,
     exam: examView,
     sources: sourcesView
@@ -277,6 +342,21 @@
     const periodBtn = event.target.closest('[data-period]');
     if (periodBtn) {
       state.periodId = periodBtn.dataset.period;
+      render();
+      return;
+    }
+
+    const atlasBtn = event.target.closest('[data-atlas]');
+    if (atlasBtn) {
+      state.atlasId = atlasBtn.dataset.atlas;
+      state.atlasLoaded = true;
+      render();
+      return;
+    }
+
+    const atlasLoadBtn = event.target.closest('[data-atlas-load]');
+    if (atlasLoadBtn) {
+      state.atlasLoaded = true;
       render();
       return;
     }

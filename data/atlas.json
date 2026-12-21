@@ -1,0 +1,67 @@
+{
+  "provider": {
+    "name": "江山时序 · 中国历史交互地图时间轴",
+    "repo": "https://github.com/DeanChensj/jiangshan-map",
+    "demo": "https://deanchen.me/jiangshan-map/",
+    "license": "项目代码与项目自编数据采用 GPL-3.0；CHGIS 派生的府级边界遵循其单独条款，仅可学术非商用且不得再分发。",
+    "integration": "当前仓库不复制上游代码、GeoJSON、瓦片或 CHGIS 数据，只生成官方站点深度链接和按需嵌入预览；地图内容与可用性由上游站点提供。"
+  },
+  "links": [
+    {
+      "id": "qin-han",
+      "designPeriod": "秦汉",
+      "title": "大一统制度与官手工业",
+      "why": "郡县制、度量衡、官营作坊和城市格局，是理解铜器、漆器、陶瓷、纺织、建筑与器物标准化的重要背景。",
+      "target": { "year": -221, "place": "咸阳" }
+    },
+    {
+      "id": "wei-jin",
+      "designPeriod": "魏晋南北朝",
+      "title": "民族交融、佛教艺术与青瓷发展",
+      "why": "政权分立、人口迁徙和佛教传播推动石窟、陶瓷、服饰、家具与外来纹样的交融。",
+      "target": { "year": 383 }
+    },
+    {
+      "id": "sui-tang",
+      "designPeriod": "隋唐",
+      "title": "长安、丝绸之路与中外工艺交流",
+      "why": "都城制度、丝路贸易和贵族消费带动金银器、丝织、陶瓷、印染与建筑装饰的繁荣。",
+      "target": { "year": 741, "place": "长安" }
+    },
+    {
+      "id": "song",
+      "designPeriod": "宋辽金西夏",
+      "title": "城市经济、名窑、印刷与文人审美",
+      "why": "科举、市民社会、印刷出版和海外贸易共同影响瓷器、家具、书籍、商业美术与器物审美。",
+      "target": { "event": "jingkang" }
+    },
+    {
+      "id": "yuan",
+      "designPeriod": "元代",
+      "title": "跨欧亚交流与青花、织金工艺",
+      "why": "欧亚通道、多民族工艺和海外市场促进青花、釉里红、织金、漆器及伊斯兰装饰因素的传播。",
+      "target": { "year": 1288 }
+    },
+    {
+      "id": "ming",
+      "designPeriod": "明代",
+      "title": "两京制度、江南市镇与工艺成熟",
+      "why": "南京、北京和江南市镇构成家具、陶瓷、染织、出版与园林设计的重要消费网络。",
+      "target": { "year": 1415, "place": "应天" }
+    },
+    {
+      "id": "qing",
+      "designPeriod": "清代",
+      "title": "宫廷工艺、外销贸易与地方工艺体系",
+      "why": "造办处、江南织造、外销瓷和商路网络推动精细工艺、地域风格与跨文化装饰需求。",
+      "target": { "year": 1700 }
+    },
+    {
+      "id": "modern",
+      "designPeriod": "晚清—近代",
+      "title": "工业化、通商口岸与设计转型",
+      "why": "机器生产、报刊广告、城市建筑、服饰变化和设计教育兴起，构成中国现代设计的转型语境。",
+      "target": { "year": 1840 }
+    }
+  ]
+}

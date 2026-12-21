@@ -94,6 +94,11 @@ a:hover{text-decoration:underline}
 .source-item:last-child{border-bottom:0}
 .source-kind{display:inline-block;min-width:64px;font-size:12px;color:var(--muted);background:var(--panel-2);border-radius:7px;padding:3px 8px;margin-right:9px}
 .footer{color:#948b7d;font-size:12px;margin-top:22px}
+.atlas-layout{grid-template-columns:300px minmax(0,1fr)}
+.atlas-stage{margin-top:14px}
+.atlas-frame{display:block;width:100%;height:min(72vh,720px);border:1px solid var(--line);border-radius:12px;background:#fff}
+.atlas-placeholder{min-height:320px;border:1px dashed var(--line-strong,#bdb4a6);border-radius:12px;background:var(--bg);display:grid;place-content:center;text-align:center;padding:24px;color:var(--muted)}
+.atlas-placeholder strong{font-family:var(--serif);font-size:20px;color:var(--ink)}
 @media(max-width:920px){
   .layout{grid-template-columns:1fr}
   .sidebar{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}

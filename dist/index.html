@@ -100,6 +100,11 @@ a:hover{text-decoration:underline}
 .source-item:last-child{border-bottom:0}
 .source-kind{display:inline-block;min-width:64px;font-size:12px;color:var(--muted);background:var(--panel-2);border-radius:7px;padding:3px 8px;margin-right:9px}
 .footer{color:#948b7d;font-size:12px;margin-top:22px}
+.atlas-layout{grid-template-columns:300px minmax(0,1fr)}
+.atlas-stage{margin-top:14px}
+.atlas-frame{display:block;width:100%;height:min(72vh,720px);border:1px solid var(--line);border-radius:12px;background:#fff}
+.atlas-placeholder{min-height:320px;border:1px dashed var(--line-strong,#bdb4a6);border-radius:12px;background:var(--bg);display:grid;place-content:center;text-align:center;padding:24px;color:var(--muted)}
+.atlas-placeholder strong{font-family:var(--serif);font-size:20px;color:var(--ink)}
 @media(max-width:920px){
   .layout{grid-template-columns:1fr}
   .sidebar{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
@@ -114,7 +119,7 @@ a:hover{text-decoration:underline}
 <body>
   <div id="app"></div>
   <script>
-    window.BANK_DATA = {"meta":{"name":"设计史论题库总库","version":"0.1.0","language":"zh-CN","defaultRoute":"home","storagePrefix":"dhbank","description":"通用设计史论知识框架、世界史坐标、题库自测与本地学习进度。"},"worldHistory":{"source":{"title":"世界史时间轴.pdf","localPath":"/Users/mac/Downloads/Sorted/PDFs/世界史时间轴.pdf","pages":6,"note":"据本地 PDF 的六个时期整理为结构化历史坐标；具体年代和事件因果在正式背诵前仍需对照教材或权威年表。"},"periods":[{"id":"ancient","title":"古代世界","range":"约1万年前—476年","summary":"农业起源、早期国家、大河文明、古希腊罗马文明与中国先秦秦汉文明构成主要坐标。","lanes":[{"name":"政治与国家","items":["埃及初步统一","两河流域早期国家与古巴比伦王国","古希腊城邦","波斯帝国与亚历山大东征","罗马共和国到罗马帝国","罗马帝国分裂与西罗马灭亡"]},{"name":"制度与思想","items":["《汉谟拉比法典》","古希腊直接民主与小国寡民","罗马法","印度种姓制度与佛教","丝绸之路开通"]},{"name":"中国脉络","items":["夏商西周","春秋战国百家争鸣","秦汉大一统与制度建设"]}],"designContext":["设计史对象以陶器、玉器、青铜器、漆器、丝织、建筑、服饰和器物纹样为主。","礼制、宗教、丧葬、贵族生活和跨区域贸易是工艺风格变化的重要驱动力。","文字、书写载体和度量衡制度影响平面传播、器物标准化与生产组织。"],"events":[{"year":"约1万年前","label":"原始农业产生"},{"year":"约前3100年","label":"埃及初步统一"},{"year":"约前18世纪","label":"古巴比伦王国基本统一两河流域"},{"year":"前8世纪","label":"古希腊城邦兴起"},{"year":"前4世纪","label":"亚历山大东征与希腊化时代"},{"year":"前27年","label":"罗马帝国建立"},{"year":"395年","label":"罗马帝国分裂"},{"year":"476年","label":"西罗马帝国灭亡"}]},{"id":"medieval","title":"中古世界","range":"6世纪—15世纪","summary":"西欧封建制度、教会与城市兴起并存，阿拉伯帝国和东亚文明形成重要交流网络。","lanes":[{"name":"西欧社会","items":["封君封臣制度","封建庄园经济","天主教会思想控制","十字军东征","城市自治运动","大学兴起"]},{"name":"跨区域文明","items":["《民法大全》","日本大化改新与幕府政治","阿拉伯帝国成为东西方交流桥梁","蒙古三次西征"]},{"name":"中国脉络","items":["隋唐制度与文化繁荣","宋代商品经济、印刷与瓷器","元代跨欧亚交流","明代手工业和城市经济"]}],"designContext":["行会、作坊和师徒制度构成手工艺生产组织的基础。","教堂、城堡、手抄本、圣物和礼仪用品体现宗教需求对风格的主导。","城市兴起、商人阶层和印刷术发展，使徽章、招牌、书籍版式和商业视觉传播逐渐成形。","丝绸之路与海陆贸易推动陶瓷、丝织、金银器和装饰纹样的跨文化传播。"],"events":[{"year":"6世纪","label":"《民法大全》编纂"},{"year":"646年","label":"日本大化改新"},{"year":"8世纪中","label":"阿拉伯帝国发展"},{"year":"10—11世纪","label":"西欧封建庄园与封君封臣制度发展"},{"year":"12—13世纪","label":"西欧城市自治与大学兴起"},{"year":"14世纪","label":"文艺复兴开始"},{"year":"1453年","label":"东罗马帝国灭亡"}]},{"id":"early-modern","title":"近代前期","range":"16—18世纪","summary":"新航路、宗教改革、科学革命、启蒙运动和资产阶级革命共同推动现代世界形成，工业革命在期末展开。","lanes":[{"name":"经济与扩张","items":["资本主义萌芽","新航路开辟与早期殖民扩张","商业革命和价格革命","三角贸易","世界市场拓展","工业革命兴起"]},{"name":"政治与制度","items":["宗教改革","英国资产阶级革命","《权利法案》与君主立宪","美国独立战争和宪法","法国大革命"]},{"name":"思想与科技","items":["文艺复兴","启蒙运动","近代科学兴起","牛顿经典力学体系"]}],"designContext":["印刷术和出版业使书籍、海报、插图、商标和公共信息设计快速发展。","殖民贸易带来新原料、新纹样和新消费群体，也形成欧洲中心的现代设计叙事。","资产阶级和城市消费扩大，家具、陶瓷、服饰、建筑装饰从宫廷趣味转向更广泛市场。","机械化生产与传统手工艺的冲突，直接构成工艺美术运动和现代设计改革的历史背景。"],"events":[{"year":"1500年前后","label":"新航路开辟"},{"year":"1517年","label":"宗教改革开始"},{"year":"1640年","label":"英国资产阶级革命爆发"},{"year":"1688年","label":"英国光荣革命"},{"year":"1689年","label":"《权利法案》"},{"year":"1775—1783年","label":"美国独立战争"},{"year":"1787年","label":"美国宪法制定"},{"year":"1789年","label":"法国大革命爆发"},{"year":"18世纪60年代起","label":"第一次工业革命展开"}]},{"id":"late-modern","title":"近代后期","range":"19世纪—20世纪初","summary":"工业革命扩展、资产阶级革命与改革、殖民体系和工人运动交织，设计职业化和现代主义运动获得社会土壤。","lanes":[{"name":"革命与战争","items":["拿破仑战争","维也纳体系","欧洲1848年革命","美国南北战争","德意志和意大利统一"]},{"name":"制度与思潮","items":["英国议会改革","《共产党宣言》","俄国农奴制改革","日本明治维新","巴黎公社"]},{"name":"经济与技术","items":["第一次工业革命与蒸汽时代","第二次工业革命与电气时代","自由资本主义到垄断资本主义","资本输出和世界市场最终形成"]}],"designContext":["1851年水晶宫博览会集中暴露机器产品审美和质量问题，成为现代设计改革的重要节点。","工艺美术运动、新艺术运动、装饰艺术运动和现代主义相继回应工业化、城市化和新材料。","设计师从工匠、艺术家和建筑师中逐渐分化，企业识别、广告、产品和环境设计开始职业化。","标准化、批量生产、铁路与城市系统推动字体、标识、包装和公共视觉系统发展。"],"events":[{"year":"1803—1815年","label":"拿破仑战争"},{"year":"1815年","label":"维也纳会议"},{"year":"1848年","label":"欧洲革命与《共产党宣言》"},{"year":"1861年","label":"俄国农奴制改革"},{"year":"1861—1865年","label":"美国南北战争"},{"year":"1868年","label":"日本明治维新开始"},{"year":"1871年","label":"德意志统一与巴黎公社"},{"year":"19世纪70年代后","label":"第二次工业革命推进"},{"year":"20世纪初","label":"世界殖民体系形成"}]},{"id":"interwar","title":"两次世界大战之间","range":"1914—1945年","summary":"一战、俄国革命、经济大危机、法西斯兴起和二战构成剧烈动荡期，现代主义设计在欧洲形成并向美国传播。","lanes":[{"name":"战争与革命","items":["第一次世界大战","俄国十月革命","苏联国内战争和制度建设","第二次世界大战"]},{"name":"经济与秩序","items":["凡尔赛—华盛顿体系","1929年经济大危机","美国罗斯福新政","国家干预增强"]},{"name":"法西斯与反法西斯","items":["德国法西斯统治","日本军部法西斯化","局部反法西斯战争","世界反法西斯同盟建立"]}],"designContext":["包豪斯、风格派、构成主义和现代建筑运动共同奠定现代主义设计语言。","装饰艺术运动连接传统装饰、现代材料和都市消费，流线型设计体现美国商业设计兴起。","战争、经济危机和新政使设计与社会需求、就业、宣传和公共工程发生更紧密联系。","欧洲设计师流亡推动现代主义教育和设计方法向美国及全球扩散。"],"events":[{"year":"1914—1918年","label":"第一次世界大战"},{"year":"1917年","label":"俄国十月革命"},{"year":"1919年","label":"巴黎和会与包豪斯创立"},{"year":"1929年","label":"经济大危机爆发"},{"year":"1933年","label":"罗斯福新政与德国法西斯上台"},{"year":"1939—1945年","label":"第二次世界大战"},{"year":"1945年","label":"二战结束"}]},{"id":"postwar","title":"二战后的世界","range":"1945年至今","summary":"冷战、去殖民化、福利国家、消费社会、欧洲一体化、全球化和信息技术革命塑造当代设计格局。","lanes":[{"name":"国际秩序","items":["美苏冷战","北约与华约","朝鲜战争、越南战争","欧洲一体化","东欧剧变与苏联解体"]},{"name":"经济与社会","items":["布雷顿森林体系","国家垄断资本主义和福利国家","石油危机与滞胀","经济全球化","世界贸易组织成立"]},{"name":"技术与文化","items":["日本和欧洲经济崛起","亚洲四小龙","计算机与互联网","政治多极化和文化多元"]}],"designContext":["国际主义风格、乌尔姆设计学院、博朗和系统设计强化理性主义与企业设计体系。","斯堪的纳维亚、意大利、日本设计形成不同国家路径，设计与产业政策、生活方式结合。","波普、后现代主义、孟菲斯等运动反思单一功能主义，强调符号、情感、地域和多元文化。","品牌、广告、交互、服务、可持续和人工智能成为设计史论新增议题。"],"events":[{"year":"1947年","label":"杜鲁门主义"},{"year":"1949年","label":"北约成立"},{"year":"1955年","label":"华约成立"},{"year":"1967年","label":"欧洲共同体成立"},{"year":"1973年","label":"石油危机"},{"year":"1991年","label":"苏联解体"},{"year":"1993年","label":"欧盟成立"},{"year":"1995年","label":"世界贸易组织成立"},{"year":"2001年","label":"美国“9·11”事件"}]}]},"framework":{"subjects":[{"id":"china","name":"中国设计史 / 中国工艺美术史","units":["史前设计：石器、彩陶、玉器、早期建筑与纺织意识","夏商周：青铜礼器、陶瓷、玉器、染织、漆器与礼制纹样","春秋战国：青铜新工艺、漆器、染织、器物思想与《考工记》","秦汉：铜器、漆器、陶瓷、染织、画像砖石、灯具与造物制度","魏晋南北朝：青瓷、佛教艺术、民族交融与外来工艺","隋唐五代：陶瓷、金银器、丝织、印染、家具、书籍装帧与中外交流","宋辽金西夏：名窑瓷器、文人审美、家具、印刷、商业美术与民族工艺","元代：青花、釉里红、织金、漆器与多民族工艺交流","明清：陶瓷、家具、染织、刺绣、漆器、金属工艺、园林与设计文献","近现代：工业化转型、月份牌、广告、服饰、建筑、设计教育与设计组织","新中国与当代：工艺美术改造、现代设计体系、品牌、视觉传达与数字化设计"]},{"id":"world","name":"外国设计史 / 世界现代设计史","units":["工业革命与现代设计开端：水晶宫博览会、设计改革与早期工业化矛盾","艺术与手工艺运动：拉斯金、莫里斯、行会实践及其局限","新艺术运动：法国、比利时、西班牙、苏格兰、德国等地域分支","装饰艺术运动：几何装饰、新材料、都市消费与欧美差异","现代主义运动：德意志制造联盟、风格派、构成主义、芝加哥学派与现代建筑思想","包豪斯：发展阶段、基础课程、作坊制、师资、历史贡献与局限","美国工业设计兴起：流线型、职业设计师、有计划废止制与消费主义","战后设计：乌尔姆、博朗、系统设计、国际主义、斯堪的纳维亚、意大利、日本","波普与激进设计：大众文化、反设计、孟菲斯与后现代主义","当代设计：绿色设计、人性化设计、非物质设计、交互、服务与智能设计"]},{"id":"theory","name":"设计学概论 / 设计理论","units":["设计的定义、特征与分类","设计与艺术、技术、经济、文化的关系","设计师角色、设计教育与职业伦理","设计批评的对象、主体、标准与方法","中国古代设计思想、造物原则与重要文献","可持续、包容性、情感化、服务设计、数字智能等当代议题"]}],"questionTypes":[{"id":"choice","name":"选择题","skeleton":"识别题干限定词，排除时间、人物、地点、著作和特征错配项。"},{"id":"fill","name":"填空题","skeleton":"记忆年代、人物、著作、机构、作品、工艺名词和风格口号。"},{"id":"tf","name":"判断/辨析","skeleton":"先判断正误，再指出混淆点并给出正确表述。"},{"id":"term","name":"名词解释","skeleton":"定义定位 → 时代/人物/地域 → 核心特征或工艺 → 代表作品/著作 → 历史影响。"},{"id":"short","name":"简答题","skeleton":"总起定性 → 分点作答：背景、特征、代表、影响 → 一句评价收束。"},{"id":"essay","name":"论述题","skeleton":"破题与论点 → 历史背景 → 分维度论证 → 案例支撑 → 辩证评价与当代启示。"},{"id":"material","name":"材料/案例分析","skeleton":"概括材料 → 关联理论/流派/工艺 → 案例比较 → 分析成因、影响与现实意义。"}]},"questions":[{"id":"sample-choice-001","type":"choice","subject":"world","periodId":"late-modern","chapterId":"arts-and-crafts","question":"艺术与手工艺运动的理论指导者通常被认为是？","options":["约翰·拉斯金","勒·柯布西耶","雷蒙德·罗维","迪特·拉姆斯"],"answerIndex":0,"explanation":"拉斯金强调艺术与劳动、自然和社会道德的关系；莫里斯是重要实践者。","tags":["工艺美术运动","人物"]},{"id":"sample-term-001","type":"term","subject":"world","periodId":"interwar","chapterId":"bauhaus","question":"包豪斯","answer":{"summary":"1919年在德国魏玛成立的现代设计学校，是现代主义设计教育和实践的重要中心。","points":["创办者：格罗皮乌斯；经历魏玛、德绍、柏林等阶段。","教学特征：艺术与技术统一、作坊制、基础课、材料与形式训练。","代表人物：伊顿、康定斯基、克利、莫霍里-纳吉等。","历史影响：奠定现代设计教育体系；局限是理性化和标准化也可能带来单一化。"],"examples":["包豪斯校舍","瓦西里椅"]},"tags":["现代主义","设计教育"]},{"id":"sample-short-001","type":"short","subject":"china","periodId":"ancient","chapterId":"song-ceramics","question":"简述宋代陶瓷的主要艺术成就。","answer":{"summary":"宋代陶瓷在釉色、器型、窑口体系和审美趣味上都达到很高水平。","points":["名窑众多：汝、官、哥、钧、定及龙泉、景德镇、磁州窑等各具特色。","釉色含蓄：追求青瓷、白瓷、窑变等自然釉色，少繁饰而重质地。","器型洗练：造型比例克制，适应饮茶、插花、焚香和日常陈设。","工艺成熟：成型、施釉、烧成和装饰技法丰富，商品化和海外贸易发展。","审美影响：体现文人审美、理性秩序与日常生活结合，成为后世陶瓷典范。"]},"tags":["中国陶瓷","宋代"]}],"sources":{"local":[{"id":"world-timeline-pdf","title":"世界史时间轴.pdf","path":"/Users/mac/Downloads/Sorted/PDFs/世界史时间轴.pdf","note":"6页 PowerPoint 导出的世界史时间轴；仓库只保存整理后的结构化摘要，不复制原 PDF。"}],"publicSyllabi":[{"title":"北京工业大学2026年硕士研究生招生考试大纲：设计史论","url":"https://yanzhao.bjut.edu.cn/system/_content/download.jsp?owner=1995908470&urltype=news.DownloadAttachUrl&wbfileid=5CCD20AD9BAD0A021455144E37AC5B68","note":"名词解释、简答、论述题型样例。"},{"title":"南通大学2027年《中外设计史》复习大纲（838）","url":"https://ysxy.ntu.edu.cn/_upload/article/files/a0/f4/a6a8d9ed4d12bfb464144eb540cf/32331d94-c7c2-4144-bed8-6cf5f7584292.pdf","note":"中国设计史与西方设计史范围、题型和参考书样例。"},{"title":"江苏大学设计史及理论样题","url":"https://yz.ujs.edu.cn/system/resource/storage/download.jsp?mark=RDczNzU3QzM1QTM3NEVCMjA5NjNENzdEMEI2M0U4RTYvNkVEQ0RENkEvNTRBNjE=&urltype=news.DownloadAttachUrl&filename=337%EF%BC%8D%E8%AE%BE%E8%AE%A1%E5%8F%B2%E5%8F%8A%E7%90%86%E8%AE%BA.pdf","note":"填空、名词解释、材料分析、简答和论述题型样例。"}],"copyright":"公开仓库不提交教材 OCR、商业题库、机构讲义或来源不明真题；个人资料通过页面导入或放入 private-data/。"}};
+    window.BANK_DATA = {"meta":{"name":"设计史论题库总库","version":"0.1.0","language":"zh-CN","defaultRoute":"home","storagePrefix":"dhbank","description":"通用设计史论知识框架、世界史坐标、题库自测与本地学习进度。"},"worldHistory":{"source":{"title":"世界史时间轴.pdf","localPath":"/Users/mac/Downloads/Sorted/PDFs/世界史时间轴.pdf","pages":6,"note":"据本地 PDF 的六个时期整理为结构化历史坐标；具体年代和事件因果在正式背诵前仍需对照教材或权威年表。"},"periods":[{"id":"ancient","title":"古代世界","range":"约1万年前—476年","summary":"农业起源、早期国家、大河文明、古希腊罗马文明与中国先秦秦汉文明构成主要坐标。","lanes":[{"name":"政治与国家","items":["埃及初步统一","两河流域早期国家与古巴比伦王国","古希腊城邦","波斯帝国与亚历山大东征","罗马共和国到罗马帝国","罗马帝国分裂与西罗马灭亡"]},{"name":"制度与思想","items":["《汉谟拉比法典》","古希腊直接民主与小国寡民","罗马法","印度种姓制度与佛教","丝绸之路开通"]},{"name":"中国脉络","items":["夏商西周","春秋战国百家争鸣","秦汉大一统与制度建设"]}],"designContext":["设计史对象以陶器、玉器、青铜器、漆器、丝织、建筑、服饰和器物纹样为主。","礼制、宗教、丧葬、贵族生活和跨区域贸易是工艺风格变化的重要驱动力。","文字、书写载体和度量衡制度影响平面传播、器物标准化与生产组织。"],"events":[{"year":"约1万年前","label":"原始农业产生"},{"year":"约前3100年","label":"埃及初步统一"},{"year":"约前18世纪","label":"古巴比伦王国基本统一两河流域"},{"year":"前8世纪","label":"古希腊城邦兴起"},{"year":"前4世纪","label":"亚历山大东征与希腊化时代"},{"year":"前27年","label":"罗马帝国建立"},{"year":"395年","label":"罗马帝国分裂"},{"year":"476年","label":"西罗马帝国灭亡"}]},{"id":"medieval","title":"中古世界","range":"6世纪—15世纪","summary":"西欧封建制度、教会与城市兴起并存，阿拉伯帝国和东亚文明形成重要交流网络。","lanes":[{"name":"西欧社会","items":["封君封臣制度","封建庄园经济","天主教会思想控制","十字军东征","城市自治运动","大学兴起"]},{"name":"跨区域文明","items":["《民法大全》","日本大化改新与幕府政治","阿拉伯帝国成为东西方交流桥梁","蒙古三次西征"]},{"name":"中国脉络","items":["隋唐制度与文化繁荣","宋代商品经济、印刷与瓷器","元代跨欧亚交流","明代手工业和城市经济"]}],"designContext":["行会、作坊和师徒制度构成手工艺生产组织的基础。","教堂、城堡、手抄本、圣物和礼仪用品体现宗教需求对风格的主导。","城市兴起、商人阶层和印刷术发展，使徽章、招牌、书籍版式和商业视觉传播逐渐成形。","丝绸之路与海陆贸易推动陶瓷、丝织、金银器和装饰纹样的跨文化传播。"],"events":[{"year":"6世纪","label":"《民法大全》编纂"},{"year":"646年","label":"日本大化改新"},{"year":"8世纪中","label":"阿拉伯帝国发展"},{"year":"10—11世纪","label":"西欧封建庄园与封君封臣制度发展"},{"year":"12—13世纪","label":"西欧城市自治与大学兴起"},{"year":"14世纪","label":"文艺复兴开始"},{"year":"1453年","label":"东罗马帝国灭亡"}]},{"id":"early-modern","title":"近代前期","range":"16—18世纪","summary":"新航路、宗教改革、科学革命、启蒙运动和资产阶级革命共同推动现代世界形成，工业革命在期末展开。","lanes":[{"name":"经济与扩张","items":["资本主义萌芽","新航路开辟与早期殖民扩张","商业革命和价格革命","三角贸易","世界市场拓展","工业革命兴起"]},{"name":"政治与制度","items":["宗教改革","英国资产阶级革命","《权利法案》与君主立宪","美国独立战争和宪法","法国大革命"]},{"name":"思想与科技","items":["文艺复兴","启蒙运动","近代科学兴起","牛顿经典力学体系"]}],"designContext":["印刷术和出版业使书籍、海报、插图、商标和公共信息设计快速发展。","殖民贸易带来新原料、新纹样和新消费群体，也形成欧洲中心的现代设计叙事。","资产阶级和城市消费扩大，家具、陶瓷、服饰、建筑装饰从宫廷趣味转向更广泛市场。","机械化生产与传统手工艺的冲突，直接构成工艺美术运动和现代设计改革的历史背景。"],"events":[{"year":"1500年前后","label":"新航路开辟"},{"year":"1517年","label":"宗教改革开始"},{"year":"1640年","label":"英国资产阶级革命爆发"},{"year":"1688年","label":"英国光荣革命"},{"year":"1689年","label":"《权利法案》"},{"year":"1775—1783年","label":"美国独立战争"},{"year":"1787年","label":"美国宪法制定"},{"year":"1789年","label":"法国大革命爆发"},{"year":"18世纪60年代起","label":"第一次工业革命展开"}]},{"id":"late-modern","title":"近代后期","range":"19世纪—20世纪初","summary":"工业革命扩展、资产阶级革命与改革、殖民体系和工人运动交织，设计职业化和现代主义运动获得社会土壤。","lanes":[{"name":"革命与战争","items":["拿破仑战争","维也纳体系","欧洲1848年革命","美国南北战争","德意志和意大利统一"]},{"name":"制度与思潮","items":["英国议会改革","《共产党宣言》","俄国农奴制改革","日本明治维新","巴黎公社"]},{"name":"经济与技术","items":["第一次工业革命与蒸汽时代","第二次工业革命与电气时代","自由资本主义到垄断资本主义","资本输出和世界市场最终形成"]}],"designContext":["1851年水晶宫博览会集中暴露机器产品审美和质量问题，成为现代设计改革的重要节点。","工艺美术运动、新艺术运动、装饰艺术运动和现代主义相继回应工业化、城市化和新材料。","设计师从工匠、艺术家和建筑师中逐渐分化，企业识别、广告、产品和环境设计开始职业化。","标准化、批量生产、铁路与城市系统推动字体、标识、包装和公共视觉系统发展。"],"events":[{"year":"1803—1815年","label":"拿破仑战争"},{"year":"1815年","label":"维也纳会议"},{"year":"1848年","label":"欧洲革命与《共产党宣言》"},{"year":"1861年","label":"俄国农奴制改革"},{"year":"1861—1865年","label":"美国南北战争"},{"year":"1868年","label":"日本明治维新开始"},{"year":"1871年","label":"德意志统一与巴黎公社"},{"year":"19世纪70年代后","label":"第二次工业革命推进"},{"year":"20世纪初","label":"世界殖民体系形成"}]},{"id":"interwar","title":"两次世界大战之间","range":"1914—1945年","summary":"一战、俄国革命、经济大危机、法西斯兴起和二战构成剧烈动荡期，现代主义设计在欧洲形成并向美国传播。","lanes":[{"name":"战争与革命","items":["第一次世界大战","俄国十月革命","苏联国内战争和制度建设","第二次世界大战"]},{"name":"经济与秩序","items":["凡尔赛—华盛顿体系","1929年经济大危机","美国罗斯福新政","国家干预增强"]},{"name":"法西斯与反法西斯","items":["德国法西斯统治","日本军部法西斯化","局部反法西斯战争","世界反法西斯同盟建立"]}],"designContext":["包豪斯、风格派、构成主义和现代建筑运动共同奠定现代主义设计语言。","装饰艺术运动连接传统装饰、现代材料和都市消费，流线型设计体现美国商业设计兴起。","战争、经济危机和新政使设计与社会需求、就业、宣传和公共工程发生更紧密联系。","欧洲设计师流亡推动现代主义教育和设计方法向美国及全球扩散。"],"events":[{"year":"1914—1918年","label":"第一次世界大战"},{"year":"1917年","label":"俄国十月革命"},{"year":"1919年","label":"巴黎和会与包豪斯创立"},{"year":"1929年","label":"经济大危机爆发"},{"year":"1933年","label":"罗斯福新政与德国法西斯上台"},{"year":"1939—1945年","label":"第二次世界大战"},{"year":"1945年","label":"二战结束"}]},{"id":"postwar","title":"二战后的世界","range":"1945年至今","summary":"冷战、去殖民化、福利国家、消费社会、欧洲一体化、全球化和信息技术革命塑造当代设计格局。","lanes":[{"name":"国际秩序","items":["美苏冷战","北约与华约","朝鲜战争、越南战争","欧洲一体化","东欧剧变与苏联解体"]},{"name":"经济与社会","items":["布雷顿森林体系","国家垄断资本主义和福利国家","石油危机与滞胀","经济全球化","世界贸易组织成立"]},{"name":"技术与文化","items":["日本和欧洲经济崛起","亚洲四小龙","计算机与互联网","政治多极化和文化多元"]}],"designContext":["国际主义风格、乌尔姆设计学院、博朗和系统设计强化理性主义与企业设计体系。","斯堪的纳维亚、意大利、日本设计形成不同国家路径，设计与产业政策、生活方式结合。","波普、后现代主义、孟菲斯等运动反思单一功能主义，强调符号、情感、地域和多元文化。","品牌、广告、交互、服务、可持续和人工智能成为设计史论新增议题。"],"events":[{"year":"1947年","label":"杜鲁门主义"},{"year":"1949年","label":"北约成立"},{"year":"1955年","label":"华约成立"},{"year":"1967年","label":"欧洲共同体成立"},{"year":"1973年","label":"石油危机"},{"year":"1991年","label":"苏联解体"},{"year":"1993年","label":"欧盟成立"},{"year":"1995年","label":"世界贸易组织成立"},{"year":"2001年","label":"美国“9·11”事件"}]}]},"framework":{"subjects":[{"id":"china","name":"中国设计史 / 中国工艺美术史","units":["史前设计：石器、彩陶、玉器、早期建筑与纺织意识","夏商周：青铜礼器、陶瓷、玉器、染织、漆器与礼制纹样","春秋战国：青铜新工艺、漆器、染织、器物思想与《考工记》","秦汉：铜器、漆器、陶瓷、染织、画像砖石、灯具与造物制度","魏晋南北朝：青瓷、佛教艺术、民族交融与外来工艺","隋唐五代：陶瓷、金银器、丝织、印染、家具、书籍装帧与中外交流","宋辽金西夏：名窑瓷器、文人审美、家具、印刷、商业美术与民族工艺","元代：青花、釉里红、织金、漆器与多民族工艺交流","明清：陶瓷、家具、染织、刺绣、漆器、金属工艺、园林与设计文献","近现代：工业化转型、月份牌、广告、服饰、建筑、设计教育与设计组织","新中国与当代：工艺美术改造、现代设计体系、品牌、视觉传达与数字化设计"]},{"id":"world","name":"外国设计史 / 世界现代设计史","units":["工业革命与现代设计开端：水晶宫博览会、设计改革与早期工业化矛盾","艺术与手工艺运动：拉斯金、莫里斯、行会实践及其局限","新艺术运动：法国、比利时、西班牙、苏格兰、德国等地域分支","装饰艺术运动：几何装饰、新材料、都市消费与欧美差异","现代主义运动：德意志制造联盟、风格派、构成主义、芝加哥学派与现代建筑思想","包豪斯：发展阶段、基础课程、作坊制、师资、历史贡献与局限","美国工业设计兴起：流线型、职业设计师、有计划废止制与消费主义","战后设计：乌尔姆、博朗、系统设计、国际主义、斯堪的纳维亚、意大利、日本","波普与激进设计：大众文化、反设计、孟菲斯与后现代主义","当代设计：绿色设计、人性化设计、非物质设计、交互、服务与智能设计"]},{"id":"theory","name":"设计学概论 / 设计理论","units":["设计的定义、特征与分类","设计与艺术、技术、经济、文化的关系","设计师角色、设计教育与职业伦理","设计批评的对象、主体、标准与方法","中国古代设计思想、造物原则与重要文献","可持续、包容性、情感化、服务设计、数字智能等当代议题"]}],"questionTypes":[{"id":"choice","name":"选择题","skeleton":"识别题干限定词，排除时间、人物、地点、著作和特征错配项。"},{"id":"fill","name":"填空题","skeleton":"记忆年代、人物、著作、机构、作品、工艺名词和风格口号。"},{"id":"tf","name":"判断/辨析","skeleton":"先判断正误，再指出混淆点并给出正确表述。"},{"id":"term","name":"名词解释","skeleton":"定义定位 → 时代/人物/地域 → 核心特征或工艺 → 代表作品/著作 → 历史影响。"},{"id":"short","name":"简答题","skeleton":"总起定性 → 分点作答：背景、特征、代表、影响 → 一句评价收束。"},{"id":"essay","name":"论述题","skeleton":"破题与论点 → 历史背景 → 分维度论证 → 案例支撑 → 辩证评价与当代启示。"},{"id":"material","name":"材料/案例分析","skeleton":"概括材料 → 关联理论/流派/工艺 → 案例比较 → 分析成因、影响与现实意义。"}]},"questions":[{"id":"sample-choice-001","type":"choice","subject":"world","periodId":"late-modern","chapterId":"arts-and-crafts","question":"艺术与手工艺运动的理论指导者通常被认为是？","options":["约翰·拉斯金","勒·柯布西耶","雷蒙德·罗维","迪特·拉姆斯"],"answerIndex":0,"explanation":"拉斯金强调艺术与劳动、自然和社会道德的关系；莫里斯是重要实践者。","tags":["工艺美术运动","人物"]},{"id":"sample-term-001","type":"term","subject":"world","periodId":"interwar","chapterId":"bauhaus","question":"包豪斯","answer":{"summary":"1919年在德国魏玛成立的现代设计学校，是现代主义设计教育和实践的重要中心。","points":["创办者：格罗皮乌斯；经历魏玛、德绍、柏林等阶段。","教学特征：艺术与技术统一、作坊制、基础课、材料与形式训练。","代表人物：伊顿、康定斯基、克利、莫霍里-纳吉等。","历史影响：奠定现代设计教育体系；局限是理性化和标准化也可能带来单一化。"],"examples":["包豪斯校舍","瓦西里椅"]},"tags":["现代主义","设计教育"]},{"id":"sample-short-001","type":"short","subject":"china","periodId":"ancient","chapterId":"song-ceramics","question":"简述宋代陶瓷的主要艺术成就。","answer":{"summary":"宋代陶瓷在釉色、器型、窑口体系和审美趣味上都达到很高水平。","points":["名窑众多：汝、官、哥、钧、定及龙泉、景德镇、磁州窑等各具特色。","釉色含蓄：追求青瓷、白瓷、窑变等自然釉色，少繁饰而重质地。","器型洗练：造型比例克制，适应饮茶、插花、焚香和日常陈设。","工艺成熟：成型、施釉、烧成和装饰技法丰富，商品化和海外贸易发展。","审美影响：体现文人审美、理性秩序与日常生活结合，成为后世陶瓷典范。"]},"tags":["中国陶瓷","宋代"]}],"sources":{"local":[{"id":"world-timeline-pdf","title":"世界史时间轴.pdf","path":"/Users/mac/Downloads/Sorted/PDFs/世界史时间轴.pdf","note":"6页 PowerPoint 导出的世界史时间轴；仓库只保存整理后的结构化摘要，不复制原 PDF。"}],"publicSyllabi":[{"title":"北京工业大学2026年硕士研究生招生考试大纲：设计史论","url":"https://yanzhao.bjut.edu.cn/system/_content/download.jsp?owner=1995908470&urltype=news.DownloadAttachUrl&wbfileid=5CCD20AD9BAD0A021455144E37AC5B68","note":"名词解释、简答、论述题型样例。"},{"title":"南通大学2027年《中外设计史》复习大纲（838）","url":"https://ysxy.ntu.edu.cn/_upload/article/files/a0/f4/a6a8d9ed4d12bfb464144eb540cf/32331d94-c7c2-4144-bed8-6cf5f7584292.pdf","note":"中国设计史与西方设计史范围、题型和参考书样例。"},{"title":"江苏大学设计史及理论样题","url":"https://yz.ujs.edu.cn/system/resource/storage/download.jsp?mark=RDczNzU3QzM1QTM3NEVCMjA5NjNENzdEMEI2M0U4RTYvNkVEQ0RENkEvNTRBNjE=&urltype=news.DownloadAttachUrl&filename=337%EF%BC%8D%E8%AE%BE%E8%AE%A1%E5%8F%B2%E5%8F%8A%E7%90%86%E8%AE%BA.pdf","note":"填空、名词解释、材料分析、简答和论述题型样例。"}],"copyright":"公开仓库不提交教材 OCR、商业题库、机构讲义或来源不明真题；个人资料通过页面导入或放入 private-data/。"},"atlas":{"provider":{"name":"江山时序 · 中国历史交互地图时间轴","repo":"https://github.com/DeanChensj/jiangshan-map","demo":"https://deanchen.me/jiangshan-map/","license":"项目代码与项目自编数据采用 GPL-3.0；CHGIS 派生的府级边界遵循其单独条款，仅可学术非商用且不得再分发。","integration":"当前仓库不复制上游代码、GeoJSON、瓦片或 CHGIS 数据，只生成官方站点深度链接和按需嵌入预览；地图内容与可用性由上游站点提供。"},"links":[{"id":"qin-han","designPeriod":"秦汉","title":"大一统制度与官手工业","why":"郡县制、度量衡、官营作坊和城市格局，是理解铜器、漆器、陶瓷、纺织、建筑与器物标准化的重要背景。","target":{"year":-221,"place":"咸阳"}},{"id":"wei-jin","designPeriod":"魏晋南北朝","title":"民族交融、佛教艺术与青瓷发展","why":"政权分立、人口迁徙和佛教传播推动石窟、陶瓷、服饰、家具与外来纹样的交融。","target":{"year":383}},{"id":"sui-tang","designPeriod":"隋唐","title":"长安、丝绸之路与中外工艺交流","why":"都城制度、丝路贸易和贵族消费带动金银器、丝织、陶瓷、印染与建筑装饰的繁荣。","target":{"year":741,"place":"长安"}},{"id":"song","designPeriod":"宋辽金西夏","title":"城市经济、名窑、印刷与文人审美","why":"科举、市民社会、印刷出版和海外贸易共同影响瓷器、家具、书籍、商业美术与器物审美。","target":{"event":"jingkang"}},{"id":"yuan","designPeriod":"元代","title":"跨欧亚交流与青花、织金工艺","why":"欧亚通道、多民族工艺和海外市场促进青花、釉里红、织金、漆器及伊斯兰装饰因素的传播。","target":{"year":1288}},{"id":"ming","designPeriod":"明代","title":"两京制度、江南市镇与工艺成熟","why":"南京、北京和江南市镇构成家具、陶瓷、染织、出版与园林设计的重要消费网络。","target":{"year":1415,"place":"应天"}},{"id":"qing","designPeriod":"清代","title":"宫廷工艺、外销贸易与地方工艺体系","why":"造办处、江南织造、外销瓷和商路网络推动精细工艺、地域风格与跨文化装饰需求。","target":{"year":1700}},{"id":"modern","designPeriod":"晚清—近代","title":"工业化、通商口岸与设计转型","why":"机器生产、报刊广告、城市建筑、服饰变化和设计教育兴起，构成中国现代设计的转型语境。","target":{"year":1840}}]}};
   </script>
   <script>(() => {
   'use strict';
@@ -141,11 +146,23 @@ a:hover{text-decoration:underline}
   const state = {
     route: D.meta.defaultRoute || 'home',
     periodId: D.worldHistory.periods[0]?.id,
-    subject: D.framework.subjects[0]?.id
+    subject: D.framework.subjects[0]?.id,
+    atlasId: D.atlas.links[0]?.id,
+    atlasLoaded: false
   };
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
   const periodName = id => D.worldHistory.periods.find(x => x.id === id)?.title || '';
+  function atlasUrl(link, embed = false) {
+    const url = new URL(D.atlas.provider.demo);
+    Object.entries(link.target || {}).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        url.searchParams.set(key, String(value));
+      }
+    });
+    if (embed) url.searchParams.set('embed', '1');
+    return url.toString();
+  }
   const responseOf = id => progress.responses[id] ||= {};
   const isAnswered = q => {
     const r = progress.responses[q.id];
@@ -169,6 +186,7 @@ a:hover{text-decoration:underline}
               <h3>学习</h3>
               <button class="nav-btn" data-route="home">总览</button>
               <button class="nav-btn" data-route="history">世界史坐标</button>
+              <button class="nav-btn" data-route="atlas">历史地图</button>
               <button class="nav-btn" data-route="framework">知识框架</button>
               <button class="nav-btn" data-route="exam">题库自测</button>
               <button class="nav-btn" data-route="sources">资料来源</button>
@@ -202,7 +220,10 @@ a:hover{text-decoration:underline}
         <section class="card hero">
           <h2>从历史坐标进入</h2>
           <p>按古代、中古、近代、两次大战之间和战后六个阶段，查看政治经济脉络如何影响工艺、设计运动和职业设计师的出现。</p>
-          <div class="actions"><button class="btn dark" data-go="history">打开世界史坐标</button></div>
+          <div class="actions">
+            <button class="btn dark" data-go="history">打开世界史坐标</button>
+            <button class="btn" data-go="atlas">中国史地图</button>
+          </div>
         </section>
         <section class="card">
           <h2>题库闭环</h2>
@@ -248,6 +269,54 @@ a:hover{text-decoration:underline}
           <div>${period.events.map(e => `
             <div class="timeline-event"><span class="year">${esc(e.year)}</span>${esc(e.label)}</div>
           `).join('')}</div>
+        </section>
+      </div>`;
+  }
+
+  function atlasView() {
+    const provider = D.atlas.provider;
+    const link = D.atlas.links.find(x => x.id === state.atlasId) || D.atlas.links[0];
+    const fullUrl = atlasUrl(link, false);
+    const embedUrl = atlasUrl(link, true);
+    return `
+      <div class="page-head">
+        <h1>历史地图</h1>
+        <p>把中国设计史时期定位到江山时序的疆域、城市、事件和人物路线。地图由上游站点渲染，当前仓库只维护设计史专题与地图参数的映射。</p>
+      </div>
+      <div class="notice">
+        <strong>${esc(provider.name)}</strong><br>
+        ${esc(provider.license)}<br>
+        ${esc(provider.integration)}
+        <div class="actions">
+          <a class="btn" href="${esc(provider.repo)}" target="_blank" rel="noreferrer">上游代码仓库</a>
+          <a class="btn primary" href="${esc(provider.demo)}" target="_blank" rel="noreferrer">打开完整地图</a>
+        </div>
+      </div>
+      <div class="split atlas-layout">
+        <section class="card list">
+          ${D.atlas.links.map(x => `
+            <button class="list-btn ${x.id === link.id ? 'active' : ''}" data-atlas="${x.id}">
+              <strong>${esc(x.designPeriod)}</strong>
+              <span class="range">${esc(x.title)}</span>
+            </button>`).join('')}
+        </section>
+        <section class="card">
+          <h2>${esc(link.designPeriod)} · ${esc(link.title)}</h2>
+          <p>${esc(link.why)}</p>
+          <div class="actions">
+            <button class="btn primary" data-atlas-load>${state.atlasLoaded ? '刷新嵌入地图' : '加载嵌入地图'}</button>
+            <a class="btn" href="${esc(fullUrl)}" target="_blank" rel="noreferrer">在新窗口定位</a>
+          </div>
+          <div class="atlas-stage">
+            ${state.atlasLoaded ? `
+              <iframe class="atlas-frame" src="${esc(embedUrl)}" title="${esc(link.title)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            ` : `
+              <div class="atlas-placeholder">
+                <strong>地图按需加载</strong>
+                <p>点击“加载嵌入地图”后会连接上游站点；也可以在新窗口打开完整交互。</p>
+              </div>
+            `}
+          </div>
         </section>
       </div>`;
   }
@@ -360,6 +429,7 @@ a:hover{text-decoration:underline}
   const views = {
     home: homeView,
     history: historyView,
+    atlas: atlasView,
     framework: frameworkView,
     exam: examView,
     sources: sourcesView
@@ -395,6 +465,21 @@ a:hover{text-decoration:underline}
     const periodBtn = event.target.closest('[data-period]');
     if (periodBtn) {
       state.periodId = periodBtn.dataset.period;
+      render();
+      return;
+    }
+
+    const atlasBtn = event.target.closest('[data-atlas]');
+    if (atlasBtn) {
+      state.atlasId = atlasBtn.dataset.atlas;
+      state.atlasLoaded = true;
+      render();
+      return;
+    }
+
+    const atlasLoadBtn = event.target.closest('[data-atlas-load]');
+    if (atlasLoadBtn) {
+      state.atlasLoaded = true;
       render();
       return;
     }

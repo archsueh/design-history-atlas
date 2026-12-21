@@ -34,8 +34,22 @@ def validate(data: dict) -> None:
     framework = data["framework"]
     questions = data["questions"]
     sources = data["sources"]
+    atlas = data["atlas"]
 
     require(meta.get("name"), "meta.name is required")
+    require(atlas.get("provider", {}).get("demo"), "atlas.provider.demo is required")
+    atlas_links = atlas.get("links", [])
+    require(len(atlas_links) >= 6, "atlas should contain period deep links")
+    atlas_ids = [x.get("id") for x in atlas_links]
+    require(all(atlas_ids), "atlas links need ids")
+    require(len(atlas_ids) == len(set(atlas_ids)), "atlas link ids must be unique")
+    for link in atlas_links:
+        target = link.get("target", {})
+        require(isinstance(target, dict) and target, f"{link.get('id')} needs target params")
+        require(
+            any(k in target for k in ("year", "place", "event", "person")),
+            f"{link.get('id')} target needs year/place/event/person"
+        )
     require(len(history.get("periods", [])) == 6, "worldHistory should contain six periods")
     for period in history["periods"]:
         for key in ("id", "title", "range", "summary", "lanes", "designContext", "events"):
@@ -79,6 +93,7 @@ def main() -> int:
         "framework": load_json("design-framework.json"),
         "questions": load_json("questions.sample.json"),
         "sources": load_json("sources.json"),
+        "atlas": load_json("atlas.json"),
     }
     validate(data)
 
@@ -101,7 +116,8 @@ def main() -> int:
     print(f"built {output} ({output.stat().st_size:,} bytes)")
     print(f"periods={len(data['worldHistory']['periods'])} "
           f"units={sum(len(s['units']) for s in data['framework']['subjects'])} "
-          f"questions={len(data['questions'])}")
+          f"questions={len(data['questions'])} "
+          f"atlasLinks={len(data['atlas']['links'])}")
     return 0
 
 
