@@ -13,6 +13,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from provenance import load_catalog, merge_source_refs, resolve_source
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUTS = [
     ROOT / "private-data" / "parsed-questions.jsonl",
@@ -21,6 +23,7 @@ DEFAULT_INPUTS = [
 DEFAULT_DIST = ROOT / "dist" / "index.html"
 DEFAULT_OUT = ROOT / "private-data" / "设计史题库-私有解析版.html"
 CORRECTIONS_PATH = ROOT / "tools" / "ocr_corrections.json"
+SOURCE_CATALOG = load_catalog()
 CORRECTABLE_FIELDS = ("question", "answerText", "explanation", "chapter", "section")
 
 
@@ -180,7 +183,9 @@ def dedupe_key(q: dict) -> str:
 
 
 def public_record(q: dict) -> dict:
-    source = q.get("source") or {}
+    raw_source_refs = q.get("sourceRefs") or [resolve_source(q, SOURCE_CATALOG)]
+    first_ref = raw_source_refs[0] if raw_source_refs else {}
+    source_refs = [public_source_ref(ref) for ref in raw_source_refs]
     return {
         "id": q["id"],
         "type": q.get("type", "unknown"),
@@ -196,7 +201,10 @@ def public_record(q: dict) -> dict:
         "correctionCount": q.get("correctionCount", 0),
         "answerKeyBlob": q.get("answerKeyBlob", ""),
         "private": True,
-        "sourceDoc": source.get("fileName") or source.get("docId") or "",
+        "sourceDocId": first_ref.get("docId", ""),
+        "sourcePage": first_ref.get("page"),
+        "sourceLocator": first_ref.get("locator", ""),
+        "sourceRefs": source_refs,
         "duplicateCount": q.get("duplicateCount", 1),
     }
 
@@ -211,18 +219,20 @@ def load_and_dedupe(paths: list[Path]) -> list[dict]:
         raw_count += 1
         q = clean_question_record(json.loads(line))
         key = dedupe_key(q)
+        source_ref = resolve_source(q, SOURCE_CATALOG)
         q["_key"] = key
         q["_score"] = len(q.get("answerText", "")) + len(q.get("explanation", ""))
-        q["_sourceName"] = (q.get("source") or {}).get("fileName", "")
+        q["_sourceRefs"] = [source_ref]
         existing = groups.get(key)
         if existing is None:
-            q["_sources"] = {q["_sourceName"]}
             q["duplicateCount"] = 1
             groups[key] = q
             continue
 
         existing["duplicateCount"] += 1
-        existing.setdefault("_sources", set()).add(q["_sourceName"])
+        existing["_sourceRefs"] = merge_source_refs(
+            existing.get("_sourceRefs"), [source_ref]
+        )
         merged_refs = list(dict.fromkeys(
             (existing.get("examRefs") or []) + (q.get("examRefs") or [])
         ))
@@ -231,16 +241,17 @@ def load_and_dedupe(paths: list[Path]) -> list[dict]:
         if not existing.get("chapter") and q.get("chapter"):
             existing["chapter"] = q["chapter"]
         if q.get("_score", 0) > existing.get("_score", 0):
-            sources = existing.get("_sources", set())
             duplicate_count = existing.get("duplicateCount", 1)
-            q["_sources"] = sources | {q["_sourceName"]}
+            q["_sourceRefs"] = merge_source_refs(
+                existing.get("_sourceRefs"), [source_ref]
+            )
             q["duplicateCount"] = duplicate_count
             groups[key] = q
 
     records = []
     for q in groups.values():
-        q["sourceDocs"] = sorted(x for x in q.pop("_sources", set()) if x)
-        for field in ("_key", "_score", "_sourceName"):
+        q["sourceRefs"] = q.pop("_sourceRefs", [])
+        for field in ("_key", "_score"):
             q.pop(field, None)
         records.append(public_record(q))
 
@@ -248,12 +259,26 @@ def load_and_dedupe(paths: list[Path]) -> list[dict]:
     return records, raw_count
 
 
-def inject(html: str, questions: list[dict]) -> str:
-    payload = json.dumps(questions, ensure_ascii=False).replace("</", "<\\/")
-    tag = f'<script id="private-question-data">window.PRIVATE_QUESTIONS={payload};</script>'
+def public_source_ref(ref: dict) -> dict:
+    if ref.get("docId") in SOURCE_CATALOG["by_prefix"]:
+        return {"docId": ref.get("docId", ""), "page": ref.get("page")}
+    keys = (
+        "docId", "title", "shortTitle", "originalWork", "medium",
+        "mediumLabel", "page", "locator"
+    )
+    return {key: ref.get(key, "") for key in keys}
+
+
+def inject(html: str, questions: list[dict], catalog: dict) -> str:
+    question_payload = json.dumps(questions, ensure_ascii=False).replace("</", "<\\/")
+    catalog_payload = json.dumps(catalog, ensure_ascii=False).replace("</", "<\\/")
+    tags = (
+        f'<script id="private-source-catalog">window.PRIVATE_SOURCE_CATALOG={catalog_payload};</script>\n'
+        f'<script id="private-question-data">window.PRIVATE_QUESTIONS={question_payload};</script>'
+    )
     if "</head>" in html:
-        return html.replace("</head>", f"{tag}\n</head>", 1)
-    return tag + html
+        return html.replace("</head>", f"{tags}\n</head>", 1)
+    return tags + html
 
 
 def main() -> int:
@@ -271,7 +296,11 @@ def main() -> int:
         raise SystemExit(f"missing built html: {args.dist}; run tools/build.py first")
 
     questions, raw_count = load_and_dedupe(inputs)
-    html = inject(args.dist.read_text(encoding="utf-8"), questions)
+    html = inject(
+        args.dist.read_text(encoding="utf-8"),
+        questions,
+        SOURCE_CATALOG["raw"],
+    )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html, encoding="utf-8")
 

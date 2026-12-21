@@ -46,9 +46,56 @@
     }
     return { ...q, options, answerIndex };
   };
+  const PRIVATE_SOURCE_CATALOG = window.PRIVATE_SOURCE_CATALOG || { documents: [] };
   const QUESTIONS = D.questions.concat(window.PRIVATE_QUESTIONS || []).map(normalizeQuestion);
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
+
+  function sourceLocatorOf(ref, catalogDoc) {
+    if (ref.locator) return ref.locator;
+    const page = ref.page || null;
+    if (!page) return '';
+    return catalogDoc?.medium === 'scanned-ocr'
+      ? `PDF p.${page}；OCR p${String(page).padStart(4, '0')}`
+      : `PDF p.${page}`;
+  }
+
+  function sourceRefsOf(q) {
+    let refs = [];
+    if (Array.isArray(q.sourceRefs) && q.sourceRefs.length) {
+      refs = q.sourceRefs;
+    } else if (q.sourceTitle || q.sourceDoc) {
+      refs = [{
+        title: q.sourceTitle || q.sourceDoc,
+        shortTitle: q.sourceShortTitle || q.sourceTitle || q.sourceDoc,
+        mediumLabel: q.sourceKind || '',
+        page: q.sourcePage || null,
+        locator: q.sourceLocator || ''
+      }];
+    }
+    return refs.map(ref => {
+      const catalogDoc = PRIVATE_SOURCE_CATALOG.documents.find(x => x.shaPrefix === ref.docId);
+      const title = ref.title || catalogDoc?.title || ref.docId || '未登记底本';
+      return {
+        ...ref,
+        title,
+        shortTitle: ref.shortTitle || catalogDoc?.shortTitle || title,
+        originalWork: ref.originalWork || catalogDoc?.originalWork || '',
+        mediumLabel: ref.mediumLabel || (catalogDoc?.medium === 'scanned-ocr'
+          ? '扫描影印/OCR'
+          : catalogDoc?.medium === 'text-pdf' ? '文本 PDF' : ''),
+        locator: sourceLocatorOf(ref, catalogDoc)
+      };
+    });
+  }
+
+  function sourceLabel(q) {
+    return sourceRefsOf(q).map(r => {
+      const name = r.shortTitle || r.title || '';
+      const page = r.locator || (r.page ? `PDF p.${r.page}` : '');
+      return [name, page].filter(Boolean).join(' · ');
+    }).join('；');
+  }
   const periodName = id => D.worldHistory.periods.find(x => x.id === id)?.title || '';
   function atlasUrl(link, embed = false) {
     const provider = link.map === 'world' ? D.atlas.worldProvider : D.atlas.provider;
@@ -446,6 +493,7 @@
           subjectName,
           q.periodId ? periodName(q.periodId) : '',
           q.chapter || '',
+          sourceLabel(q),
           ...(q.examRefs || []).slice(0, 2),
           q.reviewStatus === 'needs_proofread' ? '解析待校对' : '',
           q.private ? '私有资料' : ''
@@ -528,6 +576,7 @@
     const options = q.options || [];
     const longOptions = options.some(opt => String(opt).length > 24);
     const refs = (q.examRefs || []).filter(Boolean);
+    const sourceText = sourceLabel(q);
     const proofBits = [];
     if (q.chapter) proofBits.push(q.chapter);
     if (q.correctionCount) proofBits.push(`构建层校词 ${q.correctionCount} 处`);
@@ -544,7 +593,8 @@
             <ol class="paper-options ${longOptions ? 'is-long' : ''}">
               ${options.map((opt, i) => `<li><span class="opt-key">${String.fromCharCode(65 + i)}.</span><span>${longText(opt)}</span></li>`).join('')}
             </ol>` : ''}
-          ${proofBits.length ? `<div class="paper-proof">${proofBits.map(x => esc(x)).join(' · ')}</div>` : ''}
+          ${sourceText ? `<div class="paper-source no-print">底本出处：${esc(sourceText)}</div>` : ''}
+          ${proofBits.length ? `<div class="paper-proof no-print">${proofBits.map(x => esc(x)).join(' · ')}</div>` : ''}
           ${paperAnswer(q, revealed)}
         </div>
       </article>`;
@@ -631,16 +681,69 @@
     return paperExamView(visibleQuestions, counts, filterTypes);
   }
 
+  function privateSourceGroups() {
+    const groups = new Map();
+    QUESTIONS.filter(q => q.private).forEach(q => {
+      sourceRefsOf(q).forEach(r => {
+        const key = r.docId || r.title || r.shortTitle;
+        if (!key) return;
+        if (!groups.has(key)) {
+          groups.set(key, {
+            ...r,
+            count: 0,
+            pages: new Set()
+          });
+        }
+        const group = groups.get(key);
+        group.count += 1;
+        if (Number.isInteger(r.page)) group.pages.add(r.page);
+      });
+    });
+
+    return [...groups.values()].map(g => {
+      const catalogDoc = PRIVATE_SOURCE_CATALOG.documents.find(x => x.shaPrefix === g.docId);
+      const pages = [...g.pages].sort((a, b) => a - b);
+      const pageRange = pages.length
+        ? (pages.length <= 8 ? pages.join('、') : `${pages[0]}–${pages[pages.length - 1]}（题目起始页覆盖 ${pages.length} 页）`)
+        : '';
+      return {
+        ...g,
+        pageRange,
+        note: catalogDoc?.bibliographicNote || '',
+        urls: catalogDoc?.referenceUrls || []
+      };
+    });
+  }
+
   function sourcesView() {
+    const privateGroups = privateSourceGroups();
     return `
-      <div class="page-head"><h1>资料来源与数据边界</h1><p>本地资料只记录路径和整理摘要；公开链接仅作为题型与通用范围样例。</p></div>
+      <div class="page-head">
+        <h1>资料来源与数据边界</h1>
+        <p>题后院校年份是原书收录的真题来源；底本出处记录书目名称、PDF/OCR 物理页码和资料形态。本机绝对路径不作为来源展示。</p>
+      </div>
+      ${privateGroups.length ? `
+        <section class="card">
+          <h2>题库影印与文本底本</h2>
+          ${privateGroups.map(x => `
+            <div class="source-item">
+              <span class="source-kind">${esc(x.mediumLabel || '题库底本')}</span>
+              <strong>${esc(x.title || x.shortTitle)}</strong>
+              ${x.originalWork ? `<p class="source-original">对应教材：${esc(x.originalWork)}</p>` : ''}
+              <p>去重题目来源关联 ${x.count} 条${x.pageRange ? `；${esc(x.pageRange)}` : ''}。页码按题目起始位置对应的 PDF 物理页记录。</p>
+              ${x.note ? `<p class="source-note">${esc(x.note)}</p>` : ''}
+              ${x.urls.length ? x.urls.map(url => `
+                <a class="source-reference" href="${esc(url)}" target="_blank" rel="noreferrer">公开书目/商品页核验</a>
+              `).join('') : ''}
+            </div>`).join('')}
+        </section>` : ''}
       <section class="card">
-        <h2>本地资料</h2>
+        <h2>本地解析集合</h2>
         ${D.sources.local.map(x => `
           <div class="source-item">
-            <span class="source-kind">${esc('PDF')}</span><strong>${esc(x.title)}</strong>
+            <span class="source-kind">${esc(x.kind || '资料集合')}</span><strong>${esc(x.title)}</strong>
             <p>${esc(x.note)}</p>
-            <code>${esc(x.path)}</code>
+            ${x.locator ? `<p class="source-locator">${esc(x.locator)}</p>` : ''}
           </div>`).join('')}
       </section>
       <section class="card">

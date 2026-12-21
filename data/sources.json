@@ -2,15 +2,17 @@
   "local": [
     {
       "id": "world-timeline-pdf",
-      "title": "世界史时间轴.pdf",
-      "path": "/Users/mac/Downloads/Sorted/PDFs/世界史时间轴.pdf",
-      "note": "6页 PowerPoint 导出的世界史时间轴；仓库只保存整理后的结构化摘要，不复制原 PDF。"
+      "title": "《世界史时间轴》整理底本",
+      "kind": "结构化年表",
+      "locator": "原始 PDF 仅保存在本机资料目录，不写入公开仓库；仓库只保存整理后的结构化摘要。",
+      "note": "6 页时间轴内容整理；具体年代和事件因果在正式背诵前仍需对照教材或权威年表。"
     },
     {
       "id": "yunyi-exam-materials",
-      "title": "26 云艺考研资料目录",
-      "path": "/Users/mac/Downloads/26 云艺",
-      "note": "文本抽取、OCR 缓存、去重 manifest 和解析 JSONL 均保存在 private-data/；自动解析题目需人工校对。"
+      "title": "考研资料文本与 OCR 解析集合",
+      "kind": "私有解析数据",
+      "locator": "原始 PDF、OCR 页图、抽取文本、manifest 和 JSONL 均位于 private-data/，不提交公开仓库。",
+      "note": "题库题目按底本书目、PDF 页码和题内院校真题来源分层记录；自动解析题目需人工校对。"
     }
   ],
   "publicSyllabi": [

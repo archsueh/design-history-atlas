@@ -408,7 +408,17 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   padding:3px 8px;
   margin-right:8px;
 }
-.source-item code{font-family:var(--mono);font-size:11px;color:var(--muted);word-break:break-all}
+.source-item code,.source-locator{font-family:var(--mono);font-size:11px;color:var(--muted);word-break:break-all}
+.source-original{font-weight:600}
+.source-note{color:var(--muted);font-size:12px;line-height:1.7}
+.source-reference{display:inline-block;margin-top:6px;font-size:12px}
+.paper-source{
+  margin-top:5px;
+  font-family:var(--sans);
+  font-size:10.5px;
+  color:#666;
+  letter-spacing:.01em;
+}
 .footer{color:var(--muted);font-size:12px;margin-top:24px}
 
 .atlas-layout{grid-template-columns:300px minmax(0,1fr)}
@@ -645,7 +655,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 @media print{
   @page{margin:14mm}
   body{background:#fff}
-  .topbar,.sidebar,.exam-toolbar,.exam-filters,.exam-page-head,.footer{display:none!important}
+  .topbar,.sidebar,.exam-toolbar,.exam-filters,.exam-page-head,.footer,.no-print{display:none!important}
   .app,.layout,.main,.container{display:block;width:auto;max-width:none;padding:0;margin:0}
   .exam-sheet{
     max-width:none;

@@ -13,6 +13,8 @@ import json
 import re
 from pathlib import Path
 
+from provenance import load_catalog, resolve_source
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OCR_DIR = ROOT / "private-data" / "ocr"
 DEFAULT_QUESTIONS = [
@@ -20,6 +22,11 @@ DEFAULT_QUESTIONS = [
     ROOT / "private-data" / "parsed-china-questions.jsonl",
 ]
 DEFAULT_OUT = ROOT / "private-data" / "ocr-quality-audit.csv"
+SOURCE_CATALOG = load_catalog()
+DATASET_LABELS = {
+    "parsed-questions.jsonl": "世界现代设计史题库解析记录",
+    "parsed-china-questions.jsonl": "中国工艺美术史 OCR 解析记录",
+}
 
 # Multi-character domain errors only. Avoid common words that can be valid in
 # another context (for example “概况” is correct in “发展概况”).
@@ -71,12 +78,17 @@ def context(text: str, start: int, end: int, radius: int = 32) -> str:
     return re.sub(r"\s+", " ", text[a:b]).strip()
 
 
-def add(rows, severity, category, source, locator, matched, suggestion, ctx):
+def add(
+    rows, severity, category, source_title, pdf_page, record_locator,
+    exam_refs, matched, suggestion, ctx
+):
     rows.append({
         "severity": severity,
         "category": category,
-        "source": source,
-        "locator": locator,
+        "sourceTitle": source_title,
+        "pdfPage": pdf_page or "",
+        "recordLocator": record_locator,
+        "examRefs": exam_refs,
         "matched": matched,
         "suggestion": suggestion,
         "context": ctx,
@@ -92,6 +104,13 @@ def audit_ocr_dir(ocr_dir: Path, threshold: float, rows: list[dict]) -> None:
         except (json.JSONDecodeError, OSError):
             continue
         doc_dir = page_file.parents[1].name
+        prefix = doc_dir.split("-", 1)[0]
+        catalog_doc = SOURCE_CATALOG["by_prefix"].get(prefix, {})
+        source_title = catalog_doc.get("title") or doc_dir
+        try:
+            pdf_page = int(page_file.stem[1:])
+        except ValueError:
+            pdf_page = ""
         for block in data.get("ocr_result", []):
             conf = block.get("confidence")
             text = (block.get("content") or "").strip()
@@ -100,13 +119,13 @@ def audit_ocr_dir(ocr_dir: Path, threshold: float, rows: list[dict]) -> None:
             if conf >= threshold:
                 continue
             severity = "high" if conf < 0.8 else "medium" if conf < 0.9 else "low"
-            locator = f"{doc_dir}/{page_file.name}"
+            locator = f"OCR {page_file.name}"
             coords = block.get("top_left_x"), block.get("top_left_y")
             if all(v is not None for v in coords):
                 locator += f" @({coords[0]},{coords[1]})"
             add(
-                rows, severity, "low-confidence-ocr", doc_dir, locator,
-                f"confidence={conf:.4f}", "对照原页图复核缺字/错字", text
+                rows, severity, "low-confidence-ocr", source_title, pdf_page, locator,
+                "", f"confidence={conf:.4f}", "对照原页图复核缺字/错字", text
             )
 
 
@@ -114,32 +133,41 @@ def audit_questions(paths: list[Path], rows: list[dict]) -> None:
     for path in paths:
         if not path.exists():
             continue
+        dataset_label = DATASET_LABELS.get(path.name, path.stem)
         for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip():
                 continue
             try:
                 q = json.loads(line)
             except json.JSONDecodeError:
-                add(rows, "high", "invalid-json", path.name, f"line {line_no}", "", "修复 JSONL 行", line[:160])
+                add(
+                    rows, "high", "invalid-json", dataset_label, "",
+                    f"L{line_no}", "", "", "修复解析记录", line[:160]
+                )
                 continue
             qid = q.get("id", "")
+            source_ref = resolve_source(q, SOURCE_CATALOG)
+            exam_refs = "；".join(q.get("examRefs") or [])
             for field in ("question", "answerText", "explanation", "chapter", "section"):
                 text = str(q.get(field, ""))
                 if not text:
                     continue
-                locator = f"line {line_no} {qid} {field}"
+                locator = f"L{line_no} {qid} {field}"
                 for pattern, suggestion, note in KNOWN_TYPOS:
                     for m in re.finditer(pattern, text):
                         add(
-                            rows, "medium", "known-ocr-typo", path.name, locator,
-                            m.group(0), f"{suggestion}（{note}）",
+                            rows, "medium", "known-ocr-typo",
+                            source_ref["title"], source_ref.get("page"), locator,
+                            exam_refs, m.group(0), f"{suggestion}（{note}）",
                             context(text, m.start(), m.end())
                         )
                 for category, pattern, severity, note in STRUCTURAL_RULES:
                     for m in re.finditer(pattern, text):
                         add(
-                            rows, severity, category, path.name, locator,
-                            m.group(0), note, context(text, m.start(), m.end())
+                            rows, severity, category,
+                            source_ref["title"], source_ref.get("page"), locator,
+                            exam_refs, m.group(0), note,
+                            context(text, m.start(), m.end())
                         )
 
 
@@ -157,12 +185,18 @@ def main() -> int:
     audit_questions(args.questions, rows)
 
     severity_order = {"high": 0, "medium": 1, "low": 2}
-    rows.sort(key=lambda r: (severity_order.get(r["severity"], 9), r["source"], r["locator"]))
+    rows.sort(key=lambda r: (
+        severity_order.get(r["severity"], 9),
+        r["sourceTitle"],
+        r.get("pdfPage") or 0,
+        r["recordLocator"],
+    ))
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=[
-            "severity", "category", "source", "locator", "matched", "suggestion", "context"
+            "severity", "category", "sourceTitle", "pdfPage", "recordLocator",
+            "examRefs", "matched", "suggestion", "context"
         ])
         writer.writeheader()
         writer.writerows(rows)

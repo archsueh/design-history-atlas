@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "note": "可公开的书目性底本目录。本机绝对路径、商业题库全文和 OCR 缓存仍只保存在 private-data/，不进入公开仓库。页码指解析/OCR 使用的 PDF 物理页。",
+  "documents": [
+    {
+      "shaPrefix": "e7fdb836c0",
+      "legacyDocIds": ["ocr.txt"],
+      "subjects": ["china"],
+      "title": "田自秉《中国工艺美术史》配套题库【名校考研真题＋章节题库＋模拟试题】",
+      "shortTitle": "中国工艺美术史配套题库",
+      "originalWork": "田自秉《中国工艺美术史》",
+      "medium": "scanned-ocr",
+      "pdfPages": 50,
+      "bibliographicNote": "扫描影印 PDF；OCR 文本块另存页图 JSON。公开商品页显示为圣才电子书/圣才考研网配套题库，具体版次、ISBN 与出版项以原书版权页为准。",
+      "referenceUrls": [
+        "https://yunqi.qq.com/bqq/urlwpetucl"
+      ]
+    },
+    {
+      "shaPrefix": "05cd3028c3",
+      "legacyDocIds": [],
+      "subjects": ["world"],
+      "title": "王受之《世界现代设计史》配套题库【名校考研真题＋章节题库＋模拟试题】",
+      "shortTitle": "世界现代设计史配套题库（名校真题版）",
+      "originalWork": "王受之《世界现代设计史》",
+      "medium": "text-pdf",
+      "pdfPages": 142,
+      "bibliographicNote": "文本型 PDF；具体版次、ISBN 与出版项以原书版权页为准。",
+      "referenceUrls": []
+    },
+    {
+      "shaPrefix": "7987a04e5b",
+      "legacyDocIds": [],
+      "subjects": ["world"],
+      "title": "《世界现代设计史》配套题库【考研真题精选＋章节题库】",
+      "shortTitle": "世界现代设计史配套题库（考研真题版）",
+      "originalWork": "《世界现代设计史》",
+      "medium": "text-pdf",
+      "pdfPages": 114,
+      "bibliographicNote": "文本型 PDF；具体编者、版次、ISBN 与出版项以原书版权页为准。",
+      "referenceUrls": []
+    },
+    {
+      "shaPrefix": "89042e46ee",
+      "legacyDocIds": [],
+      "subjects": ["world"],
+      "title": "王受之《世界现代设计史》（第2版）配套题库【考研真题精选＋章节题库】",
+      "shortTitle": "世界现代设计史第2版配套题库",
+      "originalWork": "王受之《世界现代设计史》（第2版）",
+      "medium": "text-pdf",
+      "pdfPages": 116,
+      "bibliographicNote": "文本型 PDF；公开书目页显示编写方为圣才电子书，网络出版方为河南电子音像出版社，具体 ISBN 与纸质出版项以原书版权页为准。",
+      "referenceUrls": [
+        "http://sc.zzstep.com/detail.aspx?id=1016457&type=0"
+      ]
+    }
+  ]
+}

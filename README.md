@@ -36,8 +36,10 @@ src/
   app.js                    # 原生 JS 路由、状态和渲染
 tools/
   build.py                  # 校验 JSON 并生成 dist/index.html
-  build_private_preview.py  # 合并私有 JSONL、构建层 OCR 清洗，生成不公开题库 HTML
+  build_private_preview.py  # 合并私有 JSONL、构建层 OCR 清洗与底本页码，生成不公开题库 HTML
   ocr_corrections.json      # 可追溯的构建层 OCR 校正规则与资料来源
+  source_catalog.json       # 不含本机路径的底本书目、资料形态和公开核验链接
+  provenance.py             # 题目到底本书目、PDF/OCR 页码的映射
   audit_ocr_quality.py     # 扫描低置信 OCR 块、错词和解析结构异常
   extract_pdf_text.py       # 文本型 PDF 抽取
   ocr_pdf_pages.py          # 扫描 PDF 逐页 OCR 缓存
@@ -107,7 +109,9 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 }
 ```
 
-自动解析结果必须保留 `needs_proofread`。`build_private_preview.py` 只在生成私有 HTML 时应用 `ocr_corrections.json` 和来源括号清洗，不回写原始 JSONL；答案键粘连、多题未拆分等结构问题标记为 `needs_structural_split`，仍需回原卷处理。运行 `python3 tools/audit_ocr_quality.py` 可生成 `private-data/ocr-quality-audit.csv`。
+自动解析结果必须保留 `needs_proofread`。`build_private_preview.py` 只在生成私有 HTML 时应用 `ocr_corrections.json` 和来源括号清洗，不回写原始 JSONL；答案键粘连、多题未拆分等结构问题标记为 `needs_structural_split`，仍需回原卷处理。
+
+题目来源分三层展示：题内 `examRefs` 是原书收录的院校/年份真题来源；`source_catalog.json` 记录题库底本书目、扫描影印或文本 PDF 形态；`pageStart` 映射为 PDF 物理页，扫描件同时给出 OCR 页编号。构建产物和审计 CSV 不展示 `/Users/...` 本机绝对路径；原始路径只保留在被 Git 忽略的 `extraction-manifest.json` 中。运行 `python3 tools/audit_ocr_quality.py` 可生成带底本书名和页码的 `private-data/ocr-quality-audit.csv`。
 
 ## 地图与版权边界
 
