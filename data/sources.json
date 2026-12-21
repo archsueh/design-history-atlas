@@ -1,0 +1,28 @@
+{
+  "local": [
+    {
+      "id": "world-timeline-pdf",
+      "title": "世界史时间轴.pdf",
+      "path": "/Users/mac/Downloads/Sorted/PDFs/世界史时间轴.pdf",
+      "note": "6页 PowerPoint 导出的世界史时间轴；仓库只保存整理后的结构化摘要，不复制原 PDF。"
+    }
+  ],
+  "publicSyllabi": [
+    {
+      "title": "北京工业大学2026年硕士研究生招生考试大纲：设计史论",
+      "url": "https://yanzhao.bjut.edu.cn/system/_content/download.jsp?owner=1995908470&urltype=news.DownloadAttachUrl&wbfileid=5CCD20AD9BAD0A021455144E37AC5B68",
+      "note": "名词解释、简答、论述题型样例。"
+    },
+    {
+      "title": "南通大学2027年《中外设计史》复习大纲（838）",
+      "url": "https://ysxy.ntu.edu.cn/_upload/article/files/a0/f4/a6a8d9ed4d12bfb464144eb540cf/32331d94-c7c2-4144-bed8-6cf5f7584292.pdf",
+      "note": "中国设计史与西方设计史范围、题型和参考书样例。"
+    },
+    {
+      "title": "江苏大学设计史及理论样题",
+      "url": "https://yz.ujs.edu.cn/system/resource/storage/download.jsp?mark=RDczNzU3QzM1QTM3NEVCMjA5NjNENzdEMEI2M0U4RTYvNkVEQ0RENkEvNTRBNjE=&urltype=news.DownloadAttachUrl&filename=337%EF%BC%8D%E8%AE%BE%E8%AE%A1%E5%8F%B2%E5%8F%8A%E7%90%86%E8%AE%BA.pdf",
+      "note": "填空、名词解释、材料分析、简答和论述题型样例。"
+    }
+  ],
+  "copyright": "公开仓库不提交教材 OCR、商业题库、机构讲义或来源不明真题；个人资料通过页面导入或放入 private-data/。"
+}

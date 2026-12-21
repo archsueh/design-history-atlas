@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计史论题库总库</title>
+  <style>:root{
+  --bg:#f4f1ea; --panel:#fffdf8; --panel-2:#ece7dc; --ink:#1d1b17; --muted:#686157;
+  --line:#d8d0c2; --accent:#b85c38; --accent-soft:#f2dfd5; --china:#315f72; --world:#9a5b3f;
+  --ok:#3f6b45; --ok-bg:#e8f1e6; --bad:#9b3428; --bad-bg:#f6e2dd; --warn-bg:#f6ead2; --warn-line:#dfc891;
+  --radius:12px; --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.65 var(--sans)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:62px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:16px;padding:0 22px;position:sticky;top:0;z-index:10}
+.brand{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.brand-sub{color:var(--muted);font-size:12px}
+.badge{font-size:12px;border:1px solid var(--warn-line);background:var(--warn-bg);color:#6d4b12;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.top-spacer{flex:1}
+.top-stat{font-size:12px;color:var(--muted)}
+.layout{flex:1;display:grid;grid-template-columns:236px minmax(0,1fr)}
+.sidebar{border-right:1px solid var(--line);background:var(--panel);padding:18px 12px;display:flex;flex-direction:column;gap:16px}
+.nav-group h3{margin:0 10px 8px;font-size:11px;letter-spacing:.14em;color:#948b7d}
+.nav-btn{width:100%;border:0;background:transparent;color:var(--muted);display:flex;gap:10px;align-items:center;text-align:left;padding:9px 11px;border-radius:9px;margin:2px 0}
+.nav-btn:hover{background:var(--panel-2);color:var(--ink)}
+.nav-btn.active{background:var(--ink);color:#fff}
+.side-note{margin-top:auto;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px;font-size:12px;color:var(--muted)}
+.main{padding:28px clamp(18px,3vw,40px) 56px;min-width:0}
+.container{max-width:1160px;margin:0 auto}
+.page-head{margin-bottom:20px}
+.page-head h1{font-family:var(--serif);font-size:clamp(25px,3vw,36px);line-height:1.2;margin:0 0 8px}
+.page-head p{margin:0;color:var(--muted);max-width:850px}
+.grid{display:grid;gap:14px}
+.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{font-family:var(--serif);font-size:19px;margin:0 0 12px}
+.card h3{font-size:15px;margin:15px 0 7px}
+.card p{color:var(--muted);margin:7px 0}
+.stat .num{font-family:var(--serif);font-size:30px;line-height:1}
+.stat .lbl{margin-top:7px;color:var(--muted);font-size:12px}
+.hero{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero h2,.hero p{color:#fff}
+.hero p{color:rgba(255,255,255,.74)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid #bdb4a6;background:var(--panel);color:var(--ink);border-radius:9px;padding:8px 13px}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.dark{background:#fff;border-color:#fff;color:var(--ink)}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.pill{display:inline-flex;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:3px 9px;font-size:11.5px}
+.pill.world{color:var(--world);border-color:#ddc0b2;background:#f7ebe5}
+.pill.china{color:var(--china);border-color:#b9d0d8;background:#eaf3f5}
+.pill.exam{color:var(--ok);border-color:#bfd1bd;background:#edf5e9}
+.notice{border:1px solid var(--warn-line);background:var(--warn-bg);color:#5e4214;border-radius:11px;padding:13px 15px;margin:15px 0}
+.segmented{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;margin-bottom:15px;flex-wrap:wrap}
+.segmented button{border:0;background:transparent;border-radius:8px;padding:7px 13px;color:var(--muted)}
+.segmented button.active{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.split{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;align-items:start}
+.list{padding:7px;max-height:calc(100vh - 170px);overflow:auto}
+.list-btn{width:100%;text-align:left;border:0;background:transparent;border-radius:9px;padding:10px 11px;margin:2px 0}
+.list-btn:hover{background:var(--panel-2)}
+.list-btn.active{background:var(--accent-soft)}
+.list-btn .range{display:block;color:#948b7d;font-size:11px;margin-top:3px}
+.timeline-event{border-left:2px solid var(--line);padding:0 0 12px 14px;margin-left:4px;position:relative}
+.timeline-event:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);position:absolute;left:-5.5px;top:5px}
+.timeline-event .year{font-weight:700;margin-right:8px}
+.lane{margin:12px 0}
+.lane h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;color:#8a8175}
+.lane ul{margin:0;padding-left:19px;color:#39352e}
+.design-box{border-left:4px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:14px}
+.design-box ul{margin:7px 0 0;padding-left:20px}
+.framework-list{columns:2;column-gap:28px;padding-left:20px;color:#39352e}
+.framework-list li{break-inside:avoid;margin:0 0 8px}
+.q-card{border-left:4px solid var(--ok);margin:12px 0}
+.q-card.choice{border-left-color:var(--china)}
+.q-card.term,.q-card.short,.q-card.essay{border-left-color:var(--accent)}
+.q-head{display:flex;gap:9px;align-items:flex-start;justify-content:space-between}
+.q-title{font-weight:650;font-size:15px}
+.options{display:grid;gap:8px;margin:12px 0}
+.option{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 11px}
+.option:hover{border-color:var(--ink)}
+.option.correct{background:var(--ok-bg);border-color:#9dbd9f;color:#244d2b}
+.option.wrong{background:var(--bad-bg);border-color:#d6a098;color:#6e211a}
+.answer{margin-top:12px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px}
+.answer h4{margin:0 0 7px;font-size:12px;color:var(--muted)}
+.answer ul{margin:0;padding-left:20px}
+.rate-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.rate-btn{font-size:12px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 10px}
+.rate-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.source-item{padding:13px 0;border-bottom:1px solid var(--line)}
+.source-item:last-child{border-bottom:0}
+.source-kind{display:inline-block;min-width:64px;font-size:12px;color:var(--muted);background:var(--panel-2);border-radius:7px;padding:3px 8px;margin-right:9px}
+.footer{color:#948b7d;font-size:12px;margin-top:22px}
+@media(max-width:920px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .side-note{display:none}
+  .cols-2,.cols-3,.cols-4,.split{grid-template-columns:1fr}
+  .list{max-height:280px}
+  .framework-list{columns:1}
+  .brand-sub,.top-stat,.badge{display:none}
+}
+</style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.BANK_DATA = {"meta":{"name":"设计史论题库总库","version":"0.1.0","language":"zh-CN","defaultRoute":"home","storagePrefix":"dhbank","description":"通用设计史论知识框架、世界史坐标、题库自测与本地学习进度。"},"worldHistory":{"source":{"title":"世界史时间轴.pdf","localPath":"/Users/mac/Downloads/Sorted/PDFs/世界史时间轴.pdf","pages":6,"note":"据本地 PDF 的六个时期整理为结构化历史坐标；具体年代和事件因果在正式背诵前仍需对照教材或权威年表。"},"periods":[{"id":"ancient","title":"古代世界","range":"约1万年前—476年","summary":"农业起源、早期国家、大河文明、古希腊罗马文明与中国先秦秦汉文明构成主要坐标。","lanes":[{"name":"政治与国家","items":["埃及初步统一","两河流域早期国家与古巴比伦王国","古希腊城邦","波斯帝国与亚历山大东征","罗马共和国到罗马帝国","罗马帝国分裂与西罗马灭亡"]},{"name":"制度与思想","items":["《汉谟拉比法典》","古希腊直接民主与小国寡民","罗马法","印度种姓制度与佛教","丝绸之路开通"]},{"name":"中国脉络","items":["夏商西周","春秋战国百家争鸣","秦汉大一统与制度建设"]}],"designContext":["设计史对象以陶器、玉器、青铜器、漆器、丝织、建筑、服饰和器物纹样为主。","礼制、宗教、丧葬、贵族生活和跨区域贸易是工艺风格变化的重要驱动力。","文字、书写载体和度量衡制度影响平面传播、器物标准化与生产组织。"],"events":[{"year":"约1万年前","label":"原始农业产生"},{"year":"约前3100年","label":"埃及初步统一"},{"year":"约前18世纪","label":"古巴比伦王国基本统一两河流域"},{"year":"前8世纪","label":"古希腊城邦兴起"},{"year":"前4世纪","label":"亚历山大东征与希腊化时代"},{"year":"前27年","label":"罗马帝国建立"},{"year":"395年","label":"罗马帝国分裂"},{"year":"476年","label":"西罗马帝国灭亡"}]},{"id":"medieval","title":"中古世界","range":"6世纪—15世纪","summary":"西欧封建制度、教会与城市兴起并存，阿拉伯帝国和东亚文明形成重要交流网络。","lanes":[{"name":"西欧社会","items":["封君封臣制度","封建庄园经济","天主教会思想控制","十字军东征","城市自治运动","大学兴起"]},{"name":"跨区域文明","items":["《民法大全》","日本大化改新与幕府政治","阿拉伯帝国成为东西方交流桥梁","蒙古三次西征"]},{"name":"中国脉络","items":["隋唐制度与文化繁荣","宋代商品经济、印刷与瓷器","元代跨欧亚交流","明代手工业和城市经济"]}],"designContext":["行会、作坊和师徒制度构成手工艺生产组织的基础。","教堂、城堡、手抄本、圣物和礼仪用品体现宗教需求对风格的主导。","城市兴起、商人阶层和印刷术发展，使徽章、招牌、书籍版式和商业视觉传播逐渐成形。","丝绸之路与海陆贸易推动陶瓷、丝织、金银器和装饰纹样的跨文化传播。"],"events":[{"year":"6世纪","label":"《民法大全》编纂"},{"year":"646年","label":"日本大化改新"},{"year":"8世纪中","label":"阿拉伯帝国发展"},{"year":"10—11世纪","label":"西欧封建庄园与封君封臣制度发展"},{"year":"12—13世纪","label":"西欧城市自治与大学兴起"},{"year":"14世纪","label":"文艺复兴开始"},{"year":"1453年","label":"东罗马帝国灭亡"}]},{"id":"early-modern","title":"近代前期","range":"16—18世纪","summary":"新航路、宗教改革、科学革命、启蒙运动和资产阶级革命共同推动现代世界形成，工业革命在期末展开。","lanes":[{"name":"经济与扩张","items":["资本主义萌芽","新航路开辟与早期殖民扩张","商业革命和价格革命","三角贸易","世界市场拓展","工业革命兴起"]},{"name":"政治与制度","items":["宗教改革","英国资产阶级革命","《权利法案》与君主立宪","美国独立战争和宪法","法国大革命"]},{"name":"思想与科技","items":["文艺复兴","启蒙运动","近代科学兴起","牛顿经典力学体系"]}],"designContext":["印刷术和出版业使书籍、海报、插图、商标和公共信息设计快速发展。","殖民贸易带来新原料、新纹样和新消费群体，也形成欧洲中心的现代设计叙事。","资产阶级和城市消费扩大，家具、陶瓷、服饰、建筑装饰从宫廷趣味转向更广泛市场。","机械化生产与传统手工艺的冲突，直接构成工艺美术运动和现代设计改革的历史背景。"],"events":[{"year":"1500年前后","label":"新航路开辟"},{"year":"1517年","label":"宗教改革开始"},{"year":"1640年","label":"英国资产阶级革命爆发"},{"year":"1688年","label":"英国光荣革命"},{"year":"1689年","label":"《权利法案》"},{"year":"1775—1783年","label":"美国独立战争"},{"year":"1787年","label":"美国宪法制定"},{"year":"1789年","label":"法国大革命爆发"},{"year":"18世纪60年代起","label":"第一次工业革命展开"}]},{"id":"late-modern","title":"近代后期","range":"19世纪—20世纪初","summary":"工业革命扩展、资产阶级革命与改革、殖民体系和工人运动交织，设计职业化和现代主义运动获得社会土壤。","lanes":[{"name":"革命与战争","items":["拿破仑战争","维也纳体系","欧洲1848年革命","美国南北战争","德意志和意大利统一"]},{"name":"制度与思潮","items":["英国议会改革","《共产党宣言》","俄国农奴制改革","日本明治维新","巴黎公社"]},{"name":"经济与技术","items":["第一次工业革命与蒸汽时代","第二次工业革命与电气时代","自由资本主义到垄断资本主义","资本输出和世界市场最终形成"]}],"designContext":["1851年水晶宫博览会集中暴露机器产品审美和质量问题，成为现代设计改革的重要节点。","工艺美术运动、新艺术运动、装饰艺术运动和现代主义相继回应工业化、城市化和新材料。","设计师从工匠、艺术家和建筑师中逐渐分化，企业识别、广告、产品和环境设计开始职业化。","标准化、批量生产、铁路与城市系统推动字体、标识、包装和公共视觉系统发展。"],"events":[{"year":"1803—1815年","label":"拿破仑战争"},{"year":"1815年","label":"维也纳会议"},{"year":"1848年","label":"欧洲革命与《共产党宣言》"},{"year":"1861年","label":"俄国农奴制改革"},{"year":"1861—1865年","label":"美国南北战争"},{"year":"1868年","label":"日本明治维新开始"},{"year":"1871年","label":"德意志统一与巴黎公社"},{"year":"19世纪70年代后","label":"第二次工业革命推进"},{"year":"20世纪初","label":"世界殖民体系形成"}]},{"id":"interwar","title":"两次世界大战之间","range":"1914—1945年","summary":"一战、俄国革命、经济大危机、法西斯兴起和二战构成剧烈动荡期，现代主义设计在欧洲形成并向美国传播。","lanes":[{"name":"战争与革命","items":["第一次世界大战","俄国十月革命","苏联国内战争和制度建设","第二次世界大战"]},{"name":"经济与秩序","items":["凡尔赛—华盛顿体系","1929年经济大危机","美国罗斯福新政","国家干预增强"]},{"name":"法西斯与反法西斯","items":["德国法西斯统治","日本军部法西斯化","局部反法西斯战争","世界反法西斯同盟建立"]}],"designContext":["包豪斯、风格派、构成主义和现代建筑运动共同奠定现代主义设计语言。","装饰艺术运动连接传统装饰、现代材料和都市消费，流线型设计体现美国商业设计兴起。","战争、经济危机和新政使设计与社会需求、就业、宣传和公共工程发生更紧密联系。","欧洲设计师流亡推动现代主义教育和设计方法向美国及全球扩散。"],"events":[{"year":"1914—1918年","label":"第一次世界大战"},{"year":"1917年","label":"俄国十月革命"},{"year":"1919年","label":"巴黎和会与包豪斯创立"},{"year":"1929年","label":"经济大危机爆发"},{"year":"1933年","label":"罗斯福新政与德国法西斯上台"},{"year":"1939—1945年","label":"第二次世界大战"},{"year":"1945年","label":"二战结束"}]},{"id":"postwar","title":"二战后的世界","range":"1945年至今","summary":"冷战、去殖民化、福利国家、消费社会、欧洲一体化、全球化和信息技术革命塑造当代设计格局。","lanes":[{"name":"国际秩序","items":["美苏冷战","北约与华约","朝鲜战争、越南战争","欧洲一体化","东欧剧变与苏联解体"]},{"name":"经济与社会","items":["布雷顿森林体系","国家垄断资本主义和福利国家","石油危机与滞胀","经济全球化","世界贸易组织成立"]},{"name":"技术与文化","items":["日本和欧洲经济崛起","亚洲四小龙","计算机与互联网","政治多极化和文化多元"]}],"designContext":["国际主义风格、乌尔姆设计学院、博朗和系统设计强化理性主义与企业设计体系。","斯堪的纳维亚、意大利、日本设计形成不同国家路径，设计与产业政策、生活方式结合。","波普、后现代主义、孟菲斯等运动反思单一功能主义，强调符号、情感、地域和多元文化。","品牌、广告、交互、服务、可持续和人工智能成为设计史论新增议题。"],"events":[{"year":"1947年","label":"杜鲁门主义"},{"year":"1949年","label":"北约成立"},{"year":"1955年","label":"华约成立"},{"year":"1967年","label":"欧洲共同体成立"},{"year":"1973年","label":"石油危机"},{"year":"1991年","label":"苏联解体"},{"year":"1993年","label":"欧盟成立"},{"year":"1995年","label":"世界贸易组织成立"},{"year":"2001年","label":"美国“9·11”事件"}]}]},"framework":{"subjects":[{"id":"china","name":"中国设计史 / 中国工艺美术史","units":["史前设计：石器、彩陶、玉器、早期建筑与纺织意识","夏商周：青铜礼器、陶瓷、玉器、染织、漆器与礼制纹样","春秋战国：青铜新工艺、漆器、染织、器物思想与《考工记》","秦汉：铜器、漆器、陶瓷、染织、画像砖石、灯具与造物制度","魏晋南北朝：青瓷、佛教艺术、民族交融与外来工艺","隋唐五代：陶瓷、金银器、丝织、印染、家具、书籍装帧与中外交流","宋辽金西夏：名窑瓷器、文人审美、家具、印刷、商业美术与民族工艺","元代：青花、釉里红、织金、漆器与多民族工艺交流","明清：陶瓷、家具、染织、刺绣、漆器、金属工艺、园林与设计文献","近现代：工业化转型、月份牌、广告、服饰、建筑、设计教育与设计组织","新中国与当代：工艺美术改造、现代设计体系、品牌、视觉传达与数字化设计"]},{"id":"world","name":"外国设计史 / 世界现代设计史","units":["工业革命与现代设计开端：水晶宫博览会、设计改革与早期工业化矛盾","艺术与手工艺运动：拉斯金、莫里斯、行会实践及其局限","新艺术运动：法国、比利时、西班牙、苏格兰、德国等地域分支","装饰艺术运动：几何装饰、新材料、都市消费与欧美差异","现代主义运动：德意志制造联盟、风格派、构成主义、芝加哥学派与现代建筑思想","包豪斯：发展阶段、基础课程、作坊制、师资、历史贡献与局限","美国工业设计兴起：流线型、职业设计师、有计划废止制与消费主义","战后设计：乌尔姆、博朗、系统设计、国际主义、斯堪的纳维亚、意大利、日本","波普与激进设计：大众文化、反设计、孟菲斯与后现代主义","当代设计：绿色设计、人性化设计、非物质设计、交互、服务与智能设计"]},{"id":"theory","name":"设计学概论 / 设计理论","units":["设计的定义、特征与分类","设计与艺术、技术、经济、文化的关系","设计师角色、设计教育与职业伦理","设计批评的对象、主体、标准与方法","中国古代设计思想、造物原则与重要文献","可持续、包容性、情感化、服务设计、数字智能等当代议题"]}],"questionTypes":[{"id":"choice","name":"选择题","skeleton":"识别题干限定词，排除时间、人物、地点、著作和特征错配项。"},{"id":"fill","name":"填空题","skeleton":"记忆年代、人物、著作、机构、作品、工艺名词和风格口号。"},{"id":"tf","name":"判断/辨析","skeleton":"先判断正误，再指出混淆点并给出正确表述。"},{"id":"term","name":"名词解释","skeleton":"定义定位 → 时代/人物/地域 → 核心特征或工艺 → 代表作品/著作 → 历史影响。"},{"id":"short","name":"简答题","skeleton":"总起定性 → 分点作答：背景、特征、代表、影响 → 一句评价收束。"},{"id":"essay","name":"论述题","skeleton":"破题与论点 → 历史背景 → 分维度论证 → 案例支撑 → 辩证评价与当代启示。"},{"id":"material","name":"材料/案例分析","skeleton":"概括材料 → 关联理论/流派/工艺 → 案例比较 → 分析成因、影响与现实意义。"}]},"questions":[{"id":"sample-choice-001","type":"choice","subject":"world","periodId":"late-modern","chapterId":"arts-and-crafts","question":"艺术与手工艺运动的理论指导者通常被认为是？","options":["约翰·拉斯金","勒·柯布西耶","雷蒙德·罗维","迪特·拉姆斯"],"answerIndex":0,"explanation":"拉斯金强调艺术与劳动、自然和社会道德的关系；莫里斯是重要实践者。","tags":["工艺美术运动","人物"]},{"id":"sample-term-001","type":"term","subject":"world","periodId":"interwar","chapterId":"bauhaus","question":"包豪斯","answer":{"summary":"1919年在德国魏玛成立的现代设计学校，是现代主义设计教育和实践的重要中心。","points":["创办者：格罗皮乌斯；经历魏玛、德绍、柏林等阶段。","教学特征：艺术与技术统一、作坊制、基础课、材料与形式训练。","代表人物：伊顿、康定斯基、克利、莫霍里-纳吉等。","历史影响：奠定现代设计教育体系；局限是理性化和标准化也可能带来单一化。"],"examples":["包豪斯校舍","瓦西里椅"]},"tags":["现代主义","设计教育"]},{"id":"sample-short-001","type":"short","subject":"china","periodId":"ancient","chapterId":"song-ceramics","question":"简述宋代陶瓷的主要艺术成就。","answer":{"summary":"宋代陶瓷在釉色、器型、窑口体系和审美趣味上都达到很高水平。","points":["名窑众多：汝、官、哥、钧、定及龙泉、景德镇、磁州窑等各具特色。","釉色含蓄：追求青瓷、白瓷、窑变等自然釉色，少繁饰而重质地。","器型洗练：造型比例克制，适应饮茶、插花、焚香和日常陈设。","工艺成熟：成型、施釉、烧成和装饰技法丰富，商品化和海外贸易发展。","审美影响：体现文人审美、理性秩序与日常生活结合，成为后世陶瓷典范。"]},"tags":["中国陶瓷","宋代"]}],"sources":{"local":[{"id":"world-timeline-pdf","title":"世界史时间轴.pdf","path":"/Users/mac/Downloads/Sorted/PDFs/世界史时间轴.pdf","note":"6页 PowerPoint 导出的世界史时间轴；仓库只保存整理后的结构化摘要，不复制原 PDF。"}],"publicSyllabi":[{"title":"北京工业大学2026年硕士研究生招生考试大纲：设计史论","url":"https://yanzhao.bjut.edu.cn/system/_content/download.jsp?owner=1995908470&urltype=news.DownloadAttachUrl&wbfileid=5CCD20AD9BAD0A021455144E37AC5B68","note":"名词解释、简答、论述题型样例。"},{"title":"南通大学2027年《中外设计史》复习大纲（838）","url":"https://ysxy.ntu.edu.cn/_upload/article/files/a0/f4/a6a8d9ed4d12bfb464144eb540cf/32331d94-c7c2-4144-bed8-6cf5f7584292.pdf","note":"中国设计史与西方设计史范围、题型和参考书样例。"},{"title":"江苏大学设计史及理论样题","url":"https://yz.ujs.edu.cn/system/resource/storage/download.jsp?mark=RDczNzU3QzM1QTM3NEVCMjA5NjNENzdEMEI2M0U4RTYvNkVEQ0RENkEvNTRBNjE=&urltype=news.DownloadAttachUrl&filename=337%EF%BC%8D%E8%AE%BE%E8%AE%A1%E5%8F%B2%E5%8F%8A%E7%90%86%E8%AE%BA.pdf","note":"填空、名词解释、材料分析、简答和论述题型样例。"}],"copyright":"公开仓库不提交教材 OCR、商业题库、机构讲义或来源不明真题；个人资料通过页面导入或放入 private-data/。"}};
+  </script>
+  <script>(() => {
+  'use strict';
+
+  const D = window.BANK_DATA;
+  const STORAGE_KEY = `${D.meta.storagePrefix}.progress.v1`;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+
+  const loadProgress = () => {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"responses":{}}');
+    } catch (error) {
+      return { responses: {} };
+    }
+  };
+
+  const progress = loadProgress();
+  progress.responses ||= {};
+  const saveProgress = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+
+  const state = {
+    route: D.meta.defaultRoute || 'home',
+    periodId: D.worldHistory.periods[0]?.id,
+    subject: D.framework.subjects[0]?.id
+  };
+
+  const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
+  const periodName = id => D.worldHistory.periods.find(x => x.id === id)?.title || '';
+  const responseOf = id => progress.responses[id] ||= {};
+  const isAnswered = q => {
+    const r = progress.responses[q.id];
+    if (!r) return false;
+    return q.type === 'choice' ? Number.isInteger(r.choice) : Number.isInteger(r.rating);
+  };
+
+  function shell() {
+    return `
+      <div class="app">
+        <header class="topbar">
+          <div class="brand">设计史论题库总库</div>
+          <div class="brand-sub">通用版 · 世界史坐标</div>
+          <span class="badge">本地进度 · 单文件构建</span>
+          <div class="top-spacer"></div>
+          <div class="top-stat" id="topStat"></div>
+        </header>
+        <div class="layout">
+          <aside class="sidebar">
+            <div class="nav-group">
+              <h3>学习</h3>
+              <button class="nav-btn" data-route="home">总览</button>
+              <button class="nav-btn" data-route="history">世界史坐标</button>
+              <button class="nav-btn" data-route="framework">知识框架</button>
+              <button class="nav-btn" data-route="exam">题库自测</button>
+              <button class="nav-btn" data-route="sources">资料来源</button>
+            </div>
+            <div class="side-note">
+              代码、结构化数据和构建脚本分离；最终可构建为一个无外部依赖的 HTML。个人教材语料与商业题库不进入公开数据目录。
+            </div>
+          </aside>
+          <main class="main"><div class="container" id="view"></div></main>
+        </div>
+      </div>`;
+  }
+
+  function homeView() {
+    const periodCount = D.worldHistory.periods.length;
+    const unitCount = D.framework.subjects.reduce((sum, x) => sum + x.units.length, 0);
+    const questionCount = D.questions.length;
+    const doneCount = D.questions.filter(isAnswered).length;
+    return `
+      <div class="page-head">
+        <h1>把世界通史坐标、设计史框架和题库收进同一个仓库</h1>
+        <p>先建立历史语境，再记忆流派、器物、人物和题目。当前版本是可运行的数据驱动骨架，题目和章节可继续按 JSON 扩充。</p>
+      </div>
+      <div class="grid cols-4">
+        <div class="card stat"><div class="num">${periodCount}</div><div class="lbl">世界史时期</div></div>
+        <div class="card stat"><div class="num">${unitCount}</div><div class="lbl">通用知识单元</div></div>
+        <div class="card stat"><div class="num">${questionCount}</div><div class="lbl">示例题目</div></div>
+        <div class="card stat"><div class="num">${doneCount}/${questionCount}</div><div class="lbl">已记录掌握度</div></div>
+      </div>
+      <div class="grid cols-2" style="margin-top:14px">
+        <section class="card hero">
+          <h2>从历史坐标进入</h2>
+          <p>按古代、中古、近代、两次大战之间和战后六个阶段，查看政治经济脉络如何影响工艺、设计运动和职业设计师的出现。</p>
+          <div class="actions"><button class="btn dark" data-go="history">打开世界史坐标</button></div>
+        </section>
+        <section class="card">
+          <h2>题库闭环</h2>
+          <p>选择题自动判分；名词解释、简答和论述先自己回忆，再展开得分点并记录自评等级。进度只保存在当前浏览器。</p>
+          <div class="actions"><button class="btn primary" data-go="exam">进入题库</button></div>
+        </section>
+      </div>
+      <div class="notice">
+        <strong>版权边界：</strong>当前只包含自编示例题和结构化框架。教材 OCR、商业题库、机构讲义与来源不明真题应放在 <code>private-data/</code> 或通过后续导入功能使用，不直接提交公开仓库。
+      </div>`;
+  }
+
+  function historyView() {
+    const period = D.worldHistory.periods.find(x => x.id === state.periodId) || D.worldHistory.periods[0];
+    return `
+      <div class="page-head">
+        <h1>世界史坐标</h1>
+        <p>来源为本地《世界史时间轴.pdf》的六页结构整理；这里不把历史事件年表等同于设计史考点，而是补充设计现象背后的社会、技术和经济语境。</p>
+      </div>
+      <div class="split">
+        <section class="card list">
+          ${D.worldHistory.periods.map(p => `
+            <button class="list-btn ${p.id === period.id ? 'active' : ''}" data-period="${p.id}">
+              <strong>${esc(p.title)}</strong>
+              <span class="range">${esc(p.range)}</span>
+            </button>`).join('')}
+        </section>
+        <section class="card">
+          <h2>${esc(period.title)} <span class="pill world">${esc(period.range)}</span></h2>
+          <p>${esc(period.summary)}</p>
+          <div class="grid cols-3">
+            ${period.lanes.map(lane => `
+              <div class="lane">
+                <h4>${esc(lane.name)}</h4>
+                <ul>${lane.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+              </div>`).join('')}
+          </div>
+          <div class="design-box">
+            <strong>与设计史的连接</strong>
+            <ul>${period.designContext.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          </div>
+          <h3>关键时间点</h3>
+          <div>${period.events.map(e => `
+            <div class="timeline-event"><span class="year">${esc(e.year)}</span>${esc(e.label)}</div>
+          `).join('')}</div>
+        </section>
+      </div>`;
+  }
+
+  function frameworkView() {
+    const subject = D.framework.subjects.find(x => x.id === state.subject) || D.framework.subjects[0];
+    return `
+      <div class="page-head">
+        <h1>通用知识框架</h1>
+        <p>不绑定特定院校代码；确定目标院校后，可在自己的题库数据中增加院校、参考书、题型分值和官方大纲字段。</p>
+      </div>
+      <div class="segmented">
+        ${D.framework.subjects.map(x => `<button class="${x.id === subject.id ? 'active' : ''}" data-subject="${x.id}">${esc(x.name.split(' / ')[0])}</button>`).join('')}
+      </div>
+      <section class="card">
+        <h2>${esc(subject.name)}</h2>
+        <ol class="framework-list">${subject.units.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+      </section>
+      <section class="card" style="margin-top:14px">
+        <h2>题型与答题骨架</h2>
+        <div class="grid cols-2">
+          ${D.framework.questionTypes.map(t => `
+            <div class="answer"><h4>${esc(t.name)}</h4><p style="margin:0">${esc(t.skeleton)}</p></div>
+          `).join('')}
+        </div>
+      </section>`;
+  }
+
+  function choiceBody(q, r) {
+    const answered = Number.isInteger(r.choice);
+    return `
+      <div class="options">
+        ${q.options.map((opt, i) => {
+          let cls = 'option';
+          if (answered && i === q.answerIndex) cls += ' correct';
+          if (answered && i === r.choice && i !== q.answerIndex) cls += ' wrong';
+          return `<button class="${cls}" data-choice="${i}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + i)}. ${esc(opt)}</button>`;
+        }).join('')}
+      </div>
+      ${answered ? `<div class="answer"><h4>解析</h4><p style="margin:0">${esc(q.explanation || '')}</p></div>` : ''}`;
+  }
+
+  function subjectiveBody(q, r) {
+    const a = q.answer || {};
+    return `
+      <div class="actions">
+        <button class="btn" data-reveal="${q.id}">${r.revealed ? '收起答案骨架' : '展开答案骨架'}</button>
+      </div>
+      ${r.revealed ? `
+        <div class="answer">
+          ${a.summary ? `<p>${esc(a.summary)}</p>` : ''}
+          ${a.points ? `<h4>得分点</h4><ul>${a.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+          ${a.examples ? `<h4>案例/作品</h4><div class="pill-row">${a.examples.map(x => `<span class="pill exam">${esc(x)}</span>`).join('')}</div>` : ''}
+        </div>` : ''}
+      <div class="rate-row">
+        ${[['0', '没记住'], ['1', '有印象'], ['2', '能列要点'], ['3', '可完整作答']].map(([v, label]) => `
+          <button class="rate-btn ${r.rating === Number(v) ? 'active' : ''}" data-rate="${v}">${label}</button>
+        `).join('')}
+      </div>`;
+  }
+
+  function examView() {
+    return `
+      <div class="page-head">
+        <h1>题库自测</h1>
+        <p>当前仅包含 ${D.questions.length} 道结构示例。后续可把 JSON 题目按章节、时期、题型、院校和掌握状态扩展。</p>
+      </div>
+      ${D.questions.map(q => {
+        const r = responseOf(q.id);
+        return `
+          <section class="card q-card ${esc(q.type)}" data-qid="${esc(q.id)}">
+            <div class="q-head">
+              <div>
+                <div class="q-title">${esc(q.question)}</div>
+                <div class="pill-row">
+                  <span class="pill exam">${esc(typeName(q.type))}</span>
+                  <span class="pill world">${esc(periodName(q.periodId))}</span>
+                  ${(q.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+            ${q.type === 'choice' ? choiceBody(q, r) : subjectiveBody(q, r)}
+          </section>`;
+      }).join('')}`;
+  }
+
+  function sourcesView() {
+    return `
+      <div class="page-head"><h1>资料来源与数据边界</h1><p>本地资料只记录路径和整理摘要；公开链接仅作为题型与通用范围样例。</p></div>
+      <section class="card">
+        <h2>本地资料</h2>
+        ${D.sources.local.map(x => `
+          <div class="source-item">
+            <span class="source-kind">${esc('PDF')}</span><strong>${esc(x.title)}</strong>
+            <p>${esc(x.note)}</p>
+            <code>${esc(x.path)}</code>
+          </div>`).join('')}
+      </section>
+      <section class="card" style="margin-top:14px">
+        <h2>公开大纲样例</h2>
+        ${D.sources.publicSyllabi.map(x => `
+          <div class="source-item">
+            <span class="source-kind">链接</span><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.title)}</a>
+            <p>${esc(x.note)}</p>
+          </div>`).join('')}
+      </section>
+      <div class="notice">${esc(D.sources.copyright)}</div>`;
+  }
+
+  const views = {
+    home: homeView,
+    history: historyView,
+    framework: frameworkView,
+    exam: examView,
+    sources: sourcesView
+  };
+
+  function updateChrome() {
+    document.querySelectorAll('[data-route]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.route === state.route);
+    });
+    const done = D.questions.filter(isAnswered).length;
+    $('#topStat').textContent = `学习记录 ${done}/${D.questions.length}`;
+  }
+
+  function render() {
+    if (!views[state.route]) state.route = 'home';
+    $('#view').innerHTML = views[state.route]();
+    updateChrome();
+  }
+
+  function go(route) {
+    state.route = route;
+    if (location.hash !== `#/${route}`) location.hash = `#/${route}`;
+    render();
+  }
+
+  document.addEventListener('click', event => {
+    const routeBtn = event.target.closest('[data-route],[data-go]');
+    if (routeBtn) {
+      go(routeBtn.dataset.route || routeBtn.dataset.go);
+      return;
+    }
+
+    const periodBtn = event.target.closest('[data-period]');
+    if (periodBtn) {
+      state.periodId = periodBtn.dataset.period;
+      render();
+      return;
+    }
+
+    const subjectBtn = event.target.closest('[data-subject]');
+    if (subjectBtn) {
+      state.subject = subjectBtn.dataset.subject;
+      render();
+      return;
+    }
+
+    const choiceBtn = event.target.closest('[data-choice]');
+    if (choiceBtn) {
+      const id = choiceBtn.closest('.q-card')?.dataset.qid;
+      if (!id) return;
+      const r = responseOf(id);
+      if (Number.isInteger(r.choice)) return;
+      r.choice = Number(choiceBtn.dataset.choice);
+      saveProgress();
+      render();
+      return;
+    }
+
+    const revealBtn = event.target.closest('[data-reveal]');
+    if (revealBtn) {
+      const r = responseOf(revealBtn.dataset.reveal);
+      r.revealed = !r.revealed;
+      saveProgress();
+      render();
+      return;
+    }
+
+    const rateBtn = event.target.closest('[data-rate]');
+    if (rateBtn) {
+      const id = rateBtn.closest('.q-card')?.dataset.qid;
+      if (!id) return;
+      const r = responseOf(id);
+      r.rating = Number(rateBtn.dataset.rate);
+      r.revealed = true;
+      saveProgress();
+      render();
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const route = location.hash.replace(/^#\//, '');
+    if (route && route !== state.route) {
+      state.route = route;
+      render();
+    }
+  });
+
+  document.getElementById('app').innerHTML = shell();
+  const initialRoute = location.hash.replace(/^#\//, '');
+  if (views[initialRoute]) state.route = initialRoute;
+  render();
+})();
+</script>
+</body>
+</html>

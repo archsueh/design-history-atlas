@@ -1,0 +1,8 @@
+{
+  "name": "设计史论题库总库",
+  "version": "0.1.0",
+  "language": "zh-CN",
+  "defaultRoute": "home",
+  "storagePrefix": "dhbank",
+  "description": "通用设计史论知识框架、世界史坐标、题库自测与本地学习进度。"
+}
