@@ -14,7 +14,10 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_INPUT = ROOT / "private-data" / "parsed-questions.jsonl"
+DEFAULT_INPUTS = [
+    ROOT / "private-data" / "parsed-questions.jsonl",
+    ROOT / "private-data" / "parsed-china-questions.jsonl",
+]
 DEFAULT_DIST = ROOT / "dist" / "index.html"
 DEFAULT_OUT = ROOT / "private-data" / "设计史题库-私有解析版.html"
 
@@ -23,7 +26,7 @@ def dedupe_key(q: dict) -> str:
     text = q.get("question", "")
     text = re.sub(r"\[[^\]]*(?:大学|学院|研|联考)[^\]]*\]", "", text)
     text = re.sub(r"[\W_]+", "", text.lower(), flags=re.UNICODE)
-    return f"{q.get('type', 'unknown')}:{text[:160]}"
+    return f"{q.get('subject', 'world')}:{q.get('type', 'unknown')}:{text[:160]}"
 
 
 def public_record(q: dict) -> dict:
@@ -46,11 +49,14 @@ def public_record(q: dict) -> dict:
     }
 
 
-def load_and_dedupe(path: Path) -> list[dict]:
+def load_and_dedupe(paths: list[Path]) -> list[dict]:
     groups: dict[str, dict] = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
+    raw_count = 0
+    for path in paths:
+      for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
+        raw_count += 1
         q = json.loads(line)
         key = dedupe_key(q)
         q["_key"] = key
@@ -81,8 +87,8 @@ def load_and_dedupe(path: Path) -> list[dict]:
             q.pop(field, None)
         records.append(public_record(q))
 
-    records.sort(key=lambda x: (x.get("chapter", ""), x.get("type", ""), x.get("question", "")))
-    return records
+    records.sort(key=lambda x: (x.get("subject", ""), x.get("chapter", ""), x.get("type", ""), x.get("question", "")))
+    return records, raw_count
 
 
 def inject(html: str, questions: list[dict]) -> str:
@@ -95,24 +101,28 @@ def inject(html: str, questions: list[dict]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
+    parser.add_argument("--input", type=Path, action="append", help="JSONL input; repeat for multiple banks")
     parser.add_argument("--dist", type=Path, default=DEFAULT_DIST)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
 
-    if not args.input.exists():
-        raise SystemExit(f"missing parsed questions: {args.input}")
+    inputs = args.input or [p for p in DEFAULT_INPUTS if p.exists()]
+    missing = [str(p) for p in inputs if not p.exists()]
+    if missing:
+        raise SystemExit(f"missing parsed questions: {missing}")
     if not args.dist.exists():
         raise SystemExit(f"missing built html: {args.dist}; run tools/build.py first")
 
-    questions = load_and_dedupe(args.input)
+    questions, raw_count = load_and_dedupe(inputs)
     html = inject(args.dist.read_text(encoding="utf-8"), questions)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html, encoding="utf-8")
 
     counts = Counter(q["type"] for q in questions)
-    print(f"raw input: {sum(1 for _ in args.input.open(encoding='utf-8'))} records")
+    subjects = Counter(q["subject"] for q in questions)
+    print(f"raw input: {raw_count} records from {len(inputs)} files")
     print(f"deduped: {len(questions)} questions -> {args.out}")
+    print("subjects:", dict(subjects))
     print("types:", dict(counts))
     print("size:", args.out.stat().st_size, "bytes")
     return 0

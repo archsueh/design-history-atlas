@@ -19,10 +19,10 @@ DEFAULT_EXTRACTED = ROOT / "private-data" / "extracted"
 DEFAULT_MANIFEST = ROOT / "private-data" / "extraction-manifest.json"
 DEFAULT_OUT = ROOT / "private-data" / "parsed-questions.jsonl"
 
-PART_RE = re.compile(r"^第[一二三四五六七八九十]+部分\s*(.*)$")
+PART_RE = re.compile(r"^第[0-9一二三四五六七八九十]+部分\s*(.*)$")
 CHAPTER_RE = re.compile(r"^第\s*(\d+)\s*章\s*(.*)$")
 SECTION_RE = re.compile(
-    r"^[一二三四五六七八九十]+[、.．]\s*"
+    r"^(?:[一二三四五六七八九十]+[、.．]\s*)?"
     r"(填空题|选择题|单项选择题|多项选择题|判断题|名词解释|简答题|论述题|材料分析题)"
 )
 QUESTION_RE = re.compile(r"^(\d{1,3})(?:[.、．\s]+|(?=[\u4e00-\u9fff“\"A-Za-z]))\s*(.*)$")
@@ -74,7 +74,7 @@ def split_exam_refs(question: str) -> tuple[str, list[str]]:
     return clean, refs
 
 
-def parse_file(path: Path, source_meta: dict | None) -> list[dict]:
+def parse_file(path: Path, source_meta: dict | None, subject: str = "world") -> list[dict]:
     lines = clean_lines(path.read_text(encoding="utf-8", errors="replace"))
 
     part = ""
@@ -82,6 +82,7 @@ def parse_file(path: Path, source_meta: dict | None) -> list[dict]:
     section = ""
     q_type = ""
     expected_no = None
+    chapter_title_pending = False
     current: dict | None = None
     mode = "question"  # question | answer | explanation
     records: list[dict] = []
@@ -124,7 +125,7 @@ def parse_file(path: Path, source_meta: dict | None) -> list[dict]:
         records.append({
             "id": qid,
             "type": inferred_type,
-            "subject": "world",
+            "subject": subject,
             "part": part,
             "chapter": chapter,
             "section": section,
@@ -157,20 +158,29 @@ def parse_file(path: Path, source_meta: dict | None) -> list[dict]:
             section = ""
             q_type = ""
             expected_no = None
+            chapter_title_pending = False
             continue
 
         if cm and len(line) < 80:
             finalize(current)
             current = None
             chapter = f"第{cm.group(1)}章 {cm.group(2).strip()}".strip()
+            chapter_title_pending = not bool(cm.group(2).strip())
             section = ""
             q_type = ""
             expected_no = None
             continue
 
+        if chapter_title_pending and current is None and not sm and len(line) <= 50:
+            if not QUESTION_RE.match(line) and not line.startswith("【"):
+                chapter = f"{chapter} {line}".strip()
+                chapter_title_pending = False
+                continue
+
         if sm and len(line) < 40:
             finalize(current)
             current = None
+            chapter_title_pending = False
             section = sm.group(1)
             q_type = TYPE_MAP.get(section, "unknown")
             expected_no = 1
@@ -189,6 +199,7 @@ def parse_file(path: Path, source_meta: dict | None) -> list[dict]:
 
         if starts_question:
             finalize(current)
+            chapter_title_pending = False
             expected_no = int(qm.group(1)) + 1
             current = {
                 "number": int(qm.group(1)),
@@ -236,6 +247,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("inputs", nargs="*", type=Path)
     parser.add_argument("--all-extracted", action="store_true")
+    parser.add_argument("--subject", choices=["world", "china", "theory"], default="world")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
 
@@ -250,7 +262,10 @@ def main() -> int:
     summary = {}
     for path in sorted(set(inputs)):
         meta = manifest.get(path.name)
-        records = parse_file(path, meta)
+        if meta is None:
+            prefix = path.name.split("-", 1)[0]
+            meta = next((x for x in manifest.values() if x.get("sha256", "").startswith(prefix)), None)
+        records = parse_file(path, meta, subject=args.subject)
         all_records.extend(records)
         by_type: dict[str, int] = {}
         for r in records:

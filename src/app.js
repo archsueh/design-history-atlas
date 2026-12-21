@@ -300,8 +300,14 @@
       </div>
       ${visibleQuestions.map(q => {
         const r = responseOf(q.id);
+        const subjectName = q.subject === 'china'
+          ? '中国工艺美术史'
+          : q.subject === 'theory'
+            ? '设计概论'
+            : q.subject === 'world' ? '世界现代设计史' : '';
         const meta = [
           typeName(q.type),
+          subjectName,
           q.periodId ? periodName(q.periodId) : '',
           q.chapter || '',
           ...(q.examRefs || []).slice(0, 2),
