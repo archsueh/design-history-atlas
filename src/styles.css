@@ -78,7 +78,9 @@ a:hover{text-decoration:underline}
 .q-card.choice{border-left-color:var(--china)}
 .q-card.term,.q-card.short,.q-card.essay{border-left-color:var(--accent)}
 .q-head{display:flex;gap:9px;align-items:flex-start;justify-content:space-between}
-.q-title{font-weight:650;font-size:15px}
+.q-title{font-weight:650;font-size:15px;white-space:pre-line}
+.exam-filters{display:flex;max-width:100%;overflow-x:auto}
+.exam-filters button{white-space:nowrap}
 .options{display:grid;gap:8px;margin:12px 0}
 .option{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 11px}
 .option:hover{border-color:var(--ink)}

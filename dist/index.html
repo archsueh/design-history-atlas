@@ -84,7 +84,9 @@ a:hover{text-decoration:underline}
 .q-card.choice{border-left-color:var(--china)}
 .q-card.term,.q-card.short,.q-card.essay{border-left-color:var(--accent)}
 .q-head{display:flex;gap:9px;align-items:flex-start;justify-content:space-between}
-.q-title{font-weight:650;font-size:15px}
+.q-title{font-weight:650;font-size:15px;white-space:pre-line}
+.exam-filters{display:flex;max-width:100%;overflow-x:auto}
+.exam-filters button{white-space:nowrap}
 .options{display:grid;gap:8px;margin:12px 0}
 .option{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 11px}
 .option:hover{border-color:var(--ink)}
@@ -130,6 +132,7 @@ a:hover{text-decoration:underline}
   const esc = value => String(value ?? '').replace(/[&<>"']/g, m => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[m]));
+  const longText = value => esc(value).replace(/\n/g, '<br>');
 
   const loadProgress = () => {
     try {
@@ -148,8 +151,20 @@ a:hover{text-decoration:underline}
     periodId: D.worldHistory.periods[0]?.id,
     subject: D.framework.subjects[0]?.id,
     atlasId: D.atlas.links[0]?.id,
-    atlasLoaded: false
+    atlasLoaded: false,
+    examType: 'all'
   };
+
+  const normalizeQuestion = q => {
+    const options = (q.options || []).map(o => (typeof o === 'string' ? o : o.text));
+    let answerIndex = q.answerIndex;
+    if (q.type === 'choice' && !Number.isInteger(answerIndex)) {
+      const match = String(q.answerText || q.answer?.summary || '').match(/[A-D]/);
+      if (match) answerIndex = 'ABCD'.indexOf(match[0]);
+    }
+    return { ...q, options, answerIndex };
+  };
+  const QUESTIONS = D.questions.concat(window.PRIVATE_QUESTIONS || []).map(normalizeQuestion);
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
   const periodName = id => D.worldHistory.periods.find(x => x.id === id)?.title || '';
@@ -203,8 +218,8 @@ a:hover{text-decoration:underline}
   function homeView() {
     const periodCount = D.worldHistory.periods.length;
     const unitCount = D.framework.subjects.reduce((sum, x) => sum + x.units.length, 0);
-    const questionCount = D.questions.length;
-    const doneCount = D.questions.filter(isAnswered).length;
+    const questionCount = QUESTIONS.length;
+    const doneCount = QUESTIONS.filter(isAnswered).length;
     return `
       <div class="page-head">
         <h1>把世界通史坐标、设计史框架和题库收进同一个仓库</h1>
@@ -213,7 +228,7 @@ a:hover{text-decoration:underline}
       <div class="grid cols-4">
         <div class="card stat"><div class="num">${periodCount}</div><div class="lbl">世界史时期</div></div>
         <div class="card stat"><div class="num">${unitCount}</div><div class="lbl">通用知识单元</div></div>
-        <div class="card stat"><div class="num">${questionCount}</div><div class="lbl">示例题目</div></div>
+        <div class="card stat"><div class="num">${questionCount}</div><div class="lbl">可用题目</div></div>
         <div class="card stat"><div class="num">${doneCount}/${questionCount}</div><div class="lbl">已记录掌握度</div></div>
       </div>
       <div class="grid cols-2" style="margin-top:14px">
@@ -356,20 +371,22 @@ a:hover{text-decoration:underline}
           return `<button class="${cls}" data-choice="${i}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + i)}. ${esc(opt)}</button>`;
         }).join('')}
       </div>
-      ${answered ? `<div class="answer"><h4>解析</h4><p style="margin:0">${esc(q.explanation || '')}</p></div>` : ''}`;
+      ${answered ? `<div class="answer"><h4>解析</h4><div style="margin:0">${longText(q.explanation || q.answerText || '')}</div></div>` : ''}`;
   }
 
   function subjectiveBody(q, r) {
     const a = q.answer || {};
+    const freeAnswer = q.answerText || a.summary || '';
     return `
       <div class="actions">
-        <button class="btn" data-reveal="${q.id}">${r.revealed ? '收起答案骨架' : '展开答案骨架'}</button>
+        <button class="btn" data-reveal="${q.id}">${r.revealed ? '收起参考答案' : '展开参考答案'}</button>
       </div>
       ${r.revealed ? `
         <div class="answer">
-          ${a.summary ? `<p>${esc(a.summary)}</p>` : ''}
+          ${freeAnswer ? `<div>${longText(freeAnswer)}</div>` : ''}
           ${a.points ? `<h4>得分点</h4><ul>${a.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
           ${a.examples ? `<h4>案例/作品</h4><div class="pill-row">${a.examples.map(x => `<span class="pill exam">${esc(x)}</span>`).join('')}</div>` : ''}
+          ${q.explanation ? `<h4>解析</h4><div>${longText(q.explanation)}</div>` : ''}
         </div>` : ''}
       <div class="rate-row">
         ${[['0', '没记住'], ['1', '有印象'], ['2', '能列要点'], ['3', '可完整作答']].map(([v, label]) => `
@@ -379,26 +396,55 @@ a:hover{text-decoration:underline}
   }
 
   function examView() {
+    const counts = QUESTIONS.reduce((acc, q) => {
+      acc[q.type] = (acc[q.type] || 0) + 1;
+      return acc;
+    }, {});
+    const filterTypes = ['all', ...D.framework.questionTypes.map(x => x.id).filter(id => counts[id])];
+    Object.keys(counts).forEach(id => {
+      if (!filterTypes.includes(id)) filterTypes.push(id);
+    });
+    const visibleQuestions = state.examType === 'all'
+      ? QUESTIONS
+      : QUESTIONS.filter(q => q.type === state.examType);
+
+    const pill = (text, cls = '') => text
+      ? `<span class="pill ${cls}">${esc(text)}</span>`
+      : '';
+
     return `
       <div class="page-head">
         <h1>题库自测</h1>
-        <p>当前仅包含 ${D.questions.length} 道结构示例。后续可把 JSON 题目按章节、时期、题型、院校和掌握状态扩展。</p>
+        <p>共 ${QUESTIONS.length} 题；其中私有解析资料仅在本机预览文件中注入，学习进度保存在当前浏览器。扫描件和自动解析题目标记为“待校对”。</p>
       </div>
-      ${D.questions.map(q => {
+      <div class="segmented exam-filters">
+        ${filterTypes.map(id => `
+          <button class="${state.examType === id ? 'active' : ''}" data-qtype="${esc(id)}">
+            ${id === 'all' ? `全部 ${QUESTIONS.length}` : `${typeName(id)} ${counts[id] || 0}`}
+          </button>`).join('')}
+      </div>
+      ${visibleQuestions.map(q => {
         const r = responseOf(q.id);
+        const meta = [
+          typeName(q.type),
+          q.periodId ? periodName(q.periodId) : '',
+          q.chapter || '',
+          ...(q.examRefs || []).slice(0, 2),
+          q.reviewStatus === 'needs_proofread' ? '解析待校对' : '',
+          q.private ? '私有资料' : ''
+        ];
         return `
           <section class="card q-card ${esc(q.type)}" data-qid="${esc(q.id)}">
             <div class="q-head">
               <div>
-                <div class="q-title">${esc(q.question)}</div>
+                <div class="q-title">${longText(q.question)}</div>
                 <div class="pill-row">
-                  <span class="pill exam">${esc(typeName(q.type))}</span>
-                  <span class="pill world">${esc(periodName(q.periodId))}</span>
-                  ${(q.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join('')}
+                  ${meta.filter(Boolean).map((x, i) => pill(x, i === 0 ? 'exam' : '')).join('')}
+                  ${(q.tags || []).map(t => pill(t)).join('')}
                 </div>
               </div>
             </div>
-            ${q.type === 'choice' ? choiceBody(q, r) : subjectiveBody(q, r)}
+            ${q.type === 'choice' && Number.isInteger(q.answerIndex) ? choiceBody(q, r) : subjectiveBody(q, r)}
           </section>`;
       }).join('')}`;
   }
@@ -439,8 +485,8 @@ a:hover{text-decoration:underline}
     document.querySelectorAll('[data-route]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.route === state.route);
     });
-    const done = D.questions.filter(isAnswered).length;
-    $('#topStat').textContent = `学习记录 ${done}/${D.questions.length}`;
+    const done = QUESTIONS.filter(isAnswered).length;
+    $('#topStat').textContent = `学习记录 ${done}/${QUESTIONS.length}`;
   }
 
   function render() {
@@ -480,6 +526,13 @@ a:hover{text-decoration:underline}
     const atlasLoadBtn = event.target.closest('[data-atlas-load]');
     if (atlasLoadBtn) {
       state.atlasLoaded = true;
+      render();
+      return;
+    }
+
+    const typeBtn = event.target.closest('[data-qtype]');
+    if (typeBtn) {
+      state.examType = typeBtn.dataset.qtype;
       render();
       return;
     }
