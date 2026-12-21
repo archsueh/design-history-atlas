@@ -120,7 +120,7 @@
         <h1>把世界史、设计史、艺术史和中外地图放进同一个学习框架</h1>
         <p>先建立时间与地理语境，再串联工艺、流派、作品、人物和题目。网站内容按 JSON 数据模块扩展，题库进度只保存在当前浏览器。</p>
       </div>
-      <div class="grid cols-4">
+      <div class="grid cols-4 stat-grid">
         <div class="card stat"><div class="num">${periodCount}</div><div class="lbl">世界史时期</div></div>
         <div class="card stat"><div class="num">${unitCount}</div><div class="lbl">通用知识单元</div></div>
         <div class="card stat"><div class="num">${questionCount}</div><div class="lbl">可用题目</div></div>
