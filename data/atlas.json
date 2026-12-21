@@ -6,6 +6,13 @@
     "license": "项目代码与项目自编数据采用 GPL-3.0；CHGIS 派生的府级边界遵循其单独条款，仅可学术非商用且不得再分发。",
     "integration": "当前仓库不复制上游代码、GeoJSON、瓦片或 CHGIS 数据，只生成官方站点深度链接和按需嵌入预览；地图内容与可用性由上游站点提供。"
   },
+  "worldProvider": {
+    "name": "江山时序 · 全球疆域时间轴",
+    "repo": "https://github.com/Geeprox/jiangshan-map",
+    "demo": "https://geeprox.github.io/jiangshan-map/world/",
+    "license": "世界视图代码沿用 GPL-3.0；Cliopatria 世界政权数据为 CC BY 4.0，Natural Earth 土地数据为 public domain；中国边界、CHGIS 派生数据与原始江山时序数据遵循各自上游条款。",
+    "integration": "仅生成 year 与 view=globe 深度链接并按需嵌入；不复制上游代码、GeoJSON、瓦片或政权几何。世界视图不支持中国视图的 place/event 自动定位参数。"
+  },
   "links": [
     {
       "id": "qin-han",
@@ -62,6 +69,56 @@
       "title": "工业化、通商口岸与设计转型",
       "why": "机器生产、报刊广告、城市建筑、服饰变化和设计教育兴起，构成中国现代设计的转型语境。",
       "target": { "year": 1840 }
+    }
+  ],
+  "worldLinks": [
+    {
+      "id": "world-ancient",
+      "periodId": "ancient",
+      "designPeriod": "古代世界",
+      "title": "罗马帝国建立与秦汉制度文明",
+      "why": "地中海商贸、城市公共建筑、货币与器物传播扩大；秦汉大一统下的度量衡、官营作坊和器物标准化可作为平行参照。",
+      "target": { "year": -27, "view": "globe" }
+    },
+    {
+      "id": "world-medieval",
+      "periodId": "medieval",
+      "designPeriod": "中古世界",
+      "title": "宋元城市经济与欧亚交流网络",
+      "why": "宋元印刷、瓷器、城市消费和海陆贸易活跃，欧洲城市自治、大学与哥特建筑同步展开，可对照工艺组织、书籍传播和视觉媒介变化。",
+      "target": { "year": 1200, "view": "globe" }
+    },
+    {
+      "id": "world-early-modern",
+      "periodId": "early-modern",
+      "designPeriod": "近代前期",
+      "title": "航路、革命、科学与启蒙交织",
+      "why": "殖民贸易、科学革命、启蒙运动和资产阶级革命推动印刷传播、商业设计、器物消费与新的公共视觉系统。",
+      "target": { "year": 1689, "view": "globe" }
+    },
+    {
+      "id": "world-late-modern",
+      "periodId": "late-modern",
+      "designPeriod": "近代后期",
+      "title": "工业革命、殖民体系与设计职业化",
+      "why": "工业化、世界市场、民族国家和城市工人运动重塑生产方式；博览会、设计改革、标准化和设计师分工在此背景下展开。",
+      "target": { "year": 1871, "view": "globe" }
+    },
+    {
+      "id": "world-interwar",
+      "periodId": "interwar",
+      "designPeriod": "两次大战之间",
+      "title": "战争、危机与现代主义设计形成",
+      "why": "一战后秩序、经济危机和法西斯化构成动荡语境；包豪斯、构成主义、装饰艺术、流线型和美国商业设计形成新的设计语言与职业路径。",
+      "target": { "year": 1919, "view": "globe" }
+    },
+    {
+      "id": "world-postwar",
+      "periodId": "postwar",
+      "designPeriod": "二战之后",
+      "title": "冷战、全球化与当代设计议题",
+      "why": "冷战、去殖民化、福利国家、消费社会和信息技术革命推动国际主义、品牌系统、交互设计、可持续与人工智能等新议题。",
+      "target": { "year": 1991, "view": "globe" }
     }
   ]
 }

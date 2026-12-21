@@ -25,6 +25,7 @@
     route: D.meta.defaultRoute || 'home',
     periodId: D.worldHistory.periods[0]?.id,
     subject: D.framework.subjects[0]?.id,
+    atlasScope: 'china',
     atlasId: D.atlas.links[0]?.id,
     atlasLoaded: false,
     examType: 'all'
@@ -44,13 +45,14 @@
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
   const periodName = id => D.worldHistory.periods.find(x => x.id === id)?.title || '';
   function atlasUrl(link, embed = false) {
-    const url = new URL(D.atlas.provider.demo);
+    const provider = link.map === 'world' ? D.atlas.worldProvider : D.atlas.provider;
+    const url = new URL(provider.demo);
     Object.entries(link.target || {}).forEach(([key, value]) => {
       if (value !== undefined && value !== null && value !== '') {
         url.searchParams.set(key, String(value));
       }
     });
-    if (embed) url.searchParams.set('embed', '1');
+    if (embed && link.map !== 'world') url.searchParams.set('embed', '1');
     return url.toString();
   }
   const responseOf = id => progress.responses[id] ||= {};
@@ -112,7 +114,7 @@
           <p>按古代、中古、近代、两次大战之间和战后六个阶段，查看政治经济脉络如何影响工艺、设计运动和职业设计师的出现。</p>
           <div class="actions">
             <button class="btn dark" data-go="history">打开世界史坐标</button>
-            <button class="btn" data-go="atlas">中国史地图</button>
+            <button class="btn" data-go="atlas">历史地图</button>
           </div>
         </section>
         <section class="card">
@@ -164,14 +166,25 @@
   }
 
   function atlasView() {
-    const provider = D.atlas.provider;
-    const link = D.atlas.links.find(x => x.id === state.atlasId) || D.atlas.links[0];
+    const scope = state.atlasScope === 'world' ? 'world' : 'china';
+    const chinaLinks = D.atlas.links.map(x => ({ ...x, map: 'china' }));
+    const worldLinks = (D.atlas.worldLinks || []).map(x => ({ ...x, map: 'world' }));
+    const links = scope === 'world' ? worldLinks : chinaLinks;
+    const provider = scope === 'world' ? D.atlas.worldProvider : D.atlas.provider;
+    const link = links.find(x => x.id === state.atlasId) || links[0];
     const fullUrl = atlasUrl(link, false);
     const embedUrl = atlasUrl(link, true);
+    const intro = scope === 'world'
+      ? '把六个世界史阶段定位到江山时序全球疆域时间轴；世界视图按年份展示政权、区域和全球格局，不提供中国视图的地点、事件和人物路线参数。'
+      : '把中国设计史时期定位到江山时序的疆域、城市、事件和人物路线。地图由上游站点渲染，当前仓库只维护设计史专题与地图参数的映射。';
     return `
       <div class="page-head">
         <h1>历史地图</h1>
-        <p>把中国设计史时期定位到江山时序的疆域、城市、事件和人物路线。地图由上游站点渲染，当前仓库只维护设计史专题与地图参数的映射。</p>
+        <p>${intro}</p>
+      </div>
+      <div class="segmented" role="tablist" aria-label="地图范围">
+        <button type="button" class="${scope === 'china' ? 'active' : ''}" data-atlas-scope="china">中国史地图</button>
+        <button type="button" class="${scope === 'world' ? 'active' : ''}" data-atlas-scope="world">世界史地图</button>
       </div>
       <div class="notice">
         <strong>${esc(provider.name)}</strong><br>
@@ -184,7 +197,7 @@
       </div>
       <div class="split atlas-layout">
         <section class="card list">
-          ${D.atlas.links.map(x => `
+          ${links.map(x => `
             <button class="list-btn ${x.id === link.id ? 'active' : ''}" data-atlas="${x.id}">
               <strong>${esc(x.designPeriod)}</strong>
               <span class="range">${esc(x.title)}</span>
@@ -392,6 +405,17 @@
     const periodBtn = event.target.closest('[data-period]');
     if (periodBtn) {
       state.periodId = periodBtn.dataset.period;
+      render();
+      return;
+    }
+
+    const atlasScopeBtn = event.target.closest('[data-atlas-scope]');
+    if (atlasScopeBtn) {
+      const scope = atlasScopeBtn.dataset.atlasScope;
+      const scopeLinks = scope === 'world' ? D.atlas.worldLinks : D.atlas.links;
+      state.atlasScope = scope;
+      state.atlasId = scopeLinks[0]?.id;
+      state.atlasLoaded = false;
       render();
       return;
     }

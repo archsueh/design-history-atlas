@@ -51,11 +51,27 @@ def validate(data: dict) -> None:
             f"{link.get('id')} target needs year/place/event/person"
         )
     require(len(history.get("periods", [])) == 6, "worldHistory should contain six periods")
+    period_ids = {p.get("id") for p in history.get("periods", [])}
     for period in history["periods"]:
         for key in ("id", "title", "range", "summary", "lanes", "designContext", "events"):
             require(key in period, f"period {period.get('id')} missing {key}")
         require(period["lanes"], f"period {period['id']} needs lanes")
         require(period["designContext"], f"period {period['id']} needs designContext")
+
+    world_provider = atlas.get("worldProvider", {})
+    require(world_provider.get("demo"), "atlas.worldProvider.demo is required")
+    world_links = atlas.get("worldLinks", [])
+    require(len(world_links) == 6, "atlas.worldLinks should contain six world-history periods")
+    world_ids = [x.get("id") for x in world_links]
+    require(all(world_ids), "world atlas links need ids")
+    require(len(world_ids) == len(set(world_ids)), "world atlas link ids must be unique")
+    require(not set(atlas_ids) & set(world_ids), "china and world atlas link ids must not overlap")
+    for link in world_links:
+        target = link.get("target", {})
+        year = target.get("year")
+        require(isinstance(year, int) and not isinstance(year, bool), f"{link.get('id')} needs an integer year")
+        require(target.get("view") in ("globe", "flat"), f"{link.get('id')} view must be globe or flat")
+        require(link.get("periodId") in period_ids, f"{link.get('id')} periodId must match a world-history period")
 
     require(len(framework.get("subjects", [])) >= 3, "framework needs at least three subjects")
     require(len(framework.get("questionTypes", [])) >= 6, "framework needs question types")
@@ -117,7 +133,8 @@ def main() -> int:
     print(f"periods={len(data['worldHistory']['periods'])} "
           f"units={sum(len(s['units']) for s in data['framework']['subjects'])} "
           f"questions={len(data['questions'])} "
-          f"atlasLinks={len(data['atlas']['links'])}")
+          f"atlasLinks={len(data['atlas']['links'])}+"
+          f"{len(data['atlas'].get('worldLinks', []))}")
     return 0
 
 
