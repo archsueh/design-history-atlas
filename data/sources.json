@@ -5,6 +5,12 @@
       "title": "世界史时间轴.pdf",
       "path": "/Users/mac/Downloads/Sorted/PDFs/世界史时间轴.pdf",
       "note": "6页 PowerPoint 导出的世界史时间轴；仓库只保存整理后的结构化摘要，不复制原 PDF。"
+    },
+    {
+      "id": "yunyi-exam-materials",
+      "title": "26 云艺考研资料目录",
+      "path": "/Users/mac/Downloads/26 云艺",
+      "note": "文本抽取、OCR 缓存、去重 manifest 和解析 JSONL 均保存在 private-data/；自动解析题目需人工校对。"
     }
   ],
   "publicSyllabi": [
@@ -24,5 +30,5 @@
       "note": "填空、名词解释、材料分析、简答和论述题型样例。"
     }
   ],
-  "copyright": "公开仓库不提交教材 OCR、商业题库、机构讲义或来源不明真题；个人资料通过页面导入或放入 private-data/。"
+  "copyright": "公开仓库不提交教材 OCR、商业题库、机构讲义或来源不明真题；个人资料通过页面导入或放入 private-data/。艺术史模块当前为通用结构化骨架，具体年代、作品解释和图像资料仍需按权威教材、博物馆或学术来源继续校对补充。"
 }

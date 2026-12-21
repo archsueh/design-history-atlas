@@ -24,10 +24,13 @@
   const state = {
     route: D.meta.defaultRoute || 'home',
     periodId: D.worldHistory.periods[0]?.id,
+    artPeriodId: D.artHistory.periods[0]?.id,
     subject: D.framework.subjects[0]?.id,
     atlasScope: 'china',
     atlasId: D.atlas.links[0]?.id,
     atlasLoaded: false,
+    compareYear: D.atlas.compareYears[0]?.year,
+    compareLoaded: false,
     examType: 'all'
   };
 
@@ -55,6 +58,16 @@
     if (embed && link.map !== 'world') url.searchParams.set('embed', '1');
     return url.toString();
   }
+  function compareUrls(year) {
+    const provider = D.atlas.compareProvider;
+    const china = new URL(provider.chinaDemo);
+    china.searchParams.set('year', String(year));
+    china.searchParams.set('lang', 'zh');
+    const world = new URL(provider.worldDemo);
+    world.searchParams.set('year', String(year));
+    world.searchParams.set('view', 'globe');
+    return { china: china.toString(), world: world.toString() };
+  }
   const responseOf = id => progress.responses[id] ||= {};
   const isAnswered = q => {
     const r = progress.responses[q.id];
@@ -66,20 +79,25 @@
     return `
       <div class="app">
         <header class="topbar">
-          <div class="brand">设计史论题库总库</div>
-          <div class="brand-sub">通用版 · 世界史坐标</div>
-          <span class="badge">本地进度 · 单文件构建</span>
+          <div class="brand">史论与设计坐标总库</div>
+          <div class="brand-sub">设计史 · 世界史 · 艺术史 · 中外地图</div>
+          <span class="badge">数据驱动 · 本地进度</span>
           <div class="top-spacer"></div>
           <div class="top-stat" id="topStat"></div>
         </header>
         <div class="layout">
           <aside class="sidebar">
             <div class="nav-group">
-              <h3>学习</h3>
+              <h3>史论框架</h3>
               <button class="nav-btn" data-route="home">总览</button>
               <button class="nav-btn" data-route="history">世界史坐标</button>
-              <button class="nav-btn" data-route="atlas">历史地图</button>
-              <button class="nav-btn" data-route="framework">知识框架</button>
+              <button class="nav-btn" data-route="framework">设计史框架</button>
+              <button class="nav-btn" data-route="art">艺术史框架</button>
+            </div>
+            <div class="nav-group">
+              <h3>地图与题库</h3>
+              <button class="nav-btn" data-route="compare">中外地图对照</button>
+              <button class="nav-btn" data-route="atlas">专题历史地图</button>
               <button class="nav-btn" data-route="exam">题库自测</button>
               <button class="nav-btn" data-route="sources">资料来源</button>
             </div>
@@ -99,8 +117,8 @@
     const doneCount = QUESTIONS.filter(isAnswered).length;
     return `
       <div class="page-head">
-        <h1>把世界通史坐标、设计史框架和题库收进同一个仓库</h1>
-        <p>先建立历史语境，再记忆流派、器物、人物和题目。当前版本是可运行的数据驱动骨架，题目和章节可继续按 JSON 扩充。</p>
+        <h1>把世界史、设计史、艺术史和中外地图放进同一个学习框架</h1>
+        <p>先建立时间与地理语境，再串联工艺、流派、作品、人物和题目。网站内容按 JSON 数据模块扩展，题库进度只保存在当前浏览器。</p>
       </div>
       <div class="grid cols-4">
         <div class="card stat"><div class="num">${periodCount}</div><div class="lbl">世界史时期</div></div>
@@ -113,8 +131,11 @@
           <h2>从历史坐标进入</h2>
           <p>按古代、中古、近代、两次大战之间和战后六个阶段，查看政治经济脉络如何影响工艺、设计运动和职业设计师的出现。</p>
           <div class="actions">
-            <button class="btn dark" data-go="history">打开世界史坐标</button>
-            <button class="btn" data-go="atlas">历史地图</button>
+            <button class="btn dark" data-go="history">世界史坐标</button>
+            <button class="btn" data-go="framework">设计史框架</button>
+            <button class="btn" data-go="art">艺术史框架</button>
+            <button class="btn primary" data-go="compare">中外地图对照</button>
+            <button class="btn" data-go="atlas">专题地图</button>
           </div>
         </section>
         <section class="card">
@@ -162,6 +183,105 @@
             <div class="timeline-event"><span class="year">${esc(e.year)}</span>${esc(e.label)}</div>
           `).join('')}</div>
         </section>
+      </div>`;
+  }
+
+  function artView() {
+    const periods = D.artHistory.periods || [];
+    const period = periods.find(x => x.id === state.artPeriodId) || periods[0];
+    return `
+      <div class="page-head">
+        <h1>艺术史框架</h1>
+        <p>按时期对照中外艺术门类、风格运动、代表作品与设计连接。当前是可扩展的通用骨架，作品解释和图像资料可继续按 JSON 增补。</p>
+      </div>
+      <div class="split">
+        <section class="card list">
+          ${periods.map(x => `
+            <button class="list-btn ${x.id === period.id ? 'active' : ''}" data-art-period="${x.id}">
+              <strong>${esc(x.title)}</strong>
+              <span class="range">${esc(x.range)}</span>
+            </button>`).join('')}
+        </section>
+        <section class="card">
+          <h2>${esc(period.title)} <span class="pill world">${esc(period.range)}</span></h2>
+          <p>${esc(period.summary)}</p>
+          <div class="art-grid">
+            ${period.tracks.map(track => `
+              <article class="art-track">
+                <h3>${esc(track.name)}</h3>
+                <h4>主要门类</h4>
+                <div class="pill-row">${track.media.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>
+                <h4>风格与现象</h4>
+                <ul>${track.movements.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                <h4>代表作品 / 线索</h4>
+                <div class="pill-row">${track.works.map(x => `<span class="pill exam">${esc(x)}</span>`).join('')}</div>
+                <div class="design-box">
+                  <strong>与设计史的连接</strong>
+                  <ul>${track.designLinks.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                </div>
+              </article>`).join('')}
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function compareView() {
+    const provider = D.atlas.compareProvider;
+    const presets = D.atlas.compareYears || [];
+    const fallbackYear = presets[0]?.year ?? 1500;
+    const year = Number.isInteger(state.compareYear) ? state.compareYear : fallbackYear;
+    const preset = presets.find(x => x.year === year);
+    const urls = compareUrls(year);
+    const frame = (title, url, hint) => `
+      <section class="card compare-card">
+        <div class="compare-head">
+          <div>
+            <h2>${esc(title)}</h2>
+            <p>${esc(hint)}</p>
+          </div>
+          <a class="btn" href="${esc(url)}" target="_blank" rel="noreferrer">新窗口</a>
+        </div>
+        <div class="atlas-stage compare-stage">
+          ${state.compareLoaded ? `
+            <iframe class="atlas-frame compare-frame" src="${esc(url)}" title="${esc(title)} ${year}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          ` : `
+            <div class="atlas-placeholder">
+              <strong>地图按需加载</strong>
+              <p>点击“加载双图”后连接上游地图；也可以分别在新窗口打开。</p>
+            </div>
+          `}
+        </div>
+      </section>`;
+    return `
+      <div class="page-head">
+        <h1>中外历史同年对照地图</h1>
+        <p>选择关键年份，并排查看中国疆域沿革与世界政权格局。两侧地图来自同一上游项目的不同视图，边界、政权口径和数据精度并不完全相同。</p>
+      </div>
+      <div class="notice">
+        <strong>${esc(provider.name)}</strong><br>
+        ${esc(provider.license)}<br>
+        ${esc(provider.integration)}
+      </div>
+      <section class="card compare-controls">
+        <div class="compare-presets">
+          ${presets.map(x => `
+            <button class="btn ${x.year === year ? 'primary' : ''}" data-compare-year="${x.year}">${esc(x.label)}</button>
+          `).join('')}
+        </div>
+        <div class="compare-manual">
+          <label for="compareYearInput">年份</label>
+          <input id="compareYearInput" type="number" min="-3400" max="2024" value="${year}">
+          <button class="btn" data-compare-apply>应用</button>
+          <button class="btn primary" data-compare-load>${state.compareLoaded ? '刷新双图' : '加载双图'}</button>
+        </div>
+        <div class="compare-hints">
+          <span><strong>中国：</strong>${esc(preset?.chinaHint || '可输入公元前年份，负数表示公元前。')}</span>
+          <span><strong>世界：</strong>${esc(preset?.worldHint || '世界视图覆盖公元前 3400 年至 2024 年。')}</span>
+        </div>
+      </section>
+      <div class="compare-grid">
+        ${frame('中国历史地图', urls.china, preset?.chinaHint || '江山时序中国疆域、朝代和历史地理视图。')}
+        ${frame('世界历史地图', urls.world, preset?.worldHint || '全球政权、区域和时间轴视图。')}
       </div>`;
   }
 
@@ -369,6 +489,8 @@
   const views = {
     home: homeView,
     history: historyView,
+    art: artView,
+    compare: compareView,
     atlas: atlasView,
     framework: frameworkView,
     exam: examView,
@@ -405,6 +527,39 @@
     const periodBtn = event.target.closest('[data-period]');
     if (periodBtn) {
       state.periodId = periodBtn.dataset.period;
+      render();
+      return;
+    }
+
+    const artPeriodBtn = event.target.closest('[data-art-period]');
+    if (artPeriodBtn) {
+      state.artPeriodId = artPeriodBtn.dataset.artPeriod;
+      render();
+      return;
+    }
+
+    const comparePresetBtn = event.target.closest('[data-compare-year]');
+    if (comparePresetBtn) {
+      state.compareYear = Number(comparePresetBtn.dataset.compareYear);
+      state.compareLoaded = true;
+      render();
+      return;
+    }
+
+    const compareApplyBtn = event.target.closest('[data-compare-apply]');
+    if (compareApplyBtn) {
+      const raw = Number(document.querySelector('#compareYearInput')?.value);
+      if (Number.isFinite(raw)) {
+        state.compareYear = Math.max(-3400, Math.min(2024, Math.trunc(raw)));
+        state.compareLoaded = true;
+        render();
+      }
+      return;
+    }
+
+    const compareLoadBtn = event.target.closest('[data-compare-load]');
+    if (compareLoadBtn) {
+      state.compareLoaded = true;
       render();
       return;
     }
@@ -479,6 +634,13 @@
       r.revealed = true;
       saveProgress();
       render();
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.target.id === 'compareYearInput') {
+      event.preventDefault();
+      document.querySelector('[data-compare-apply]')?.click();
     }
   });
 

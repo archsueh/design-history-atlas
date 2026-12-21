@@ -13,6 +13,21 @@
     "license": "世界视图代码沿用 GPL-3.0；Cliopatria 世界政权数据为 CC BY 4.0，Natural Earth 土地数据为 public domain；中国边界、CHGIS 派生数据与原始江山时序数据遵循各自上游条款。",
     "integration": "仅生成 year 与 view=globe 深度链接并按需嵌入；不复制上游代码、GeoJSON、瓦片或政权几何。世界视图不支持中国视图的 place/event 自动定位参数。"
   },
+  "compareProvider": {
+    "name": "江山时序 · 同年中外地图对照",
+    "chinaDemo": "https://geeprox.github.io/jiangshan-map/",
+    "worldDemo": "https://geeprox.github.io/jiangshan-map/world/",
+    "license": "中国视图沿用江山时序与 CHGIS 相关条款；世界政权数据为 Cliopatria CC BY 4.0。对照页只生成同年份链接和按需嵌入，不复制上游数据。",
+    "integration": "中国地图与世界地图均按 year 定位；中国视图额外使用 lang=zh。对照是同年政治地理参照，不表示两侧政权具有相同统计口径或边界精度。"
+  },
+  "compareYears": [
+    { "periodId": "ancient", "year": -27, "label": "前 27 年", "chinaHint": "西汉后期；罗马帝国建立前后。", "worldHint": "罗马、安息、汉等帝国并立。" },
+    { "periodId": "medieval", "year": 1200, "label": "1200 年", "chinaHint": "南宋、金、西夏并立，城市经济与理学文化发展。", "worldHint": "欧洲城市、大学和跨欧亚商路继续发展。" },
+    { "periodId": "early-modern", "year": 1689, "label": "1689 年", "chinaHint": "清前期统一多民族国家治理与边疆格局展开。", "worldHint": "英国《权利法案》与近代宪政转型。" },
+    { "periodId": "late-modern", "year": 1871, "label": "1871 年", "chinaHint": "晚清洋务运动与通商口岸工业、出版和设计转型。", "worldHint": "德意志统一、巴黎公社与第二次工业革命推进。" },
+    { "periodId": "interwar", "year": 1919, "label": "1919 年", "chinaHint": "五四运动前后，新文化、美术革命与工商业设计兴起。", "worldHint": "巴黎和会、包豪斯创立与现代主义运动展开。" },
+    { "periodId": "postwar", "year": 1991, "label": "1991 年", "chinaHint": "中国深化市场化改革，品牌、广告和现代设计产业快速发展。", "worldHint": "苏联解体，全球化、信息技术和新国际秩序加速。" }
+  ],
   "links": [
     {
       "id": "qin-han",

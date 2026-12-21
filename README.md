@@ -1,0 +1,116 @@
+# 史论与设计坐标总库
+
+一个本地优先、数据驱动的综合史论学习网站框架，把设计史、世界史、艺术史、中外历史地图对照和题库自测放在同一个单文件产物中。
+
+当前版本是可继续扩充的网站骨架：时期、条目、题目、地图年份和资料来源均由 `data/*.json` 驱动；不依赖后端、数据库或在线字体。题库解析资料属于私有学习数据，不进入公开构建。
+
+## 当前模块
+
+- **总览**：统一入口、模块统计和学习进度。
+- **世界史坐标**：六时期政治/制度/经济、中国脉络、设计史连接和关键事件。
+- **设计史框架**：中国工艺美术史、世界现代设计史、设计理论的章节框架与题型骨架。
+- **艺术史框架**：六时期中外艺术门类、风格现象、代表作品线索和设计连接。
+- **中外地图对照**：同一年份并排加载江山时序中国地图与世界地图，支持六期快捷年份、手动年份和新窗口打开。
+- **专题历史地图**：保留中国史地点/事件深度链接与世界史时期链接。
+- **题库自测**：公开示例题，以及仅注入私有 HTML 的本地解析题库。
+- **资料来源**：记录本地资料、公开大纲和版权边界。
+
+## 目录结构
+
+```text
+data/
+  meta.json                 # 站点名称、版本、存储前缀
+  world-history.json        # 世界史六时期结构化数据
+  art-history.json          # 中外艺术史六时期骨架
+  design-framework.json     # 设计史章节与题型骨架
+  questions.sample.json     # 可公开的示例题
+  atlas.json                # 中国/世界地图与中外对照年份
+  sources.json              # 资料来源和版权说明
+src/
+  template.html             # 单文件 HTML 模板
+  styles.css                # 全部样式
+  app.js                    # 原生 JS 路由、状态和渲染
+tools/
+  build.py                  # 校验 JSON 并生成 dist/index.html
+  build_private_preview.py  # 合并私有 JSONL，生成不公开的题库 HTML
+  extract_pdf_text.py       # 文本型 PDF 抽取
+  ocr_pdf_pages.py          # 扫描 PDF 逐页 OCR 缓存
+  parse_shengcai_bank.py    # 题库文本解析
+  build_timeline_board.py   # 可选：世界史时间轴展板/PDF 生成器
+dist/
+  index.html                # 公开单文件构建，不含私有题库
+private-data/               # OCR、解析 JSONL、源渲染、私有 HTML；禁止提交/公开发布
+```
+
+## 常用命令
+
+```bash
+# 校验数据并构建公开网站
+python3 tools/build.py
+
+# 从 private-data/*.jsonl 重建私有题库版
+python3 tools/build_private_preview.py
+
+# 浏览器语法、控制台和交互自检（使用本机 html skill）
+python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
+```
+
+直接用浏览器打开 `dist/index.html` 即可。学习进度保存在浏览器 `localStorage`，键前缀为 `dhbank`。
+
+## 扩充内容
+
+### 新增艺术史时期或条目
+
+编辑 `data/art-history.json`。每个时期必须包含：
+
+- `id`、`worldPeriodId`、`title`、`range`、`summary`
+- `tracks`：固定为 `china` 和 `world` 两条线索
+- 每条线索包含 `media`、`movements`、`works`、`designLinks`
+
+`worldPeriodId` 必须能在 `data/world-history.json` 的六时期中找到。
+
+### 新增对照年份
+
+编辑 `data/atlas.json` 的 `compareYears`：
+
+```json
+{
+  "periodId": "interwar",
+  "year": 1919,
+  "label": "1919 年",
+  "chinaHint": "中国侧说明",
+  "worldHint": "世界侧说明"
+}
+```
+
+负数年份表示公元前。世界视图当前覆盖约公元前 3400 年至 2024 年；中国视图早期边界和数据精度与世界视图不同，不能把两侧视为同一统计口径。
+
+### 新增题目
+
+公开示例题写入 `data/questions.sample.json`。私有 OCR/解析结果使用 JSONL，字段至少包括：
+
+```json
+{
+  "id": "唯一编号",
+  "type": "term|short|essay|fill|choice",
+  "subject": "china|world|theory",
+  "question": "题干",
+  "answerText": "参考答案或解析",
+  "chapter": "章节",
+  "reviewStatus": "needs_proofread"
+}
+```
+
+自动解析结果必须保留 `needs_proofread`，使用前需人工校对 OCR 错字、题号年份粘连、跨页断行和重复题。
+
+## 地图与版权边界
+
+- 地图通过在线 iframe 和深度链接接入 [江山时序](https://github.com/DeanChensj/jiangshan-map) 及其世界视图分支 [Geeprox/jiangshan-map](https://github.com/Geeprox/jiangshan-map)。
+- 当前仓库不复制上游代码、CHGIS 数据、Cliopatria 政权几何、瓦片或其他地理数据。
+- 上游代码、CHGIS 派生数据、Cliopatria 数据和 Natural Earth 数据分别适用 GPL-3.0、学术非商用/不得再分发、CC BY 4.0 和公共领域等不同条款；若未来改为离线内嵌或公开发布，必须逐项复核许可证。
+- 私有题库、OCR 文本、源 PDF 渲染图和解析 JSONL 只用于个人学习校对，不提交公开 Git 远端，不重新分发商业题库原文。
+
+## 版本记录
+
+- `0.2.0`：加入艺术史框架、中外同年双图对照、综合导航和私有题库重建。
+- `0.1.0`：世界史六时期、设计史框架、公开题库样例、江山时序中国/世界地图入口。

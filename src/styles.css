@@ -101,12 +101,39 @@ a:hover{text-decoration:underline}
 .atlas-frame{display:block;width:100%;height:min(72vh,720px);border:1px solid var(--line);border-radius:12px;background:#fff}
 .atlas-placeholder{min-height:320px;border:1px dashed var(--line-strong,#bdb4a6);border-radius:12px;background:var(--bg);display:grid;place-content:center;text-align:center;padding:24px;color:var(--muted)}
 .atlas-placeholder strong{font-family:var(--serif);font-size:20px;color:var(--ink)}
+.art-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.art-track{border:1px solid var(--line);border-radius:13px;padding:16px;background:var(--panel-2)}
+.art-track h3{margin:0 0 10px;font-family:var(--serif);font-size:20px}
+.art-track h4{margin:14px 0 7px;font-size:13px;color:var(--muted)}
+.art-track ul{margin:0;padding-left:20px;line-height:1.75}
+.design-box{margin-top:14px;padding:12px 13px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--panel)}
+.design-box strong{display:block;margin-bottom:6px}
+.design-box ul{margin:0;padding-left:20px}
+.compare-controls{display:grid;gap:13px;margin:14px 0}
+.compare-presets{display:flex;flex-wrap:wrap;gap:8px}
+.compare-manual{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.compare-manual label{font-size:13px;color:var(--muted)}
+.compare-manual input{width:110px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink)}
+.compare-hints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;color:var(--muted);font-size:13px;line-height:1.65}
+.compare-hints strong{color:var(--ink)}
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.compare-card{padding:14px}
+.compare-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.compare-head h2{margin:0 0 6px;font-size:18px}
+.compare-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.compare-stage{margin-top:12px}
+.compare-frame{height:min(68vh,680px)}
+.compare-stage .atlas-placeholder{min-height:420px}
+@media(max-width:1100px){
+  .compare-grid,.art-grid{grid-template-columns:1fr}
+}
 @media(max-width:920px){
   .layout{grid-template-columns:1fr}
   .sidebar{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
   .side-note{display:none}
-  .cols-2,.cols-3,.cols-4,.split{grid-template-columns:1fr}
+  .cols-2,.cols-3,.cols-4,.split,.compare-hints{grid-template-columns:1fr}
   .list{max-height:280px}
   .framework-list{columns:1}
   .brand-sub,.top-stat,.badge{display:none}
+  .compare-frame{height:70vh}
 }

@@ -31,6 +31,7 @@ def require(condition: bool, message: str) -> None:
 def validate(data: dict) -> None:
     meta = data["meta"]
     history = data["worldHistory"]
+    art = data["artHistory"]
     framework = data["framework"]
     questions = data["questions"]
     sources = data["sources"]
@@ -73,6 +74,33 @@ def validate(data: dict) -> None:
         require(target.get("view") in ("globe", "flat"), f"{link.get('id')} view must be globe or flat")
         require(link.get("periodId") in period_ids, f"{link.get('id')} periodId must match a world-history period")
 
+    art_periods = art.get("periods", [])
+    require(len(art_periods) == 6, "artHistory should contain six aligned periods")
+    art_ids = [p.get("id") for p in art_periods]
+    require(all(art_ids), "art periods need ids")
+    require(len(art_ids) == len(set(art_ids)), "art period ids must be unique")
+    for period in art_periods:
+        require(period.get("worldPeriodId") in period_ids, f"art period {period.get('id')} must align to worldHistory")
+        tracks = period.get("tracks", [])
+        require(len(tracks) == 2, f"art period {period.get('id')} needs china and world tracks")
+        track_ids = [t.get("id") for t in tracks]
+        require(set(track_ids) == {"china", "world"}, f"art period {period.get('id')} tracks must be china/world")
+        for track in tracks:
+            for key in ("name", "media", "movements", "works", "designLinks"):
+                require(track.get(key), f"art {period.get('id')}/{track.get('id')} missing {key}")
+
+    compare_provider = atlas.get("compareProvider", {})
+    require(compare_provider.get("chinaDemo"), "atlas.compareProvider.chinaDemo is required")
+    require(compare_provider.get("worldDemo"), "atlas.compareProvider.worldDemo is required")
+    compare_years = atlas.get("compareYears", [])
+    require(len(compare_years) == 6, "atlas.compareYears should contain six aligned periods")
+    for item in compare_years:
+        year = item.get("year")
+        require(isinstance(year, int) and not isinstance(year, bool), "compare year must be an integer")
+        require(-3400 <= year <= 2024, "compare year must be within upstream world-map coverage")
+        require(item.get("periodId") in period_ids, f"compare year {year} periodId must match a world period")
+        require(item.get("chinaHint") and item.get("worldHint"), f"compare year {year} needs hints")
+
     require(len(framework.get("subjects", [])) >= 3, "framework needs at least three subjects")
     require(len(framework.get("questionTypes", [])) >= 6, "framework needs question types")
 
@@ -106,6 +134,7 @@ def main() -> int:
     data = {
         "meta": load_json("meta.json"),
         "worldHistory": load_json("world-history.json"),
+        "artHistory": load_json("art-history.json"),
         "framework": load_json("design-framework.json"),
         "questions": load_json("questions.sample.json"),
         "sources": load_json("sources.json"),
@@ -131,10 +160,12 @@ def main() -> int:
     output.write_text(html, encoding="utf-8")
     print(f"built {output} ({output.stat().st_size:,} bytes)")
     print(f"periods={len(data['worldHistory']['periods'])} "
+          f"artPeriods={len(data['artHistory']['periods'])} "
           f"units={sum(len(s['units']) for s in data['framework']['subjects'])} "
           f"questions={len(data['questions'])} "
           f"atlasLinks={len(data['atlas']['links'])}+"
-          f"{len(data['atlas'].get('worldLinks', []))}")
+          f"{len(data['atlas'].get('worldLinks', []))} "
+          f"compareYears={len(data['atlas'].get('compareYears', []))}")
     return 0
 
 
