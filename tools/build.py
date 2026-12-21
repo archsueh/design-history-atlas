@@ -36,6 +36,7 @@ def validate(data: dict) -> None:
     questions = data["questions"]
     sources = data["sources"]
     atlas = data["atlas"]
+    mindmaps = data["mindmaps"]
 
     require(meta.get("name"), "meta.name is required")
     require(atlas.get("provider", {}).get("demo"), "atlas.provider.demo is required")
@@ -129,6 +130,16 @@ def validate(data: dict) -> None:
     require(sources.get("local") is not None, "sources.local is required")
     require(sources.get("publicSyllabi") is not None, "sources.publicSyllabi is required")
 
+    map_collections = mindmaps.get("collections", [])
+    require(len(map_collections) >= 3, "mindmaps should register the known map collections")
+    map_ids = [x.get("id") for x in map_collections]
+    require(all(map_ids), "mindmap collections need ids")
+    require(len(map_ids) == len(set(map_ids)), "mindmap collection ids must be unique")
+    for collection in map_collections:
+        require(collection.get("title"), f"mindmap {collection.get('id')} needs title")
+        require(collection.get("sourceTitle"), f"mindmap {collection.get('id')} needs sourceTitle")
+        require(isinstance(collection.get("expectedPages"), int), f"mindmap {collection.get('id')} expectedPages must be an integer")
+
 
 def main() -> int:
     data = {
@@ -139,6 +150,7 @@ def main() -> int:
         "questions": load_json("questions.sample.json"),
         "sources": load_json("sources.json"),
         "atlas": load_json("atlas.json"),
+        "mindmaps": load_json("mindmaps.json"),
     }
     validate(data)
 

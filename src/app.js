@@ -33,7 +33,8 @@
     compareLoaded: false,
     examType: 'all',
     examMode: 'paper',
-    examAnswers: false
+    examAnswers: false,
+    mapCollection: D.mindmaps?.collections?.[0]?.id || ''
   };
 
   const normalizeQuestion = q => {
@@ -47,6 +48,7 @@
     return { ...q, options, answerIndex };
   };
   const PRIVATE_SOURCE_CATALOG = window.PRIVATE_SOURCE_CATALOG || { documents: [] };
+  const PRIVATE_MINDMAPS = window.PRIVATE_MINDMAPS || { collections: [] };
   const QUESTIONS = D.questions.concat(window.PRIVATE_QUESTIONS || []).map(normalizeQuestion);
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
@@ -142,6 +144,7 @@
               <button class="nav-btn" data-route="home">总览</button>
               <button class="nav-btn" data-route="history">世界史坐标</button>
               <button class="nav-btn" data-route="framework">设计史框架</button>
+              <button class="nav-btn" data-route="maps">知识导图</button>
               <button class="nav-btn" data-route="art">艺术史框架</button>
             </div>
             <div class="nav-group">
@@ -183,6 +186,7 @@
           <div class="actions">
             <button class="btn dark" data-go="history">世界史坐标</button>
             <button class="btn" data-go="framework">设计史框架</button>
+            <button class="btn" data-go="maps">知识导图</button>
             <button class="btn" data-go="art">艺术史框架</button>
             <button class="btn primary" data-go="compare">中外地图对照</button>
             <button class="btn" data-go="atlas">专题地图</button>
@@ -715,6 +719,82 @@
     });
   }
 
+  function mindmapCollections() {
+    const publicCollections = D.mindmaps?.collections || [];
+    const privateCollections = PRIVATE_MINDMAPS.collections || [];
+    const ids = [
+      ...publicCollections.map(x => x.id),
+      ...privateCollections.map(x => x.id).filter(id => !publicCollections.some(x => x.id === id))
+    ];
+    return ids.map(id => {
+      const meta = publicCollections.find(x => x.id === id) || {};
+      const local = privateCollections.find(x => x.id === id) || {};
+      return {
+        ...meta,
+        ...local,
+        id,
+        title: meta.title || local.title || id,
+        sourceTitle: meta.sourceTitle || local.sourceTitle || '',
+        note: meta.note || local.note || '',
+        expectedPages: meta.expectedPages || local.pages?.length || 0,
+        pages: local.pages || []
+      };
+    });
+  }
+
+  function mapsView() {
+    const collections = mindmapCollections();
+    if (!collections.some(x => x.id === state.mapCollection)) {
+      state.mapCollection = collections[0]?.id || '';
+    }
+    const active = collections.find(x => x.id === state.mapCollection);
+    const pages = active?.pages || [];
+    const pageHint = page => {
+      if (active?.pageLabelMode === 'image') return '整理图';
+      if (active?.pageLabelMode === 'chapter-file') return '单页 PDF';
+      return `PDF p.${page.page}`;
+    };
+
+    return `
+      <div class="page-head">
+        <h1>知识导图</h1>
+        <p>按朝代、章节和复习专题查看导图缩略图；点击图片可打开大图。导图底本按 PDF 物理页标注，不把本机文件路径当作内容出处。</p>
+      </div>
+      <div class="segmented map-tabs no-print">
+        ${collections.map(x => `
+          <button type="button" class="${x.id === active?.id ? 'active' : ''}" data-map-collection="${esc(x.id)}">
+            ${esc(x.title)}${x.pages.length ? ` ${x.pages.length}` : ''}
+          </button>`).join('')}
+      </div>
+      ${active ? `
+        <section class="card map-summary">
+          <div>
+            <span class="source-kind">${esc(active.medium || '导图资料')}</span>
+            <strong>${esc(active.sourceTitle || active.title)}</strong>
+            <p>${esc(active.note || '')}</p>
+          </div>
+          <div class="map-count">${pages.length ? `${pages.length} 页预览` : `登记约 ${active.expectedPages} 页`}</div>
+        </section>
+        ${pages.length ? `
+          <div class="map-grid ${pages.length === 1 ? 'map-grid--single' : ''}">
+            ${pages.map(page => `
+              <a class="map-card" href="${esc(page.src)}" target="_blank" rel="noreferrer" title="${esc(page.sourceTitle || page.label || '')}">
+                <div class="map-thumb">
+                  <img loading="lazy" src="${esc(page.src)}" alt="${esc(page.label || `第 ${page.page} 页`)}">
+                </div>
+                <div class="map-card-meta">
+                  <strong>${esc(page.label || `PDF p.${page.page}`)}</strong>
+                  <span>${esc(pageHint(page))}</span>
+                </div>
+              </a>`).join('')}
+          </div>` : `
+          <div class="notice">
+            当前 HTML 未注入这本导图的预览图。本机构建时先运行 <code>python3 tools/build_mindmaps.py</code>，再运行私有题库构建脚本；公开站点只保留书目和章节索引。
+          </div>`}
+      ` : '<div class="notice">尚未登记导图集合。</div>'}
+      <div class="notice">${esc(D.mindmaps?.notice || '')}</div>`;
+  }
+
   function sourcesView() {
     const privateGroups = privateSourceGroups();
     return `
@@ -764,6 +844,7 @@
     compare: compareView,
     atlas: atlasView,
     framework: frameworkView,
+    maps: mapsView,
     exam: examView,
     sources: sourcesView
   };
@@ -891,6 +972,13 @@
     const subjectBtn = event.target.closest('[data-subject]');
     if (subjectBtn) {
       state.subject = subjectBtn.dataset.subject;
+      render();
+      return;
+    }
+
+    const mapCollectionBtn = event.target.closest('[data-map-collection]');
+    if (mapCollectionBtn) {
+      state.mapCollection = mapCollectionBtn.dataset.mapCollection;
       render();
       return;
     }
