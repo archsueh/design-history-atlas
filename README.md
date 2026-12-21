@@ -9,6 +9,7 @@
 - **总览**：统一入口、模块统计和学习进度。
 - **世界史坐标**：六时期政治/制度/经济、中国脉络、设计史连接和关键事件。
 - **设计史框架**：中国工艺美术史、世界现代设计史、设计理论的章节框架与题型骨架。
+- **设计时间线**：私有导入的世界现代设计运动甘特式时间线，支持章节、地区筛选和人物/作品/影响详情。
 - **知识导图**：由章节 JSON 和私有结构化节点原生渲染；未完成结构化的 PDF/扫描导图只保留书目、章节和页码索引，不直接贴位图。
 - **艺术史框架**：六时期中外艺术门类、风格现象、代表作品线索和设计连接。
 - **中外地图对照**：同一年份并排加载江山时序中国地图与世界地图，支持六期快捷年份、手动年份和新窗口打开。
@@ -38,7 +39,8 @@ src/
   app.js                    # 原生 JS 路由、状态和渲染
 tools/
   build.py                  # 校验 JSON 并生成 dist/index.html
-  build_private_preview.py  # 合并私有 JSONL、结构化导图 JSON、构建层 OCR 清洗与底本页码，生成不公开 HTML
+  build_private_preview.py  # 合并私有 JSONL、结构化导图/时间线 JSON、构建层 OCR 清洗与底本页码，生成不公开 HTML
+  import_legacy_timeline.py # 从归档的旧版交互式时间线 HTML 提取结构化运动数据
   ocr_corrections.json      # 可追溯的构建层 OCR 校正规则与资料来源
   source_catalog.json       # 不含本机路径的底本书目、资料形态和公开核验链接
   provenance.py             # 题目到底本书目、PDF/OCR 页码的映射
@@ -50,7 +52,7 @@ tools/
   build_timeline_board.py   # 可选：世界史时间轴展板/PDF 生成器
 dist/
   index.html                # 公开单文件构建，不含私有题库
-private-data/               # OCR、解析 JSONL、结构化导图、私有 HTML；禁止提交/公开发布
+private-data/               # OCR、解析 JSONL、结构化导图/时间线、旧 HTML 归档、私有 HTML；禁止提交/公开发布
 ```
 
 ## 常用命令
@@ -59,7 +61,10 @@ private-data/               # OCR、解析 JSONL、结构化导图、私有 HTML
 # 校验数据并构建公开网站
 python3 tools/build.py
 
-# 从 private-data/*.jsonl 和 private-data/mindmap-trees/*.json 重建私有题库版
+# 从归档旧 HTML 重建设计运动时间线 JSON（仅在旧稿更新后需要重跑）
+python3 tools/import_legacy_timeline.py
+
+# 从 private-data/*.jsonl、mindmap-trees/*.json 和 design-timeline.json 重建私有题库版
 python3 tools/build_private_preview.py
 
 # 浏览器语法、控制台和交互自检（使用本机 html skill）
@@ -114,7 +119,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 
 自动解析结果必须保留 `needs_proofread`。`build_private_preview.py` 只在生成私有 HTML 时应用 `ocr_corrections.json` 和来源括号清洗，不回写原始 JSONL；答案键粘连、多题未拆分等结构问题标记为 `needs_structural_split`。已知选择题答案键粘连块会由 `source_block_repair.py` 尝试从本地文本抽取页按题号、选项、答案和解析重建；无法完整匹配时保留坏记录并在前端隐藏粘连正文，仍需回原卷处理。
 
-题目来源分三层展示：题内 `examRefs` 是原书收录的院校/年份真题来源；`source_catalog.json` 记录题库底本书目、扫描影印或文本 PDF 形态；`pageStart` 映射为 PDF 物理页，扫描件同时给出 OCR 页编号。导图页显示资料名称、章节顺序、物理页数和结构化状态；私有节点放在 `private-data/mindmap-trees/*.json`，构建时注入为 `window.PRIVATE_MINDMAP_TREES`，不再把 PDF/截图位图注入 HTML。构建产物和审计 CSV 不展示 `/Users/...` 本机绝对路径；原始资料路径只保留在被 Git 忽略的解析 manifest 中。运行 `python3 tools/audit_ocr_quality.py` 可生成带底本书名和页码的 `private-data/ocr-quality-audit.csv`。
+题目来源分三层展示：题内 `examRefs` 是原书收录的院校/年份真题来源；`source_catalog.json` 记录题库底本书目、扫描影印或文本 PDF 形态；`pageStart` 映射为 PDF 物理页，扫描件同时给出 OCR 页编号。导图页显示资料名称、章节顺序、物理页数和结构化状态；私有节点放在 `private-data/mindmap-trees/*.json`，构建时注入为 `window.PRIVATE_MINDMAP_TREES`，不再把 PDF/截图位图注入 HTML。旧版设计运动时间线由 `tools/import_legacy_timeline.py` 从 `private-data/legacy-html/` 归档稿提取到 `private-data/design-timeline.json`，构建时注入为 `window.PRIVATE_DESIGN_TIMELINE`。构建产物和审计 CSV 不展示 `/Users/...` 本机绝对路径；原始资料路径只保留在被 Git 忽略的解析 manifest 中。运行 `python3 tools/audit_ocr_quality.py` 可生成带底本书名和页码的 `private-data/ocr-quality-audit.csv`。
 
 ## 地图与版权边界
 
@@ -125,6 +130,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 
 ## 版本记录
 
+- `0.5.0`：合并桌面旧版设计史 HTML，新增原生设计运动时间线、章节/地区筛选和详情笔记；扩充世界现代设计史结构化导图。
 - `0.4.0`：知识导图改为原生节点卡片渲染；未结构化 PDF/扫描件只保留索引和待处理状态，不再内嵌位图。
 - `0.3.0`：加入知识导图索引、本机 PDF 导图渲染和私有 HTML 内嵌预览（位图方案，已被 `0.4.0` 取代）。
 - `0.2.0`：加入艺术史框架、中外同年双图对照、综合导航和私有题库重建。

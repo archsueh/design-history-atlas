@@ -26,6 +26,7 @@ DEFAULT_OUT = ROOT / "private-data" / "设计史题库-私有解析版.html"
 CORRECTIONS_PATH = ROOT / "tools" / "ocr_corrections.json"
 SOURCE_CATALOG = load_catalog()
 MINDMAP_TREE_DIR = ROOT / "private-data" / "mindmap-trees"
+TIMELINE_PATH = ROOT / "private-data" / "design-timeline.json"
 CORRECTABLE_FIELDS = ("question", "answerText", "explanation", "chapter", "section")
 
 
@@ -285,13 +286,27 @@ def load_private_mindmap_trees() -> dict:
     return {"trees": trees}
 
 
-def inject(html: str, questions: list[dict], catalog: dict, mindmap_trees: dict) -> str:
+def load_private_timeline() -> dict:
+    if not TIMELINE_PATH.exists():
+        return {"movements": []}
+    return json.loads(TIMELINE_PATH.read_text(encoding="utf-8"))
+
+
+def inject(
+    html: str,
+    questions: list[dict],
+    catalog: dict,
+    mindmap_trees: dict,
+    timeline: dict,
+) -> str:
     question_payload = json.dumps(questions, ensure_ascii=False).replace("</", "<\\/")
     catalog_payload = json.dumps(catalog, ensure_ascii=False).replace("</", "<\\/")
     mindmap_payload = json.dumps(mindmap_trees, ensure_ascii=False).replace("</", "<\\/")
+    timeline_payload = json.dumps(timeline, ensure_ascii=False).replace("</", "<\\/")
     tags = (
         f'<script id="private-source-catalog">window.PRIVATE_SOURCE_CATALOG={catalog_payload};</script>\n'
         f'<script id="private-mindmap-tree-data">window.PRIVATE_MINDMAP_TREES={mindmap_payload};</script>\n'
+        f'<script id="private-design-timeline-data">window.PRIVATE_DESIGN_TIMELINE={timeline_payload};</script>\n'
         f'<script id="private-question-data">window.PRIVATE_QUESTIONS={question_payload};</script>'
     )
     if "</head>" in html:
@@ -315,11 +330,13 @@ def main() -> int:
 
     questions, raw_count = load_and_dedupe(inputs)
     mindmap_trees = load_private_mindmap_trees()
+    timeline = load_private_timeline()
     html = inject(
         args.dist.read_text(encoding="utf-8"),
         questions,
         SOURCE_CATALOG["raw"],
         mindmap_trees,
+        timeline,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html, encoding="utf-8")
@@ -331,6 +348,7 @@ def main() -> int:
     print("subjects:", dict(subjects))
     print("types:", dict(counts))
     print("mindmap trees:", len(mindmap_trees.get("trees", [])))
+    print("timeline movements:", len(timeline.get("movements", [])))
     print("size:", args.out.stat().st_size, "bytes")
     return 0
 

@@ -34,7 +34,10 @@
     examType: 'all',
     examMode: 'paper',
     examAnswers: false,
-    mapCollection: 'framework-tree'
+    mapCollection: 'framework-tree',
+    timelineChapter: 'all',
+    timelineRegion: 'all',
+    timelineSelected: null
   };
 
   const normalizeQuestion = q => {
@@ -49,6 +52,7 @@
   };
   const PRIVATE_SOURCE_CATALOG = window.PRIVATE_SOURCE_CATALOG || { documents: [] };
   const PRIVATE_MINDMAP_TREES = window.PRIVATE_MINDMAP_TREES || { trees: [] };
+  const PRIVATE_TIMELINE = window.PRIVATE_DESIGN_TIMELINE || { movements: [] };
   const QUESTIONS = D.questions.concat(window.PRIVATE_QUESTIONS || []).map(normalizeQuestion);
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
@@ -144,6 +148,7 @@
               <button class="nav-btn" data-route="home">总览</button>
               <button class="nav-btn" data-route="history">世界史坐标</button>
               <button class="nav-btn" data-route="framework">设计史框架</button>
+              ${PRIVATE_TIMELINE.movements?.length ? '<button class="nav-btn" data-route="timeline">设计时间线</button>' : ''}
               <button class="nav-btn" data-route="maps">知识导图</button>
               <button class="nav-btn" data-route="art">艺术史框架</button>
             </div>
@@ -186,6 +191,7 @@
           <div class="actions">
             <button class="btn dark" data-go="history">世界史坐标</button>
             <button class="btn" data-go="framework">设计史框架</button>
+            ${PRIVATE_TIMELINE.movements?.length ? '<button class="btn" data-go="timeline">设计时间线</button>' : ''}
             <button class="btn" data-go="maps">知识导图</button>
             <button class="btn" data-go="art">艺术史框架</button>
             <button class="btn primary" data-go="compare">中外地图对照</button>
@@ -825,6 +831,147 @@
       </div>`;
   }
 
+  function timelineView() {
+    const data = PRIVATE_TIMELINE || {};
+    const movements = data.movements || [];
+    if (!movements.length) {
+      return `
+        <div class="page-head">
+          <h1>设计运动时间线</h1>
+          <p>尚未注入结构化时间线数据。</p>
+        </div>
+        <div class="notice">请先运行时间线导入脚本并重新构建私有 HTML。</div>`;
+    }
+
+    const domain = data.domain || { startYear: 1820, endYear: 2025 };
+    const startYear = domain.startYear;
+    const endYear = domain.endYear;
+    const span = endYear - startYear;
+    const phaseMap = Object.fromEntries((data.phases || []).map(x => [x.id, x]));
+    const chapterMap = Object.fromEntries((data.chapters || []).map(x => [x.id, x.label]));
+    const chapterOptions = (data.chapters || []).filter(x =>
+      x.id === 'all' || movements.some(m => m.chapter === x.id)
+    );
+    const regionFilters = [
+      ['all', '全部地区'], ['英', '英国'], ['德', '德奥'], ['美', '美国'],
+      ['瑞士', '瑞士'], ['意', '意大利'], ['日', '日本'], ['国际', '国际']
+    ];
+
+    const chapterId = chapterOptions.some(x => x.id === state.timelineChapter)
+      ? state.timelineChapter
+      : 'all';
+    const regionId = regionFilters.some(x => x[0] === state.timelineRegion)
+      ? state.timelineRegion
+      : 'all';
+
+    const filtered = movements.filter(m => {
+      const chapterMatch = chapterId === 'all' || m.chapter === chapterId;
+      const regionMatch = regionId === 'all' || String(m.region || '').includes(regionId);
+      return chapterMatch && regionMatch;
+    });
+    const selected = filtered.find(m => m.id === state.timelineSelected)
+      || filtered[0]
+      || movements.find(m => m.id === state.timelineSelected)
+      || movements[0];
+
+    const position = year => Math.max(0, Math.min(100, ((year - startYear) / span) * 100));
+    const ticks = [];
+    for (let year = Math.ceil(startYear / 20) * 20; year <= 2020; year += 20) {
+      ticks.push(year);
+    }
+
+    const detailList = (title, items) => items?.length ? `
+      <section class="tl-list">
+        <h3>${esc(title)}</h3>
+        <ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </section>` : '';
+
+    return `
+      <div class="page-head">
+        <h1>${esc(data.title || '设计运动时间线')}</h1>
+        <p>${esc(data.summary || '')}</p>
+      </div>
+
+      <section class="card tl-filters no-print">
+        <div class="segmented">
+          ${chapterOptions.map(x => `
+            <button type="button" class="${x.id === chapterId ? 'active' : ''}" data-timeline-chapter="${esc(x.id)}">
+              ${esc(x.label)}
+            </button>`).join('')}
+        </div>
+        <div class="tl-chip-row">
+          ${regionFilters.map(([id, label]) => `
+            <button type="button" class="tl-chip ${id === regionId ? 'active' : ''}" data-timeline-region="${esc(id)}">
+              ${esc(label)}
+            </button>`).join('')}
+        </div>
+      </section>
+
+      <section class="tl-chart">
+        <div class="tl-inner">
+          <div class="tl-grid tl-axis" aria-hidden="true">
+            <span></span>
+            <div class="tl-track">
+              ${ticks.map(year => `<span class="tl-tick" style="left:${position(year)}%">${year}</span>`).join('')}
+            </div>
+            <span></span>
+          </div>
+          <div class="tl-grid tl-head">
+            <span>运动 / 流派</span>
+            <span>时间轴</span>
+            <span>地区 / 年代</span>
+          </div>
+          ${filtered.length ? filtered.map(m => {
+            const color = phaseMap[m.phaseId]?.color || 'var(--accent)';
+            const barEnd = m.endYear ?? (m.ongoing ? endYear : (m.startYear + 8));
+            const left = position(m.startYear);
+            const width = Math.max(1.4, position(barEnd) - left);
+            return `
+              <button type="button" class="tl-grid tl-row ${selected?.id === m.id ? 'active' : ''}" data-timeline-id="${esc(m.id)}">
+                <span class="tl-name">
+                  <i class="tl-dot" style="background:${esc(color)}"></i>
+                  ${esc(m.name)}
+                </span>
+                <span class="tl-track">
+                  <span class="tl-bar" style="left:${left}%;width:${width}%;background:${esc(color)}"></span>
+                </span>
+                <span class="tl-meta">
+                  <em>${esc(m.region || '—')}</em>
+                  <span>${esc(m.yearLabel)}</span>
+                </span>
+              </button>`;
+          }).join('') : '<div class="notice tl-empty">当前筛选条件下没有运动条目。</div>'}
+        </div>
+      </section>
+
+      ${selected ? `
+        <article class="card tl-detail">
+          <header class="tl-detail-head">
+            <div>
+              <span class="source-kind">${esc(chapterMap[selected.chapter] || '设计史专题')}</span>
+              <h2>${esc(selected.fullTitle || selected.name)}</h2>
+            </div>
+            <div class="pill-row">
+              ${selected.region ? `<span class="pill exam">${esc(selected.region)}</span>` : ''}
+              ${selected.yearLabel ? `<span class="pill">${esc(selected.yearLabel)}</span>` : ''}
+              ${phaseMap[selected.phaseId] ? `<span class="pill">${esc(phaseMap[selected.phaseId].label)}</span>` : ''}
+            </div>
+          </header>
+          <div class="grid cols-3">
+            ${detailList('代表人物', selected.people)}
+            ${detailList('代表作品 / 事件', selected.works)}
+            ${detailList('评价与影响', selected.evaluation)}
+          </div>
+          ${selected.note ? `
+            <div class="answer tl-note">
+              <h4>学习笔记</h4>
+              <div>${longText(selected.note)}</div>
+            </div>` : ''}
+          ${selected.editorNote ? `<div class="notice">${esc(selected.editorNote)}</div>` : ''}
+        </article>` : ''}
+    `;
+  }
+
   function mapsView() {
     const collections = mindmapCollections();
     if (!collections.some(x => x.id === state.mapCollection)) {
@@ -914,6 +1061,7 @@
     compare: compareView,
     atlas: atlasView,
     framework: frameworkView,
+    timeline: timelineView,
     maps: mapsView,
     exam: examView,
     sources: sourcesView
@@ -1049,6 +1197,29 @@
     const mapCollectionBtn = event.target.closest('[data-map-collection]');
     if (mapCollectionBtn) {
       state.mapCollection = mapCollectionBtn.dataset.mapCollection;
+      render();
+      return;
+    }
+
+    const timelineChapterBtn = event.target.closest('[data-timeline-chapter]');
+    if (timelineChapterBtn) {
+      state.timelineChapter = timelineChapterBtn.dataset.timelineChapter;
+      state.timelineSelected = null;
+      render();
+      return;
+    }
+
+    const timelineRegionBtn = event.target.closest('[data-timeline-region]');
+    if (timelineRegionBtn) {
+      state.timelineRegion = timelineRegionBtn.dataset.timelineRegion;
+      state.timelineSelected = null;
+      render();
+      return;
+    }
+
+    const timelineRowBtn = event.target.closest('[data-timeline-id]');
+    if (timelineRowBtn) {
+      state.timelineSelected = timelineRowBtn.dataset.timelineId;
       render();
       return;
     }
