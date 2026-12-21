@@ -126,7 +126,7 @@
         <div class="card stat"><div class="num">${questionCount}</div><div class="lbl">可用题目</div></div>
         <div class="card stat"><div class="num">${doneCount}/${questionCount}</div><div class="lbl">已记录掌握度</div></div>
       </div>
-      <div class="grid cols-2" style="margin-top:14px">
+      <div class="grid cols-2">
         <section class="card hero">
           <h2>从历史坐标进入</h2>
           <p>按古代、中古、近代、两次大战之间和战后六个阶段，查看政治经济脉络如何影响工艺、设计运动和职业设计师的出现。</p>
@@ -358,11 +358,11 @@
         <h2>${esc(subject.name)}</h2>
         <ol class="framework-list">${subject.units.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
       </section>
-      <section class="card" style="margin-top:14px">
+      <section class="card">
         <h2>题型与答题骨架</h2>
         <div class="grid cols-2">
           ${D.framework.questionTypes.map(t => `
-            <div class="answer"><h4>${esc(t.name)}</h4><p style="margin:0">${esc(t.skeleton)}</p></div>
+            <div class="answer"><h4>${esc(t.name)}</h4><p>${esc(t.skeleton)}</p></div>
           `).join('')}
         </div>
       </section>`;
@@ -379,7 +379,7 @@
           return `<button class="${cls}" data-choice="${i}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + i)}. ${esc(opt)}</button>`;
         }).join('')}
       </div>
-      ${answered ? `<div class="answer"><h4>解析</h4><div style="margin:0">${longText(q.explanation || q.answerText || '')}</div></div>` : ''}`;
+      ${answered ? `<div class="answer"><h4>解析</h4><div>${longText(q.explanation || q.answerText || '')}</div></div>` : ''}`;
   }
 
   function subjectiveBody(q, r) {
@@ -475,7 +475,7 @@
             <code>${esc(x.path)}</code>
           </div>`).join('')}
       </section>
-      <section class="card" style="margin-top:14px">
+      <section class="card">
         <h2>公开大纲样例</h2>
         ${D.sources.publicSyllabi.map(x => `
           <div class="source-item">
@@ -507,7 +507,7 @@
 
   function render() {
     if (!views[state.route]) state.route = 'home';
-    $('#view').innerHTML = views[state.route]();
+    $('#view').innerHTML = `<div class="page-stack" data-route="${esc(state.route)}">${views[state.route]()}</div>`;
     updateChrome();
   }
 

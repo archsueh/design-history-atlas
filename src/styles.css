@@ -123,9 +123,10 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 }
 .main{padding:32px clamp(20px,3.2vw,56px) 64px;min-width:0}
 .container{max-width:1280px;margin:0 auto}
+.page-stack{display:flex;flex-direction:column;gap:16px}
 
 .page-head{
-  margin-bottom:24px;
+  margin:0;
   padding-bottom:24px;
   border-bottom:1px solid var(--line);
 }
@@ -242,7 +243,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   background:var(--accent-soft);
   color:#20345f;
   padding:16px;
-  margin:16px 0;
+  margin:0;
   font-size:13px;
   line-height:1.75;
 }
@@ -251,12 +252,13 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 
 .segmented{
   display:inline-flex;
+  align-self:flex-start;
   background:var(--panel);
   border:1px solid var(--line);
   border-radius:var(--radius);
   padding:0;
   gap:0;
-  margin-bottom:16px;
+  margin:0;
   flex-wrap:wrap;
 }
 .segmented button{
@@ -343,10 +345,10 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 }
 .design-box strong{display:block;margin-bottom:8px;font-weight:700}
 .design-box ul{margin:0;padding-left:20px;line-height:1.8}
-.framework-list{columns:2;column-gap:32px;padding-left:20px;color:#28313d;line-height:1.8}
+.framework-list{columns:2;column-gap:32px;margin:0;padding-left:20px;color:#28313d;line-height:1.8}
 .framework-list li{break-inside:avoid;margin:0 0 10px}
 
-.q-card{border:1px solid var(--line);border-left:3px solid var(--ok);margin:12px 0;padding:20px}
+.q-card{border:1px solid var(--line);border-left:3px solid var(--ok);margin:0;padding:20px}
 .q-card.choice{border-left-color:var(--china)}
 .q-card.term,.q-card.short,.q-card.essay,.q-card.fill,.q-card.material,.q-card.tf{border-left-color:var(--accent)}
 .q-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
@@ -379,6 +381,8 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   color:var(--muted);
   text-transform:uppercase;
 }
+.answer p{margin:0 0 8px;line-height:1.8}
+.answer p:last-child{margin-bottom:0}
 .answer ul{margin:0;padding-left:20px;line-height:1.8}
 .rate-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .rate-btn{
@@ -454,7 +458,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .art-track ul{margin:0;padding-left:20px;line-height:1.8}
 .art-track .design-box{background:var(--bg)}
 
-.compare-controls{display:grid;gap:16px;margin:16px 0}
+.compare-controls{display:grid;gap:16px;margin:0}
 .compare-presets{display:flex;flex-wrap:wrap;gap:8px}
 .compare-manual{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .compare-manual label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}
