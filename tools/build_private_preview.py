@@ -22,6 +22,70 @@ DEFAULT_DIST = ROOT / "dist" / "index.html"
 DEFAULT_OUT = ROOT / "private-data" / "设计史题库-私有解析版.html"
 
 
+SOURCE_YEAR_RE = re.compile(r"(?:\d{4}|考研|研考|真题|联考|年研)")
+SCHOOL_RE = re.compile(r"(?:大学|学院|联考)")
+DELIMITER_REF_RE = re.compile(
+    r"\s*[「【\[|｜]\s*"
+    r"([^「」【】\[\]|｜]+?)"
+    r"\s*[」】\]]?\s*[、；;]?\s*$"
+)
+PUNCTUATION_REF_RE = re.compile(
+    r"(?<=[。！？；;])\s*"
+    r"([^。！？；;]*(?:大学|学院)[^。！？；;]*"
+    r"(?:\d{4}|考研|研考|真题|联考|年研)[^。！？；;]*)$"
+)
+
+
+def is_source_ref(text: str) -> bool:
+    return bool(text and SCHOOL_RE.search(text) and SOURCE_YEAR_RE.search(text))
+
+
+def split_exam_refs(text: str) -> list[str]:
+    text = text.strip().strip("」】]").strip()
+    parts = re.split(r"[；;]\s*", text)
+    refs = []
+    for part in parts:
+        ref = part.strip(" 、，,「【[|｜」】]")
+        if ref and is_source_ref(ref):
+            refs.append(ref)
+    return refs
+
+
+def extract_trailing_exam_refs(question: str, exam_refs: list | None = None) -> tuple[str, list[str]]:
+    """Move OCR-attached source labels out of question titles into examRefs.
+
+    OCR often loses closing brackets, e.g. ``题干。「XX大学2013年研``. Only
+    trailing fragments that look like school/exam attribution are removed;
+    ordinary quoted terms and answer brackets are left untouched.
+    """
+    text = (question or "").strip()
+    refs = list(exam_refs or [])
+
+    for pattern in (DELIMITER_REF_RE, PUNCTUATION_REF_RE):
+        match = pattern.search(text)
+        if not match:
+            continue
+        tail = match.group(1).strip()
+        if not is_source_ref(tail):
+            continue
+        extracted = split_exam_refs(tail)
+        if not extracted:
+            continue
+        refs.extend(extracted)
+        text = text[:match.start()].strip().rstrip("「【[|｜、；;").strip()
+        break
+
+    deduped_refs = list(dict.fromkeys(refs))
+    return text, deduped_refs
+
+
+def clean_question_record(q: dict) -> dict:
+    q["question"], q["examRefs"] = extract_trailing_exam_refs(
+        q.get("question", ""), q.get("examRefs", [])
+    )
+    return q
+
+
 def dedupe_key(q: dict) -> str:
     text = q.get("question", "")
     text = re.sub(r"\[[^\]]*(?:大学|学院|研|联考)[^\]]*\]", "", text)
@@ -57,7 +121,7 @@ def load_and_dedupe(paths: list[Path]) -> list[dict]:
         if not line.strip():
             continue
         raw_count += 1
-        q = json.loads(line)
+        q = clean_question_record(json.loads(line))
         key = dedupe_key(q)
         q["_key"] = key
         q["_score"] = len(q.get("answerText", "")) + len(q.get("explanation", ""))
@@ -71,6 +135,11 @@ def load_and_dedupe(paths: list[Path]) -> list[dict]:
 
         existing["duplicateCount"] += 1
         existing.setdefault("_sources", set()).add(q["_sourceName"])
+        merged_refs = list(dict.fromkeys(
+            (existing.get("examRefs") or []) + (q.get("examRefs") or [])
+        ))
+        existing["examRefs"] = merged_refs
+        q["examRefs"] = merged_refs
         if not existing.get("chapter") and q.get("chapter"):
             existing["chapter"] = q["chapter"]
         if q.get("_score", 0) > existing.get("_score", 0):
