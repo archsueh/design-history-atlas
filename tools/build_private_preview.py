@@ -8,7 +8,6 @@ private-data/ and must not be committed or published.
 from __future__ import annotations
 
 import argparse
-import base64
 import json
 import re
 from collections import Counter
@@ -25,7 +24,7 @@ DEFAULT_DIST = ROOT / "dist" / "index.html"
 DEFAULT_OUT = ROOT / "private-data" / "设计史题库-私有解析版.html"
 CORRECTIONS_PATH = ROOT / "tools" / "ocr_corrections.json"
 SOURCE_CATALOG = load_catalog()
-MINDMAP_MANIFEST = ROOT / "private-data" / "mindmaps-manifest.json"
+MINDMAP_TREE_DIR = ROOT / "private-data" / "mindmap-trees"
 CORRECTABLE_FIELDS = ("question", "answerText", "explanation", "chapter", "section")
 
 
@@ -271,46 +270,23 @@ def public_source_ref(ref: dict) -> dict:
     return {key: ref.get(key, "") for key in keys}
 
 
-def load_private_mindmaps() -> dict:
-    """Embed rendered map images while excluding local absolute source paths."""
-    if not MINDMAP_MANIFEST.exists():
-        return {"collections": []}
-
-    manifest = json.loads(MINDMAP_MANIFEST.read_text(encoding="utf-8"))
-    collections = []
-    for collection in manifest.get("collections", []):
-        pages = []
-        for page in collection.get("pages", []):
-            image_rel = page.get("image")
-            if not image_rel:
-                continue
-            image_path = ROOT / image_rel
-            if not image_path.exists():
-                continue
-            media_type = page.get("mediaType") or "image/jpeg"
-            encoded = base64.b64encode(image_path.read_bytes()).decode("ascii")
-            pages.append({
-                "page": page.get("page"),
-                "label": page.get("label", ""),
-                "sourceTitle": page.get("sourceTitle", ""),
-                "src": f"data:{media_type};base64,{encoded}",
-            })
-        if pages:
-            collections.append({
-                "id": collection.get("id"),
-                "title": collection.get("title", ""),
-                "pages": pages,
-            })
-    return {"collections": collections}
+def load_private_mindmap_trees() -> dict:
+    """Load hand/tool-structured mind-map JSON; never embed PDF page bitmaps."""
+    trees = []
+    if MINDMAP_TREE_DIR.exists():
+        for path in sorted(MINDMAP_TREE_DIR.glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            trees.extend(data.get("trees", []))
+    return {"trees": trees}
 
 
-def inject(html: str, questions: list[dict], catalog: dict, mindmaps: dict) -> str:
+def inject(html: str, questions: list[dict], catalog: dict, mindmap_trees: dict) -> str:
     question_payload = json.dumps(questions, ensure_ascii=False).replace("</", "<\\/")
     catalog_payload = json.dumps(catalog, ensure_ascii=False).replace("</", "<\\/")
-    mindmap_payload = json.dumps(mindmaps, ensure_ascii=False).replace("</", "<\\/")
+    mindmap_payload = json.dumps(mindmap_trees, ensure_ascii=False).replace("</", "<\\/")
     tags = (
         f'<script id="private-source-catalog">window.PRIVATE_SOURCE_CATALOG={catalog_payload};</script>\n'
-        f'<script id="private-mindmap-data">window.PRIVATE_MINDMAPS={mindmap_payload};</script>\n'
+        f'<script id="private-mindmap-tree-data">window.PRIVATE_MINDMAP_TREES={mindmap_payload};</script>\n'
         f'<script id="private-question-data">window.PRIVATE_QUESTIONS={question_payload};</script>'
     )
     if "</head>" in html:
@@ -333,12 +309,12 @@ def main() -> int:
         raise SystemExit(f"missing built html: {args.dist}; run tools/build.py first")
 
     questions, raw_count = load_and_dedupe(inputs)
-    mindmaps = load_private_mindmaps()
+    mindmap_trees = load_private_mindmap_trees()
     html = inject(
         args.dist.read_text(encoding="utf-8"),
         questions,
         SOURCE_CATALOG["raw"],
-        mindmaps,
+        mindmap_trees,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html, encoding="utf-8")
@@ -349,7 +325,7 @@ def main() -> int:
     print(f"deduped: {len(questions)} questions -> {args.out}")
     print("subjects:", dict(subjects))
     print("types:", dict(counts))
-    print("mindmaps:", sum(len(x.get("pages", [])) for x in mindmaps.get("collections", [])))
+    print("mindmap trees:", len(mindmap_trees.get("trees", [])))
     print("size:", args.out.stat().st_size, "bytes")
     return 0
 

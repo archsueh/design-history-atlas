@@ -9,7 +9,7 @@
 - **总览**：统一入口、模块统计和学习进度。
 - **世界史坐标**：六时期政治/制度/经济、中国脉络、设计史连接和关键事件。
 - **设计史框架**：中国工艺美术史、世界现代设计史、设计理论的章节框架与题型骨架。
-- **知识导图**：中国工艺美术史分章导图、世界现代设计史 A3/精讲导图和考研框架总览；私有构建注入本机渲染图，公开构建只保留书目索引。
+- **知识导图**：由章节 JSON 和私有结构化节点原生渲染；未完成结构化的 PDF/扫描导图只保留书目、章节和页码索引，不直接贴位图。
 - **艺术史框架**：六时期中外艺术门类、风格现象、代表作品线索和设计连接。
 - **中外地图对照**：同一年份并排加载江山时序中国地图与世界地图，支持六期快捷年份、手动年份和新窗口打开。
 - **专题历史地图**：保留中国史地点/事件深度链接与世界史时期链接。
@@ -28,7 +28,7 @@ data/
   world-history.json        # 世界史六时期结构化数据
   art-history.json          # 中外艺术史六时期骨架
   design-framework.json     # 设计史章节与题型骨架
-  mindmaps.json             # 导图集合、章节顺序和页数索引
+  mindmaps.json             # 导图集合、章节顺序、结构化状态和页数索引
   questions.sample.json     # 可公开的示例题
   atlas.json                # 中国/世界地图与中外对照年份
   sources.json              # 资料来源和版权说明
@@ -38,8 +38,7 @@ src/
   app.js                    # 原生 JS 路由、状态和渲染
 tools/
   build.py                  # 校验 JSON 并生成 dist/index.html
-  build_private_preview.py  # 合并私有 JSONL、导图渲染图、构建层 OCR 清洗与底本页码，生成不公开 HTML
-  build_mindmaps.py         # 扫描本机导图 PDF，生成缓存缩略图和 private-data 清单
+  build_private_preview.py  # 合并私有 JSONL、结构化导图 JSON、构建层 OCR 清洗与底本页码，生成不公开 HTML
   ocr_corrections.json      # 可追溯的构建层 OCR 校正规则与资料来源
   source_catalog.json       # 不含本机路径的底本书目、资料形态和公开核验链接
   provenance.py             # 题目到底本书目、PDF/OCR 页码的映射
@@ -50,7 +49,7 @@ tools/
   build_timeline_board.py   # 可选：世界史时间轴展板/PDF 生成器
 dist/
   index.html                # 公开单文件构建，不含私有题库
-private-data/               # OCR、解析 JSONL、源渲染、私有 HTML；禁止提交/公开发布
+private-data/               # OCR、解析 JSONL、结构化导图、私有 HTML；禁止提交/公开发布
 ```
 
 ## 常用命令
@@ -59,10 +58,7 @@ private-data/               # OCR、解析 JSONL、源渲染、私有 HTML；禁
 # 校验数据并构建公开网站
 python3 tools/build.py
 
-# 渲染本机导图 PDF（首次或导图资料变化时运行）
-python3 tools/build_mindmaps.py
-
-# 从 private-data/*.jsonl 和导图缓存重建私有题库版
+# 从 private-data/*.jsonl 和 private-data/mindmap-trees/*.json 重建私有题库版
 python3 tools/build_private_preview.py
 
 # 浏览器语法、控制台和交互自检（使用本机 html skill）
@@ -117,7 +113,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 
 自动解析结果必须保留 `needs_proofread`。`build_private_preview.py` 只在生成私有 HTML 时应用 `ocr_corrections.json` 和来源括号清洗，不回写原始 JSONL；答案键粘连、多题未拆分等结构问题标记为 `needs_structural_split`，仍需回原卷处理。
 
-题目来源分三层展示：题内 `examRefs` 是原书收录的院校/年份真题来源；`source_catalog.json` 记录题库底本书目、扫描影印或文本 PDF 形态；`pageStart` 映射为 PDF 物理页，扫描件同时给出 OCR 页编号。导图页同样显示资料名称和 PDF 页码；`build_mindmaps.py` 生成的 `mindmaps-manifest.json` 可保留本机源路径供重建，但注入 HTML 时只保留标题、页码和图片数据。构建产物和审计 CSV 不展示 `/Users/...` 本机绝对路径；原始路径只保留在被 Git 忽略的 manifest 中。运行 `python3 tools/audit_ocr_quality.py` 可生成带底本书名和页码的 `private-data/ocr-quality-audit.csv`。
+题目来源分三层展示：题内 `examRefs` 是原书收录的院校/年份真题来源；`source_catalog.json` 记录题库底本书目、扫描影印或文本 PDF 形态；`pageStart` 映射为 PDF 物理页，扫描件同时给出 OCR 页编号。导图页显示资料名称、章节顺序、物理页数和结构化状态；私有节点放在 `private-data/mindmap-trees/*.json`，构建时注入为 `window.PRIVATE_MINDMAP_TREES`，不再把 PDF/截图位图注入 HTML。构建产物和审计 CSV 不展示 `/Users/...` 本机绝对路径；原始资料路径只保留在被 Git 忽略的解析 manifest 中。运行 `python3 tools/audit_ocr_quality.py` 可生成带底本书名和页码的 `private-data/ocr-quality-audit.csv`。
 
 ## 地图与版权边界
 
@@ -128,6 +124,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 
 ## 版本记录
 
-- `0.3.0`：加入知识导图索引、本机 PDF 导图渲染和私有 HTML 内嵌预览。
+- `0.4.0`：知识导图改为原生节点卡片渲染；未结构化 PDF/扫描件只保留索引和待处理状态，不再内嵌位图。
+- `0.3.0`：加入知识导图索引、本机 PDF 导图渲染和私有 HTML 内嵌预览（位图方案，已被 `0.4.0` 取代）。
 - `0.2.0`：加入艺术史框架、中外同年双图对照、综合导航和私有题库重建。
 - `0.1.0`：世界史六时期、设计史框架、公开题库样例、江山时序中国/世界地图入口。

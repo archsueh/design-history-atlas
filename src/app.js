@@ -34,7 +34,7 @@
     examType: 'all',
     examMode: 'paper',
     examAnswers: false,
-    mapCollection: D.mindmaps?.collections?.[0]?.id || ''
+    mapCollection: 'framework-tree'
   };
 
   const normalizeQuestion = q => {
@@ -48,7 +48,7 @@
     return { ...q, options, answerIndex };
   };
   const PRIVATE_SOURCE_CATALOG = window.PRIVATE_SOURCE_CATALOG || { documents: [] };
-  const PRIVATE_MINDMAPS = window.PRIVATE_MINDMAPS || { collections: [] };
+  const PRIVATE_MINDMAP_TREES = window.PRIVATE_MINDMAP_TREES || { trees: [] };
   const QUESTIONS = D.questions.concat(window.PRIVATE_QUESTIONS || []).map(normalizeQuestion);
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
@@ -719,27 +719,99 @@
     });
   }
 
+  function frameworkMindTree() {
+    return {
+      root: '设计史与设计理论',
+      summary: '由现有章节结构化数据自动生成，作为后续逐章精读和详细导图的主干。',
+      sections: [{
+        title: '学科主干',
+        groups: D.framework.subjects.map(subject => ({
+          title: subject.name,
+          items: subject.units.map(unit => {
+            const [title, ...rest] = String(unit).split(/[：:]/);
+            return { title, detail: rest.join('：') };
+          })
+        }))
+      }]
+    };
+  }
+
   function mindmapCollections() {
     const publicCollections = D.mindmaps?.collections || [];
-    const privateCollections = PRIVATE_MINDMAPS.collections || [];
-    const ids = [
-      ...publicCollections.map(x => x.id),
-      ...privateCollections.map(x => x.id).filter(id => !publicCollections.some(x => x.id === id))
-    ];
-    return ids.map(id => {
-      const meta = publicCollections.find(x => x.id === id) || {};
-      const local = privateCollections.find(x => x.id === id) || {};
+    const privateTrees = PRIVATE_MINDMAP_TREES.trees || [];
+    const framework = {
+      id: 'framework-tree',
+      title: '教材结构树',
+      sourceTitle: 'design-framework.json',
+      medium: '结构化框架',
+      note: '不使用 PDF 截图，由章节 JSON 原生渲染；详细分支将逐章补充。',
+      tree: frameworkMindTree()
+    };
+
+    const registeredIds = new Set(publicCollections.map(x => x.id));
+    const extraTrees = privateTrees
+      .filter(x => x.id && !registeredIds.has(x.id))
+      .map(x => ({
+        id: x.id,
+        title: x.title || x.id,
+        sourceTitle: x.sourceTitle || '私有结构化导图',
+        medium: '结构化导图',
+        note: x.note || '',
+        tree: x.tree
+      }));
+
+    const registered = publicCollections.map(meta => {
+      const localTree = privateTrees.find(x => x.id === meta.id);
       return {
         ...meta,
-        ...local,
-        id,
-        title: meta.title || local.title || id,
-        sourceTitle: meta.sourceTitle || local.sourceTitle || '',
-        note: meta.note || local.note || '',
-        expectedPages: meta.expectedPages || local.pages?.length || 0,
-        pages: local.pages || []
+        tree: localTree?.tree || null,
+        treeNote: localTree?.note || ''
       };
     });
+
+    return [framework, ...registered, ...extraTrees];
+  }
+
+  function renderMindTree(tree) {
+    if (!tree) return '';
+    const sections = tree.sections || [{ groups: tree.groups || [] }];
+    return `
+      <div class="mind-canvas">
+        <div class="mind-root">${esc(tree.root || '知识导图')}</div>
+        ${tree.summary ? `<p class="mind-summary">${esc(tree.summary)}</p>` : ''}
+        ${sections.map(section => `
+          <section class="mind-section">
+            ${section.title ? `<h2 class="mind-section-title">${esc(section.title)}</h2>` : ''}
+            <div class="mind-branch-grid">
+              ${(section.groups || []).map(group => `
+                <article class="mind-branch ${group.tone ? `tone-${esc(group.tone)}` : ''}">
+                  <header class="mind-branch-head">
+                    <h3>${esc(group.title)}</h3>
+                    ${group.tag ? `<span>${esc(group.tag)}</span>` : ''}
+                  </header>
+                  ${group.detail ? `<p class="mind-branch-detail">${esc(group.detail)}</p>` : ''}
+                  ${group.items?.length ? `
+                    <ul class="mind-nodes">
+                      ${group.items.map(item => {
+                        const node = typeof item === 'string' ? { title: item } : item;
+                        return `
+                          <li>
+                            <strong>${esc(node.title || '')}</strong>
+                            ${node.detail ? `<p>${esc(node.detail)}</p>` : ''}
+                            ${node.children?.length ? `
+                              <ul class="mind-subnodes">
+                                ${node.children.map(child => {
+                                  const sub = typeof child === 'string' ? { title: child } : child;
+                                  return `<li><span>${esc(sub.title || '')}</span>${sub.detail ? `<em>${esc(sub.detail)}</em>` : ''}</li>`;
+                                }).join('')}
+                              </ul>` : ''}
+                          </li>`;
+                      }).join('')}
+                    </ul>` : ''}
+                </article>`).join('')}
+            </div>
+          </section>`).join('')}
+      </div>`;
   }
 
   function mapsView() {
@@ -748,22 +820,19 @@
       state.mapCollection = collections[0]?.id || '';
     }
     const active = collections.find(x => x.id === state.mapCollection);
-    const pages = active?.pages || [];
-    const pageHint = page => {
-      if (active?.pageLabelMode === 'image') return '整理图';
-      if (active?.pageLabelMode === 'chapter-file') return '单页 PDF';
-      return `PDF p.${page.page}`;
-    };
+    const treeCount = active?.tree?.sections?.reduce(
+      (sum, section) => sum + (section.groups?.length || 0), 0
+    ) || 0;
 
     return `
       <div class="page-head">
         <h1>知识导图</h1>
-        <p>按朝代、章节和复习专题查看导图缩略图；点击图片可打开大图。导图底本按 PDF 物理页标注，不把本机文件路径当作内容出处。</p>
+        <p>导图改为网站原生节点重绘：文字可检索、分支可换行、线条跟随版式，不再直接贴 PDF 或截图。未完成结构化的底本只显示整理状态，不把原图塞进页面。</p>
       </div>
       <div class="segmented map-tabs no-print">
         ${collections.map(x => `
           <button type="button" class="${x.id === active?.id ? 'active' : ''}" data-map-collection="${esc(x.id)}">
-            ${esc(x.title)}${x.pages.length ? ` ${x.pages.length}` : ''}
+            ${esc(x.title)}${x.tree ? ' 已重绘' : ''}
           </button>`).join('')}
       </div>
       ${active ? `
@@ -771,25 +840,15 @@
           <div>
             <span class="source-kind">${esc(active.medium || '导图资料')}</span>
             <strong>${esc(active.sourceTitle || active.title)}</strong>
-            <p>${esc(active.note || '')}</p>
+            <p>${esc(active.tree?.summary || active.treeNote || active.note || '')}</p>
           </div>
-          <div class="map-count">${pages.length ? `${pages.length} 页预览` : `登记约 ${active.expectedPages} 页`}</div>
+          <div class="map-count">${active.tree ? `${treeCount} 个分支卡片` : `待结构化 · 约 ${active.expectedPages || 0} 页`}</div>
         </section>
-        ${pages.length ? `
-          <div class="map-grid ${pages.length === 1 ? 'map-grid--single' : ''}">
-            ${pages.map(page => `
-              <a class="map-card" href="${esc(page.src)}" target="_blank" rel="noreferrer" title="${esc(page.sourceTitle || page.label || '')}">
-                <div class="map-thumb">
-                  <img loading="lazy" src="${esc(page.src)}" alt="${esc(page.label || `第 ${page.page} 页`)}">
-                </div>
-                <div class="map-card-meta">
-                  <strong>${esc(page.label || `PDF p.${page.page}`)}</strong>
-                  <span>${esc(pageHint(page))}</span>
-                </div>
-              </a>`).join('')}
-          </div>` : `
-          <div class="notice">
-            当前 HTML 未注入这本导图的预览图。本机构建时先运行 <code>python3 tools/build_mindmaps.py</code>，再运行私有题库构建脚本；公开站点只保留书目和章节索引。
+        ${active.tree ? renderMindTree(active.tree) : `
+          <div class="notice mind-pending">
+            <strong>这本导图尚未转成结构化节点。</strong>
+            <p>当前阶段不再直接渲染原 PDF/截图，避免原文件线框溢出、字号过小和视觉风格割裂。后续按“章节 → 分支 → 知识点”转成 JSON 后，会在这里生成可检索、可打印、可关联题目的原生导图。</p>
+            ${active.chapterOrder?.length ? `<p>整理顺序：${active.chapterOrder.map(x => esc(x)).join(' → ')}</p>` : ''}
           </div>`}
       ` : '<div class="notice">尚未登记导图集合。</div>'}
       <div class="notice">${esc(D.mindmaps?.notice || '')}</div>`;

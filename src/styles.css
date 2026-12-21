@@ -637,53 +637,129 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   font-size:12px;
   color:#444;
 }
-.map-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
-  gap:16px;
-}
-.map-card{
-  display:block;
+.mind-canvas{
   border:1px solid var(--line);
-  background:#fff;
-  color:inherit;
-  text-decoration:none;
-  overflow:hidden;
-  transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+  background:
+    linear-gradient(rgba(17,24,39,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(17,24,39,.035) 1px,transparent 1px),
+    var(--panel-2);
+  background-size:24px 24px;
+  padding:clamp(18px,2.4vw,32px);
 }
-.map-card:hover{
-  border-color:var(--ink);
-  box-shadow:0 10px 28px rgba(0,0,0,.08);
-  transform:translateY(-1px);
+.mind-root{
+  display:inline-block;
+  background:var(--ink);
+  color:#fff;
+  border:1px solid var(--ink);
+  padding:11px 22px;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.04em;
 }
-.map-thumb{
-  height:260px;
-  overflow:hidden;
-  background:#f1f1ed;
-  border-bottom:1px solid var(--line);
+.mind-summary{
+  margin:12px 0 0;
+  max-width:760px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.75;
 }
-.map-thumb img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center top;
-  display:block;
+.mind-section{margin-top:26px}
+.mind-section-title{
+  margin:0 0 12px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--line-strong);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.14em;
+  color:var(--muted);
 }
-.map-card-meta{
+.mind-branch-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(255px,1fr));
+  align-items:start;
+  gap:14px;
+}
+.mind-branch{
+  min-width:0;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:3px solid var(--accent);
+  padding:14px 15px 15px;
+  break-inside:avoid;
+}
+.mind-branch.tone-china{border-top-color:var(--china)}
+.mind-branch.tone-world{border-top-color:var(--world)}
+.mind-branch-head{
   display:flex;
+  align-items:flex-start;
   justify-content:space-between;
   gap:12px;
-  padding:10px 12px;
+}
+.mind-branch-head h3{
+  margin:0;
+  font-size:14px;
+  line-height:1.45;
+  font-weight:750;
+}
+.mind-branch-head span{
+  flex:0 0 auto;
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:10.5px;
+  padding:2px 6px;
+}
+.mind-branch-detail{
+  margin:7px 0 0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+.mind-nodes{
+  list-style:none;
+  margin:12px 0 0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+.mind-nodes>li{
+  min-width:0;
+  border-left:2px solid var(--line);
+  padding:1px 0 1px 10px;
+}
+.mind-nodes strong{
+  display:block;
   font-size:12.5px;
+  line-height:1.55;
 }
-.map-card-meta strong{font-weight:700}
-.map-card-meta span{color:#777;white-space:nowrap}
-.map-grid--single{grid-template-columns:minmax(0,920px)}
-.map-grid--single .map-thumb{
-  height:min(62vh,620px);
-  background:#f4f4f1;
+.mind-nodes p{
+  margin:3px 0 0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.65;
 }
-.map-grid--single .map-thumb img{object-fit:contain}
+.mind-subnodes{
+  list-style:none;
+  margin:7px 0 0;
+  padding:0;
+  display:grid;
+  gap:5px;
+}
+.mind-subnodes li{
+  display:grid;
+  gap:2px;
+  padding-left:9px;
+  border-left:1px dashed var(--line-strong);
+  font-size:12px;
+}
+.mind-subnodes span{color:var(--ink)}
+.mind-subnodes em{
+  font-style:normal;
+  color:var(--muted);
+  font-size:11.5px;
+  line-height:1.55;
+}
+.mind-pending strong{display:block;margin-bottom:6px}
+.mind-pending p{margin:6px 0 0;line-height:1.75}
 
 @media(max-width:1180px){
   .compare-grid,.art-grid{grid-template-columns:1fr}
@@ -716,8 +792,8 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   .paper-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .paper-options{grid-template-columns:1fr}
   .map-summary{flex-direction:column;gap:12px}
-  .map-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
-  .map-thumb{height:220px}
+  .mind-canvas{padding:18px 14px}
+  .mind-branch-grid{grid-template-columns:1fr}
 }
 
 @media print{

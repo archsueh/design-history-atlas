@@ -1,13 +1,13 @@
 {
-  "notice": "导图 PDF 与导图截图属于本地学习资料；公开仓库只保留书目、章节和页数索引。运行本机导图渲染脚本并构建私有 HTML 后，才会注入预览图。",
+  "notice": "导图正在从 PDF/截图位图迁移为可检索的结构化节点。未完成结构化的资料只保留书目、章节和物理页索引，不再直接嵌入原图；结构化 JSON 可由私有构建注入。",
   "collections": [
     {
       "id": "world-exam-framework-overview",
       "subject": "world",
-      "title": "世界现代设计史考研知识框架总览",
+      "title": "世界现代设计史考研框架总览",
       "sourceTitle": "用户提供的考研知识框架整理图",
-      "medium": "整理截图",
-      "pageLabelMode": "image",
+      "medium": "结构化重绘 / 原整理截图",
+      "structure": "private-tree",
       "expectedPages": 1,
       "chapterOrder": [],
       "note": "按考研复习顺序汇总现代设计概述、工业革命、工艺美术运动、新艺术、现代主义、工业设计、消费时代、后现代主义及各国分支。"
@@ -17,8 +17,8 @@
       "subject": "china",
       "title": "中国工艺美术史分章导图",
       "sourceTitle": "中国工艺美术史导图（13 张分章 PDF）",
-      "medium": "扫描/导出 PDF",
-      "pageLabelMode": "chapter-file",
+      "medium": "文本型 PDF 导图",
+      "structure": "pending-structured-extraction",
       "expectedPages": 13,
       "chapterOrder": [
         "原始社会",
@@ -35,7 +35,7 @@
         "近代",
         "新中国"
       ],
-      "note": "按工艺美术史朝代顺序组织；每章为单页长图 PDF，适合先建立朝代—工艺门类—代表器物的框架。"
+      "note": "按工艺美术史朝代顺序组织；每章为单页长图 PDF。后续按坐标层级或人工校对转为章节节点树。"
     },
     {
       "id": "world-design-a3-maps",
@@ -43,6 +43,7 @@
       "title": "世界现代设计史思维导图（A3 打印版）",
       "sourceTitle": "00-世界现代设计史思维导图14页（A3纸打印）.pdf",
       "medium": "PDF 导图",
+      "structure": "pending-structured-extraction",
       "expectedPages": 16,
       "chapterOrder": [],
       "note": "文件名声称 14 页，实际 PDF 为 16 个物理页；页面标签以 PDF 页码为准。"
@@ -52,10 +53,11 @@
       "subject": "world",
       "title": "世界现代设计史知识点精讲精练导图",
       "sourceTitle": "世界现代设计史《知识点精讲精练》思维导图.pdf",
-      "medium": "扫描 PDF",
+      "medium": "扫描 PDF 导图",
+      "structure": "pending-ocr-and-structure",
       "expectedPages": 51,
       "chapterOrder": [],
-      "note": "无文本层的扫描型导图，共 51 个物理页；当前先按 PDF 页序提供缩略图，章节切分待后续 OCR/目录核对。"
+      "note": "无文本层的扫描型导图，共 51 个物理页；需要 OCR 与节点关系校对后再原生重绘。"
     }
   ]
 }
