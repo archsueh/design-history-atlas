@@ -111,7 +111,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 }
 ```
 
-自动解析结果必须保留 `needs_proofread`。`build_private_preview.py` 只在生成私有 HTML 时应用 `ocr_corrections.json` 和来源括号清洗，不回写原始 JSONL；答案键粘连、多题未拆分等结构问题标记为 `needs_structural_split`，仍需回原卷处理。
+自动解析结果必须保留 `needs_proofread`。`build_private_preview.py` 只在生成私有 HTML 时应用 `ocr_corrections.json` 和来源括号清洗，不回写原始 JSONL；答案键粘连、多题未拆分等结构问题标记为 `needs_structural_split`。已知选择题答案键粘连块会由 `source_block_repair.py` 尝试从本地文本抽取页按题号、选项、答案和解析重建；无法完整匹配时保留坏记录并在前端隐藏粘连正文，仍需回原卷处理。
 
 题目来源分三层展示：题内 `examRefs` 是原书收录的院校/年份真题来源；`source_catalog.json` 记录题库底本书目、扫描影印或文本 PDF 形态；`pageStart` 映射为 PDF 物理页，扫描件同时给出 OCR 页编号。导图页显示资料名称、章节顺序、物理页数和结构化状态；私有节点放在 `private-data/mindmap-trees/*.json`，构建时注入为 `window.PRIVATE_MINDMAP_TREES`，不再把 PDF/截图位图注入 HTML。构建产物和审计 CSV 不展示 `/Users/...` 本机绝对路径；原始资料路径只保留在被 Git 忽略的解析 manifest 中。运行 `python3 tools/audit_ocr_quality.py` 可生成带底本书名和页码的 `private-data/ocr-quality-audit.csv`。
 

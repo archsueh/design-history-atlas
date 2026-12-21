@@ -1250,6 +1250,9 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 
   function choiceBody(q, r) {
     const answered = Number.isInteger(r.choice);
+    const explanation = q.reviewStatus === 'needs_structural_split'
+      ? '该题原始解析粘连了后续题目，需回底本拆分校对。'
+      : (q.explanation || q.answerText || '');
     return `
       <div class="options">
         ${q.options.map((opt, i) => {
@@ -1259,7 +1262,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
           return `<button class="${cls}" data-choice="${i}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + i)}. ${esc(opt)}</button>`;
         }).join('')}
       </div>
-      ${answered ? `<div class="answer"><h4>解析</h4><div>${longText(q.explanation || q.answerText || '')}</div></div>` : ''}`;
+      ${answered ? `<div class="answer"><h4>解析</h4><div>${longText(explanation)}</div></div>` : ''}`;
   }
 
   function subjectiveBody(q, r) {
@@ -1389,14 +1392,21 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
     const choiceAnswer = Number.isInteger(q.answerIndex)
       ? String.fromCharCode(65 + q.answerIndex)
       : '';
-    const body = q.answerText || q.answer?.summary || q.explanation || '';
+    const rawAnswer = q.answerText || q.answer?.summary || '';
+    const answerOnlyKey = /^[A-D]+[．.。、]?$/.test(String(rawAnswer).trim());
+    const structuralBlocked = q.reviewStatus === 'needs_structural_split';
+    const body = structuralBlocked
+      ? ''
+      : q.type === 'choice'
+        ? (q.explanation || (!answerOnlyKey ? rawAnswer : '') || '')
+        : (rawAnswer || q.explanation || '');
     return `
       <div class="paper-answer">
         <div class="paper-answer-head">参考答案</div>
         ${choiceAnswer ? `<p class="paper-choice-key"><strong>${choiceAnswer}</strong></p>` : ''}
         ${body ? `<div class="paper-answer-text">${longText(body)}</div>` : ''}
-        ${q.explanation && q.answerText ? `<div class="paper-explanation">${longText(q.explanation)}</div>` : ''}
-        ${q.answerKeyBlob ? `<p class="paper-warning">原始答案键：${esc(q.answerKeyBlob)}。该记录疑似把多题答案/解析粘连在一起，需回原卷拆分。</p>` : ''}
+        ${structuralBlocked ? `<p class="paper-warning">这条记录的原始解析粘连了后续题目，构建层未强行拆分；当前不展示粘连正文，需回底本页码校对。</p>` : ''}
+        ${q.answerKeyBlob && !structuralBlocked ? `<p class="paper-warning">原始答案键：${esc(q.answerKeyBlob)}。该记录疑似把多题答案/解析粘连在一起，需回原卷拆分。</p>` : ''}
       </div>`;
   }
 
@@ -1411,6 +1421,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
     if (q.chapter) proofBits.push(q.chapter);
     if (q.correctionCount) proofBits.push(`构建层校词 ${q.correctionCount} 处`);
     if (q.reviewStatus === 'needs_structural_split') proofBits.push('结构待拆分');
+    else if (q.reviewStatus === 'source_rebuilt') proofBits.push('已按底本文本重建');
     else if (q.reviewStatus === 'needs_proofread') proofBits.push('文字待校对');
 
     return `

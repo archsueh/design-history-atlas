@@ -14,6 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 from provenance import load_catalog, merge_source_refs, resolve_source
+from source_block_repair import expand_structural_choice_records
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUTS = [
@@ -201,6 +202,7 @@ def public_record(q: dict) -> dict:
         "reviewStatus": q.get("reviewStatus", "needs_proofread"),
         "correctionCount": q.get("correctionCount", 0),
         "answerKeyBlob": q.get("answerKeyBlob", ""),
+        "sourceRebuild": q.get("sourceRebuild", {}),
         "private": True,
         "sourceDocId": first_ref.get("docId", ""),
         "sourcePage": first_ref.get("page"),
@@ -214,11 +216,14 @@ def load_and_dedupe(paths: list[Path]) -> list[dict]:
     groups: dict[str, dict] = {}
     raw_count = 0
     for path in paths:
+      raw_records = []
       for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         raw_count += 1
-        q = clean_question_record(json.loads(line))
+        raw_records.extend(expand_structural_choice_records([json.loads(line)]))
+      for raw_record in raw_records:
+        q = clean_question_record(raw_record)
         key = dedupe_key(q)
         source_ref = resolve_source(q, SOURCE_CATALOG)
         q["_key"] = key
