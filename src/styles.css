@@ -412,6 +412,36 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .source-original{font-weight:600}
 .source-note{color:var(--muted);font-size:12px;line-height:1.7}
 .source-reference{display:inline-block;margin-top:6px;font-size:12px}
+.source-principle{
+  margin:12px 0 18px;
+  padding:14px 16px;
+  border-left:3px solid var(--accent);
+  background:var(--panel-2);
+  line-height:1.75;
+}
+.source-meta{color:var(--muted);font-size:12px;line-height:1.7}
+.academic-tiers{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:16px 0 8px;
+}
+.academic-tier{
+  padding:14px;
+  border:1px solid var(--line);
+  background:#fff;
+}
+.academic-tier p{margin:8px 0 0;font-size:13px;line-height:1.75;color:var(--muted)}
+.academic-workflow{
+  margin:18px 0 8px;
+  padding:16px;
+  border:1px solid var(--line);
+  background:var(--panel-2);
+}
+.academic-workflow h3{margin:0 0 10px;font-size:15px}
+.academic-workflow ol{margin:0;padding-left:20px}
+.academic-workflow li{margin:7px 0;line-height:1.7;font-size:13px}
+@media(max-width:720px){.academic-tiers{grid-template-columns:1fr}}
 .paper-source{
   margin-top:5px;
   font-family:var(--sans);

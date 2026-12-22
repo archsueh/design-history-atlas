@@ -37,6 +37,7 @@ def validate(data: dict) -> None:
     sources = data["sources"]
     atlas = data["atlas"]
     mindmaps = data["mindmaps"]
+    academic = data["academicSources"]
 
     require(meta.get("name"), "meta.name is required")
     require(atlas.get("provider", {}).get("demo"), "atlas.provider.demo is required")
@@ -140,6 +141,17 @@ def validate(data: dict) -> None:
         require(collection.get("sourceTitle"), f"mindmap {collection.get('id')} needs sourceTitle")
         require(isinstance(collection.get("expectedPages"), int), f"mindmap {collection.get('id')} expectedPages must be an integer")
 
+    require(academic.get("principle"), "academicSources.principle is required")
+    require(len(academic.get("tiers", [])) >= 3, "academicSources should explain source priority tiers")
+    academic_works = academic.get("works", [])
+    require(len(academic_works) >= 6, "academicSources should contain verified translated works")
+    academic_ids = [x.get("id") for x in academic_works]
+    require(all(academic_ids), "academic work ids are required")
+    require(len(academic_ids) == len(set(academic_ids)), "academic work ids must be unique")
+    for work in academic_works:
+        for key in ("title", "originalTitle", "author", "publication", "note"):
+            require(work.get(key), f"academic work {work.get('id')} missing {key}")
+
 
 def main() -> int:
     data = {
@@ -151,6 +163,7 @@ def main() -> int:
         "sources": load_json("sources.json"),
         "atlas": load_json("atlas.json"),
         "mindmaps": load_json("mindmaps.json"),
+        "academicSources": load_json("academic-sources.json"),
     }
     validate(data)
 

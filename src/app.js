@@ -1014,11 +1014,48 @@
 
   function sourcesView() {
     const privateGroups = privateSourceGroups();
+    const academic = D.academicSources;
+    const academicHtml = academic ? `
+      <section class="card source-academic">
+        <h2>学术译本优先级</h2>
+        <p class="source-principle">${esc(academic.principle)}</p>
+        <div class="academic-tiers">
+          ${academic.tiers.map((tier) => `
+            <article class="academic-tier">
+              <span class="source-kind">${esc(tier.title)}</span>
+              <p>${esc(tier.use)}</p>
+            </article>`).join("")}
+        </div>
+        <div class="source-list">
+          ${academic.works.map((work) => `
+            <div class="source-item">
+              <span class="source-kind">${esc(work.category)}</span>
+              <strong>${esc(work.title)}</strong>
+              <p class="source-meta">${esc(work.originalTitle)}｜${esc(work.author)}｜${esc(work.translators)}译｜${esc(work.publication)}${work.isbn ? `｜ISBN ${esc(work.isbn)}` : ""}</p>
+              <p>${esc(work.note)}</p>
+              <a class="source-reference" href="${esc(work.url)}" target="_blank" rel="noreferrer">版本/馆藏核验</a>
+            </div>`).join("")}
+        </div>
+        <div class="academic-workflow">
+          <h3>扫描导图重构流程</h3>
+          <ol>${academic.workflow.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>
+        </div>
+        <div class="source-list">
+          ${academic.tools.map((tool) => `
+            <div class="source-item">
+              <span class="source-kind">论文工具</span>
+              <strong>${esc(tool.title)}</strong>
+              <p>${esc(tool.note)}</p>
+              <a class="source-reference" href="${esc(tool.url)}" target="_blank" rel="noreferrer">查看项目</a>
+            </div>`).join("")}
+        </div>
+      </section>` : "";
     return `
       <div class="page-head">
         <h1>资料来源与数据边界</h1>
         <p>题后院校年份是原书收录的真题来源；底本出处记录书目名称、PDF/OCR 物理页码和资料形态。本机绝对路径不作为来源展示。</p>
       </div>
+      ${academicHtml}
       ${privateGroups.length ? `
         <section class="card">
           <h2>题库影印与文本底本</h2>

@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "principle": "学术内容优先使用可靠的英文著作中译本、中文期刊译文或权威中文研究；英文原版用于核对人名、术语、版次、页码和翻译歧义。考研笔记、机构思维导图和题库只作为考点检索骨架，不作为最高学术依据。",
+  "tiers": [
+    {
+      "id": "translation",
+      "title": "第一层：学术原典中译本",
+      "use": "用于建立历史解释、因果脉络、代表人物/作品的学术语境；引用时记录中译本页码，并在关键术语后附英文原文。"
+    },
+    {
+      "id": "original",
+      "title": "第二层：英文原版与出版社/图书馆记录",
+      "use": "用于核对版次、译者、ISBN、原文术语和中译本删节/改写；若中译本与考研教材表述冲突，不直接判定对错，先标注版本差异。"
+    },
+    {
+      "id": "exam",
+      "title": "第三层：教材、题库与考研思维导图",
+      "use": "用于提取题型、高频考点、教材章节顺序和背诵口径；其结论需回到教材、原典或可靠研究中核验。"
+    },
+    {
+      "id": "paper-tools",
+      "title": "工具层：论文解读与可视化 Skill",
+      "use": "paper-craft-skills 等工具只负责把已取得的论文/PDF 转成解读、图表或演示稿，不提供文献权威性，也不能替代原文阅读和引文核对。"
+    }
+  ],
+  "works": [
+    {
+      "id": "pevsner-pioneers-2019",
+      "category": "现代设计史奠基叙事",
+      "title": "现代设计的先驱者：从威廉·莫里斯到沃尔特·格罗皮乌斯",
+      "originalTitle": "Pioneers of Modern Design: From William Morris to Walter Gropius",
+      "author": "Nikolaus Pevsner（尼古拉斯·佩夫斯纳）",
+      "translators": "何振纪、卢杨丽",
+      "publication": "浙江人民美术出版社，2019",
+      "isbn": "978-7-5340-7047-1",
+      "note": "适合核对工艺美术运动、新艺术运动、工程技术与现代运动兴起之间的经典叙事；同一著作另有中国建筑工业出版社旧译本，引用时需注明所用版本。",
+      "url": "https://huiwen.lsu.edu.cn/mspace/searchDetailLocal/m5b518187780ae9a269d97105a095a504"
+    },
+    {
+      "id": "pevsner-pioneers-2004",
+      "category": "旧译本版本记录",
+      "title": "现代设计的先驱者：从威廉·莫里斯到格罗皮乌斯",
+      "originalTitle": "Pioneers of Modern Design",
+      "author": "Nikolaus Pevsner（尼古拉斯·佩夫斯纳）",
+      "translators": "王申祜、王晓京",
+      "publication": "中国建筑工业出版社，2004",
+      "isbn": "7-112-06698-0",
+      "note": "旧版译文和页码可能与2019新译本不同；从旧考研资料摘出的页码应先确认对应版本。",
+      "url": "https://libopac.lnut.edu.cn/bookInfo_0100015925.html"
+    },
+    {
+      "id": "banham-first-machine-age",
+      "category": "现代主义修正史",
+      "title": "第一机械时代的理论与设计",
+      "originalTitle": "Theory and Design in the First Machine Age",
+      "author": "Reyner Banham（雷纳·班纳姆）",
+      "translators": "丁亚雷、张筱膺",
+      "publication": "江苏美术出版社，2009",
+      "isbn": "978-7-5344-2904-0",
+      "note": "可用于修正把现代主义简单写成“形式追随功能”线性胜利的叙述；班纳姆对佩夫斯纳及技术、大众文化有不同解释。",
+      "url": "https://arts.lib.tsinghua.edu.cn/qhmy/index/slxbdsmdetail.do?RUID=B9HUPPE"
+    },
+    {
+      "id": "forty-objects-of-desire",
+      "category": "设计与消费社会",
+      "title": "欲求之物：1750年以来的设计与社会",
+      "originalTitle": "Objects of Desire: Design and Society Since 1750",
+      "author": "Adrian Forty（阿德里安·福蒂）",
+      "translators": "苟娴煦",
+      "publication": "译林出版社，2014",
+      "isbn": "978-7-5447-4720-2",
+      "note": "适合把“设计师风格史”扩展为生产、消费、阶层、性别和商品符号的社会史解释。",
+      "url": "https://book.douban.com/series/18322"
+    },
+    {
+      "id": "sparke-design-culture",
+      "category": "设计文化通史",
+      "title": "设计与文化导论",
+      "originalTitle": "An Introduction to Design and Culture: 1900 to the Present",
+      "author": "Penny Sparke（彭妮·斯帕克）",
+      "translators": "钱凤根、于晓红",
+      "publication": "译林出版社，2012",
+      "isbn": "978-7-5447-2953-6",
+      "note": "适合补充消费文化、身份认同、设计话语和后现代转向，与王受之教材的章节脉络形成对照。",
+      "url": "https://lib12.nwnu.edu.cn/mspace/searchDetailLocal/m56b8b6d4b368a91b73bcf6ca8b509028"
+    },
+    {
+      "id": "drucker-graphic-design-history",
+      "category": "平面设计史批判视角",
+      "title": "平面设计史：一部批判性的要览（第二版）",
+      "originalTitle": "Graphic Design History: A Critical Guide (Second Edition)",
+      "author": "Johanna Drucker、Emily McVarish",
+      "translators": "黄婷怡、缪智敏、邝惠仪、熊倩等",
+      "publication": "广西美术出版社，2015",
+      "isbn": "978-7-5494-1409-3",
+      "note": "适合替代仅按风格流派罗列的平面设计年表，补充印刷技术、传播制度、受众和视觉权力等问题。",
+      "url": "https://pdfyl.ertongbook.com/79/34559765.pdf"
+    },
+    {
+      "id": "meggs-visual-communication-1989",
+      "category": "梅格斯早期中译节选",
+      "title": "二十世纪视觉传达设计史",
+      "originalTitle": "A History of Graphic Design（二十世纪部分节选）",
+      "author": "Philip B. Meggs（菲利普·梅格斯）",
+      "translators": "柴常佩",
+      "publication": "湖北美术出版社，1989",
+      "isbn": "9787539400440",
+      "note": "这是早期节译，并非当前最新版《梅格斯平面设计史》全译本；引用具体论断时需核对英文原版和版本。",
+      "url": "https://m.douban.com/book/subject/1081476"
+    },
+    {
+      "id": "frampton-modern-architecture",
+      "category": "现代建筑与设计语境",
+      "title": "现代建筑：一部批判的历史（第五版）",
+      "originalTitle": "Modern Architecture: A Critical History",
+      "author": "Kenneth Frampton（肯尼斯·弗兰姆普敦）",
+      "translators": "张钦楠、陈谋莘、施路远等",
+      "publication": "生活·读书·新知三联书店，2024",
+      "isbn": "978-7-108-07787-5",
+      "note": "适合核对现代建筑、先锋派、包豪斯、国际主义和地域批判等设计史上下文；第五版与旧版译文、章节均有差异。",
+      "url": "http://www.sdxjpc.com/scrp/bookdetail.cfm?iBookNo=12441"
+    },
+    {
+      "id": "giedion-space-time-architecture",
+      "category": "技术与空间史",
+      "title": "空间·时间·建筑：一个新传统的成长",
+      "originalTitle": "Space, Time and Architecture: The Growth of a New Tradition",
+      "author": "Sigfried Giedion（希格弗莱德·吉迪恩）",
+      "translators": "王锦堂、孙全文",
+      "publication": "华中科技大学出版社，2014",
+      "isbn": "",
+      "note": "适合补充机械化、结构技术、空间时间观和现代建筑传统的形成；具体出版信息引用前再核对版权页。",
+      "url": "https://jzss.cbpt.cnki.net/portal/journal/portal/client/paper/01132e7ed49880b459f92365a2e046c5"
+    }
+  ],
+  "workflow": [
+    "先把51页扫描导图按页 OCR，并保留 PDF 物理页与原图坐标；OCR 文本不直接覆盖原始文件。",
+    "按“编/章/节/考点”重建层级，将机构口诀、教材事实、学术解释和待核词分成不同字段。",
+    "每个核心运动至少关联三类材料：教材章节与页码、题库真题、学术译本/英文原典；没有学术来源的内容标记为“考研口径”。",
+    "名词解释和简答采用“应试答案骨架 + 学术背景补充 + 版本差异提示”，避免把机构压缩口诀当成唯一历史解释。",
+    "论文工具只处理已获得合法 PDF 或 arXiv 文本；生成的 PPT、HTML 和图表必须回到原文图表、页码和引文进行核对。"
+  ],
+  "tools": [
+    {
+      "id": "paper-craft-skills",
+      "title": "zsyggg/paper-craft-skills",
+      "url": "https://github.com/zsyggg/paper-craft-skills",
+      "note": "公开仓库，README 标注 MIT，提供 paper-analyzer、paper-deck、paper-comic 等论文解读/演示/图示流程。第三方 Skill 会让编码代理读取本地文件并执行安装指令；处理私有题库或未公开资料前应先审查源码和数据发送目标。"
+    }
+  ]
+}
