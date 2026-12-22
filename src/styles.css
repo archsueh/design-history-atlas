@@ -594,6 +594,14 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 }
 .paper-q-no{font-weight:700}
 .paper-q-text{white-space:pre-line}
+.fill-slot{
+  display:inline-block;
+  min-width:72px;
+  height:1em;
+  margin:0 4px;
+  border-bottom:1px solid var(--ink);
+  vertical-align:-2px;
+}
 .paper-exam-ref{font-size:12.5px;color:#333;margin-top:2px}
 .paper-options{
   list-style:none;

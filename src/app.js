@@ -8,6 +8,8 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[m]));
   const longText = value => esc(value).replace(/\n/g, '<br>');
+  const questionHtml = q => longText(q.question)
+    .replace(/_{3,}/g, '<span class="fill-slot" aria-label="填空位"></span>');
 
   const loadProgress = () => {
     try {
@@ -524,7 +526,7 @@
           <section class="card q-card ${esc(q.type)}" data-qid="${esc(q.id)}">
             <div class="q-head">
               <div>
-                <div class="q-title">${longText(q.question)}</div>
+                <div class="q-title">${questionHtml(q)}</div>
                 <div class="pill-row">
                   ${meta.filter(Boolean).map((x, i) => pill(x, i === 0 ? 'exam' : '')).join('')}
                   ${(q.tags || []).map(t => pill(t)).join('')}
@@ -609,6 +611,7 @@
     const proofBits = [];
     if (q.chapter) proofBits.push(q.chapter);
     if (q.correctionCount) proofBits.push(`构建层校词 ${q.correctionCount} 处`);
+    if (q.fillBlankLoss) proofBits.push('OCR 未识别填空横线，空位按句式补示，需核对底本');
     if (q.reviewStatus === 'needs_structural_split') proofBits.push('结构待拆分');
     else if (q.reviewStatus === 'source_rebuilt') proofBits.push('已按底本文本重建');
     else if (q.reviewStatus === 'needs_proofread') proofBits.push('文字待校对');
@@ -617,7 +620,7 @@
       <article class="paper-q" data-qid="${esc(q.id)}">
         <span class="paper-q-no">${number}.</span>
         <div class="paper-q-body">
-          <div class="paper-q-text">${longText(q.question)}</div>
+          <div class="paper-q-text">${questionHtml(q)}</div>
           ${refs.length ? `<div class="paper-exam-ref">（${refs.map(x => esc(x)).join('；')}）</div>` : ''}
           ${options.length ? `
             <ol class="paper-options ${longOptions ? 'is-long' : ''}">

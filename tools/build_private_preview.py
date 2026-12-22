@@ -13,6 +13,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from fill_repair import repair_fill_question
 from provenance import load_catalog, merge_source_refs, resolve_source
 from source_block_repair import expand_structural_choice_records
 
@@ -202,6 +203,8 @@ def public_record(q: dict) -> dict:
         "examRefs": q.get("examRefs", []),
         "reviewStatus": q.get("reviewStatus", "needs_proofread"),
         "correctionCount": q.get("correctionCount", 0),
+        "fillBlankLoss": q.get("fillBlankLoss", False),
+        "fillRepairCodes": q.get("fillRepairCodes", []),
         "answerKeyBlob": q.get("answerKeyBlob", ""),
         "sourceRebuild": q.get("sourceRebuild", {}),
         "private": True,
@@ -256,7 +259,8 @@ def load_and_dedupe(paths: list[Path]) -> list[dict]:
             groups[key] = q
 
     records = []
-    for q in groups.values():
+    for raw_q in groups.values():
+        q = repair_fill_question(raw_q)
         q["sourceRefs"] = q.pop("_sourceRefs", [])
         for field in ("_key", "_score"):
             q.pop(field, None)
@@ -343,10 +347,12 @@ def main() -> int:
 
     counts = Counter(q["type"] for q in questions)
     subjects = Counter(q["subject"] for q in questions)
+    fill_codes = Counter(code for q in questions for code in q.get("fillRepairCodes", []))
     print(f"raw input: {raw_count} records from {len(inputs)} files")
     print(f"deduped: {len(questions)} questions -> {args.out}")
     print("subjects:", dict(subjects))
     print("types:", dict(counts))
+    print("fill repair codes:", dict(fill_codes))
     print("mindmap trees:", len(mindmap_trees.get("trees", [])))
     print("timeline movements:", len(timeline.get("movements", [])))
     print("size:", args.out.stat().st_size, "bytes")
