@@ -49,7 +49,7 @@ tools/
   provenance.py             # 题目到底本书目、PDF/OCR 页码的映射
   source_block_repair.py    # 构建层重建答案键粘连的选择题块
   fill_repair.py            # 构建层补示填空空位并规整短答案分隔符
-  fill_block_repair.py      # 构建层重建答案/解析粘连后续题目的填空题块
+  fill_block_repair.py      # 从文本 PDF 或扫描 OCR 页重建粘连后续题目的填空题块
   audit_ocr_quality.py     # 扫描低置信 OCR 块、错词和解析结构异常
   extract_pdf_text.py       # 文本型 PDF 抽取
   ocr_pdf_pages.py          # 扫描 PDF 逐页 OCR 缓存
@@ -135,6 +135,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 
 ## 版本记录
 
+- `0.6.10`：扫描版填空题支持按 OCR 页文本重建连续题号，拆分“诸匠营”答案后吞入第 3–7 题的题嵌题块。
 - `0.6.9`：填空题短答案中被 OCR 误识为冒号的并列分隔符按答案键格式规整为分号，并保留构建修复标记。
 - `0.6.8`：OCR 校正规则扩展到选择题选项，并将误识 `1BM` 校正为 `IBM`。
 - `0.6.7`：总览首屏改为“时空坐标—世界史语境—艺术/设计专史—题库检验”的递进表述。

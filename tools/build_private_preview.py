@@ -370,7 +370,10 @@ def main() -> int:
     )
     rebuilt_fill = sum(
         1 for q in questions
-        if (q.get("sourceRebuild") or {}).get("from") == "extracted-pdf-fill-block"
+        if (q.get("sourceRebuild") or {}).get("from") in {
+            "extracted-pdf-fill-block",
+            "ocr-pdf-fill-block",
+        }
     )
     pending_fill_split = sum(
         1 for q in questions
