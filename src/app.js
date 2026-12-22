@@ -762,16 +762,45 @@
     };
   }
 
+  function artMindTree() {
+    return {
+      root: '中外艺术史',
+      summary: '按六个时期、中外双线组织；每条线索再分为风格流派、代表作品和设计连接，作为艺术史时间线的框架索引。',
+      sections: (D.artHistory.periods || []).map(period => ({
+        title: `${period.title}｜${period.range}`,
+        groups: (period.tracks || []).map(track => ({
+          title: track.name,
+          tag: track.id === 'china' ? '中国' : '世界',
+          tone: track.id,
+          detail: `主要媒介：${(track.media || []).join('、')}`,
+          items: [
+            { title: '风格 / 流派', children: (track.movements || []).map(title => ({ title })) },
+            { title: '代表作品 / 现象', children: (track.works || []).map(title => ({ title })) },
+            { title: '与设计的连接', children: (track.designLinks || []).map(title => ({ title })) }
+          ]
+        }))
+      }))
+    };
+  }
+
   function mindmapCollections() {
     const publicCollections = D.mindmaps?.collections || [];
     const privateTrees = PRIVATE_MINDMAP_TREES.trees || [];
     const framework = {
       id: 'framework-tree',
-      title: '教材结构树',
+      title: '设计史结构树',
       sourceTitle: 'design-framework.json',
       medium: '结构化框架',
       note: '不使用 PDF 截图，由章节 JSON 原生渲染；详细分支将逐章补充。',
       tree: frameworkMindTree()
+    };
+    const artFramework = {
+      id: 'art-history-tree',
+      title: '艺术史结构树',
+      sourceTitle: 'art-history.json',
+      medium: '结构化框架',
+      note: '由六时期中外艺术史数据自动生成，并与艺术时间线共用时期口径。',
+      tree: artMindTree()
     };
 
     const registeredIds = new Set(publicCollections.map(x => x.id));
@@ -795,7 +824,7 @@
       };
     });
 
-    return [framework, ...registered, ...extraTrees];
+    return [framework, artFramework, ...registered, ...extraTrees];
   }
 
   function renderMindTree(tree) {
@@ -1181,7 +1210,6 @@
   function mapsView() {
     const collections = mindmapCollections();
     const available = collections.filter(x => x.tree);
-    const backlog = collections.filter(x => !x.tree);
     if (!available.some(x => x.id === state.mapCollection)) {
       state.mapCollection = available[0]?.id || '';
     }
@@ -1193,7 +1221,7 @@
     return `
       <div class="page-head">
         <h1>知识导图</h1>
-        <p>当前只把已经形成节点结构的内容作为导图展示；原始 PDF 进入下方处理队列，不用空标签页占位。</p>
+        <p>按学科主干、历史时期和中外线索生成可检索节点；未完成结构化校对的扫描资料不在本页占位。</p>
       </div>
       ${available.length ? `
         <div class="segmented map-tabs no-print">
@@ -1214,38 +1242,7 @@
         ${renderMindTree(active.tree)}
       ` : '<div class="notice">暂无可直接展示的结构化导图。</div>'}
 
-      ${mindmapPriorityView()}
-
-      ${backlog.length ? `
-        <section class="map-backlog">
-          <div class="map-section-head">
-            <div>
-              <h2>原始底本处理队列</h2>
-              <p>这些资料尚未恢复“章节 → 分支 → 知识点”层级，不能作为可检索导图使用。</p>
-            </div>
-            <span class="pill">${backlog.length} 项</span>
-          </div>
-          <div class="grid cols-3">
-            ${backlog.map(item => `
-              <article class="card map-source-card">
-                <span class="source-kind">${esc(item.medium || '待处理资料')}</span>
-                <h3>${esc(item.title)}</h3>
-                <p class="map-source-title">${esc(item.sourceTitle || '')}</p>
-                <div class="map-source-metrics">
-                  <span>${item.expectedPages || 0} 物理页</span>
-                  ${item.textChars ? `<span>${Number(item.textChars).toLocaleString()} 个可提取字符</span>` : '<span>无文本层</span>'}
-                </div>
-                <p>${esc(item.extractionRoute || item.note || '')}</p>
-                ${item.chapterOrder?.length ? `
-                  <details class="map-chapter-order">
-                    <summary>章节顺序</summary>
-                    <p>${item.chapterOrder.map(x => esc(x)).join(' → ')}</p>
-                  </details>` : ''}
-              </article>`).join('')}
-          </div>
-        </section>` : ''}
-
-      <div class="notice">${esc(D.mindmaps?.notice || '')}</div>`;
+      ${mindmapPriorityView()}`;
   }
 
   function sourcesView() {
