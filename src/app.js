@@ -146,11 +146,11 @@
             <div class="nav-group">
               <h3>史论框架</h3>
               <button class="nav-btn" data-route="home">总览</button>
+              <button class="nav-btn" data-route="maps">知识导图</button>
               <button class="nav-btn" data-route="history">世界史坐标</button>
               <button class="nav-btn" data-route="framework">设计史框架</button>
               ${PRIVATE_TIMELINE.movements?.length ? '<button class="nav-btn" data-route="timeline">设计时间线</button>' : ''}
               <button class="nav-btn" data-route="art">艺术史框架</button>
-              <button class="nav-btn" data-route="maps">知识导图</button>
             </div>
             <div class="nav-group">
               <h3>地图与题库</h3>
