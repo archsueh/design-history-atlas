@@ -177,7 +177,7 @@ def validate(data: dict) -> None:
     require(all(academic_ids), "academic work ids are required")
     require(len(academic_ids) == len(set(academic_ids)), "academic work ids must be unique")
     for work in academic_works:
-        for key in ("title", "originalTitle", "author", "publication", "note"):
+        for key in ("title", "author", "publication", "note"):
             require(work.get(key), f"academic work {work.get('id')} missing {key}")
 
 

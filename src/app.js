@@ -436,7 +436,15 @@
       </div>
       <section class="card">
         <h2>${esc(subject.name)}</h2>
-        <ol class="framework-list">${subject.units.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+        <ol class="framework-list">${subject.units.map(unit => {
+          const node = typeof unit === 'string' ? { title: unit } : unit;
+          return `
+            <li>
+              <strong>${esc(node.title || '')}</strong>
+              ${node.detail ? `<p>${esc(node.detail)}</p>` : ''}
+              ${node.children?.length ? `<ul>${node.children.map(child => `<li>${esc(child)}</li>`).join('')}</ul>` : ''}
+            </li>`;
+        }).join('')}</ol>
       </section>
       <section class="card">
         <h2>题型与答题骨架</h2>
@@ -764,20 +772,39 @@
     });
   }
 
+  function frameworkUnitItem(unit) {
+    if (typeof unit !== 'string') {
+      return {
+        title: unit.title || '',
+        detail: unit.detail || '',
+        children: unit.children || []
+      };
+    }
+    const [title, ...rest] = unit.split(/[：:]/);
+    return { title, detail: rest.join('：') };
+  }
+
   function frameworkMindTree() {
+    const groups = D.framework.subjects.flatMap(subject => {
+      const itemsByGroup = new Map();
+      subject.units.forEach(unit => {
+        const node = frameworkUnitItem(unit);
+        const groupTitle = typeof unit === 'object' && unit.group ? unit.group : subject.name;
+        if (!itemsByGroup.has(groupTitle)) itemsByGroup.set(groupTitle, []);
+        itemsByGroup.get(groupTitle).push(node);
+      });
+
+      return [...itemsByGroup.entries()].map(([title, items]) => ({
+        title,
+        detail: subject.groupSources?.[title] || '',
+        items
+      }));
+    });
+
     return {
       root: '设计史与设计理论',
-      summary: '由现有章节结构化数据自动生成，作为后续逐章精读和详细导图的主干。',
-      sections: [{
-        title: '学科主干',
-        groups: D.framework.subjects.map(subject => ({
-          title: subject.name,
-          items: subject.units.map(unit => {
-            const [title, ...rest] = String(unit).split(/[：:]/);
-            return { title, detail: rest.join('：') };
-          })
-        }))
-      }]
+      summary: '由现有章节结构化数据自动生成；设计理论分支按教材目录、设计方法、设计批评与当代议题展开，并在资料来源页列出核验书目。',
+      sections: [{ title: '学科主干', groups }]
     };
   }
 
@@ -1279,14 +1306,23 @@
             </article>`).join("")}
         </div>
         <div class="source-list">
-          ${academic.works.map((work) => `
+          ${academic.works.map((work) => {
+            const metaParts = [
+              work.originalTitle,
+              work.author,
+              work.translators ? `${work.translators}译` : '',
+              work.publication,
+              work.isbn ? `ISBN ${work.isbn}` : ''
+            ].filter(Boolean);
+            return `
             <div class="source-item">
               <span class="source-kind">${esc(work.category)}</span>
               <strong>${esc(work.title)}</strong>
-              <p class="source-meta">${esc(work.originalTitle)}｜${esc(work.author)}｜${esc(work.translators)}译｜${esc(work.publication)}${work.isbn ? `｜ISBN ${esc(work.isbn)}` : ""}</p>
+              <p class="source-meta">${metaParts.map(x => esc(x)).join('｜')}</p>
               <p>${esc(work.note)}</p>
               <a class="source-reference" href="${esc(work.url)}" target="_blank" rel="noreferrer">版本/馆藏核验</a>
-            </div>`).join("")}
+            </div>`;
+          }).join("")}
         </div>
         <div class="academic-workflow">
           <h3>扫描导图重构流程</h3>

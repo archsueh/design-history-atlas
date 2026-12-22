@@ -363,7 +363,9 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .design-box strong{display:block;margin-bottom:8px;font-weight:700}
 .design-box ul{margin:0;padding-left:20px;line-height:1.8}
 .framework-list{columns:2;column-gap:32px;margin:0;padding-left:20px;color:#28313d;line-height:1.8}
-.framework-list li{break-inside:avoid;margin:0 0 10px}
+.framework-list>li{break-inside:avoid;margin:0 0 14px}
+.framework-list p{margin:3px 0;color:var(--muted);font-size:13px}
+.framework-list ul{margin:5px 0 0;padding-left:18px;font-size:13px;color:#3a4450}
 
 .q-card{border:1px solid var(--line);border-left:3px solid var(--ok);margin:0;padding:20px}
 .q-card.choice{border-left-color:var(--china)}
