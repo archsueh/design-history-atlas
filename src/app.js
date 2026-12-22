@@ -189,8 +189,8 @@
     const doneCount = QUESTIONS.filter(isAnswered).length;
     return `
       <div class="page-head">
-        <h1>把世界史、设计史、艺术史和中外地图放进同一个学习框架</h1>
-        <p>先建立时间与地理语境，再串联工艺、流派、作品、人物和题目。网站内容按 JSON 数据模块扩展，题库进度只保存在当前浏览器。</p>
+        <h1>从世界史与地图坐标出发，进入艺术史、设计史和题库训练</h1>
+        <p>时间线与地图负责定位，世界史提供语境，艺术史和设计史展开流派、作品与人物，题目用于检验记忆。网站内容按 JSON 数据模块扩展，题库进度只保存在当前浏览器。</p>
       </div>
       <div class="grid cols-4 stat-grid">
         <div class="card stat"><div class="num">${periodCount}</div><div class="lbl">世界史时期</div></div>
