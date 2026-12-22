@@ -13,6 +13,7 @@ import re
 from typing import Any
 
 BLANK_RE = re.compile(r"_{2,}|＿{2,}|（\s*）|\(\s*\)|□+")
+EMPTY_QUOTE_RE = re.compile(r"(“)\s*(”)")
 CONJUNCTIONS = "和与及"
 CONJUNCTION_GAP_RE = re.compile(
     rf"(还有|主要有|其中主要有|包括|可分为|分为|有|是|为)([{CONJUNCTIONS}])"
@@ -113,7 +114,10 @@ def repair_fill_question(q: dict[str, Any]) -> dict[str, Any]:
 
     codes: list[str] = []
 
-    if CONJUNCTION_GAP_RE.search(stem):
+    if EMPTY_QUOTE_RE.search(stem):
+        stem = EMPTY_QUOTE_RE.sub(rf"\1{PLACEHOLDER}\2", stem, count=1)
+        codes.append("quoted-slot")
+    elif CONJUNCTION_GAP_RE.search(stem):
         stem = CONJUNCTION_GAP_RE.sub(
             lambda m: f"{m.group(1)}{PLACEHOLDER}{m.group(2)}{PLACEHOLDER}",
             stem,

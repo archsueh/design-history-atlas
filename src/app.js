@@ -16,7 +16,8 @@
   }, html);
   const longText = value => annotatePronunciation(esc(value).replace(/\n/g, '<br>'));
   const questionHtml = q => longText(q.question)
-    .replace(/_{3,}/g, '<span class="fill-slot" aria-label="填空位"></span>');
+    .replace(/_{3,}/g, '<span class="fill-slot" aria-label="填空位"></span>')
+    .replace(/（\s*）|\(\s*\)/g, '<span class="fill-slot" aria-label="填空位"></span>');
 
   const loadProgress = () => {
     try {
@@ -618,7 +619,11 @@
     const proofBits = [];
     if (q.chapter) proofBits.push(q.chapter);
     if (q.correctionCount) proofBits.push(`构建层校词 ${q.correctionCount} 处`);
-    if (q.fillBlankLoss) proofBits.push('OCR 未识别填空横线，空位按句式补示，需核对底本');
+    if (q.fillBlankLoss) {
+      proofBits.push((q.fillRepairCodes || []).includes('ocr-geometry-slots')
+        ? '已按 OCR 文字坐标间隙补示填空位，需核对底本'
+        : 'OCR 未识别填空横线，空位按句式补示，需核对底本');
+    }
     if ((q.answerRepairCodes || []).includes('colon-separator-to-semicolon')) {
       proofBits.push('答案并列分隔符已按填空答案格式规整');
     }

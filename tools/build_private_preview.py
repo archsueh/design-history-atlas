@@ -15,6 +15,7 @@ from pathlib import Path
 
 from fill_block_repair import expand_structural_fill_records, has_embedded_fill_block
 from fill_repair import repair_fill_answer_separators, repair_fill_question
+from ocr_blank_repair import repair_ocr_blank_positions
 from provenance import load_catalog, merge_source_refs, resolve_source
 from source_block_repair import expand_structural_choice_records
 
@@ -278,6 +279,7 @@ def load_and_dedupe(paths: list[Path]) -> list[dict]:
     for raw_q in groups.values():
         q = repair_fill_question(raw_q)
         q = repair_fill_answer_separators(q)
+        q = repair_ocr_blank_positions(q)
         q["sourceRefs"] = q.pop("_sourceRefs", [])
         for field in ("_key", "_score"):
             q.pop(field, None)
