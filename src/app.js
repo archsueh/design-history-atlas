@@ -1131,12 +1131,60 @@
     `;
   }
 
+  function mindmapChapterPriority(subject, limit = 5) {
+    const counts = new Map();
+    QUESTIONS.forEach(q => {
+      if (!q.private || q.subject !== subject || !q.chapter) return;
+      const chapter = String(q.chapter).trim();
+      counts.set(chapter, (counts.get(chapter) || 0) + 1);
+    });
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN'))
+      .slice(0, limit);
+  }
+
+  function mindmapPriorityView() {
+    if (!Array.isArray(window.PRIVATE_QUESTIONS) || !window.PRIVATE_QUESTIONS.length) return '';
+
+    const groups = [
+      ['china', '中国工艺美术史'],
+      ['world', '世界现代设计史']
+    ].map(([subject, title]) => ({ title, rows: mindmapChapterPriority(subject) }))
+      .filter(group => group.rows.length);
+    if (!groups.length) return '';
+
+    const maxCount = Math.max(...groups.flatMap(group => group.rows.map(([, count]) => count)), 1);
+    return `
+      <section class="card map-priority no-print">
+        <div class="map-section-head">
+          <div>
+            <h2>结构化优先级</h2>
+            <p>按当前私有题库的章节题量排序，只决定先提取哪一章；章节命名仍需按指定教材版本归并。</p>
+          </div>
+        </div>
+        <div class="grid cols-2">
+          ${groups.map(group => `
+            <div class="map-priority-group">
+              <h3>${esc(group.title)}</h3>
+              ${group.rows.map(([chapter, count]) => `
+                <div class="priority-row">
+                  <span class="priority-label">${esc(chapter)}</span>
+                  <span class="priority-track"><i style="width:${Math.max(8, count / maxCount * 100)}%"></i></span>
+                  <em>${count}</em>
+                </div>`).join('')}
+            </div>`).join('')}
+        </div>
+      </section>`;
+  }
+
   function mapsView() {
     const collections = mindmapCollections();
-    if (!collections.some(x => x.id === state.mapCollection)) {
-      state.mapCollection = collections[0]?.id || '';
+    const available = collections.filter(x => x.tree);
+    const backlog = collections.filter(x => !x.tree);
+    if (!available.some(x => x.id === state.mapCollection)) {
+      state.mapCollection = available[0]?.id || '';
     }
-    const active = collections.find(x => x.id === state.mapCollection);
+    const active = available.find(x => x.id === state.mapCollection);
     const treeCount = active?.tree?.sections?.reduce(
       (sum, section) => sum + (section.groups?.length || 0), 0
     ) || 0;
@@ -1144,30 +1192,58 @@
     return `
       <div class="page-head">
         <h1>知识导图</h1>
-        <p>导图改为网站原生节点重绘：文字可检索、分支可换行、线条跟随版式，不再直接贴 PDF 或截图。未完成结构化的底本只显示整理状态，不把原图塞进页面。</p>
+        <p>当前只把已经形成节点结构的内容作为导图展示；原始 PDF 进入下方处理队列，不用空标签页占位。</p>
       </div>
-      <div class="segmented map-tabs no-print">
-        ${collections.map(x => `
-          <button type="button" class="${x.id === active?.id ? 'active' : ''}" data-map-collection="${esc(x.id)}">
-            ${esc(x.title)}${x.tree ? ' 已重绘' : ''}
-          </button>`).join('')}
-      </div>
+      ${available.length ? `
+        <div class="segmented map-tabs no-print">
+          ${available.map(x => `
+            <button type="button" class="${x.id === active?.id ? 'active' : ''}" data-map-collection="${esc(x.id)}">
+              ${esc(x.title)}
+            </button>`).join('')}
+        </div>` : ''}
       ${active ? `
         <section class="card map-summary">
           <div>
-            <span class="source-kind">${esc(active.medium || '导图资料')}</span>
+            <span class="source-kind">${esc(active.medium || '结构化导图')}</span>
             <strong>${esc(active.sourceTitle || active.title)}</strong>
             <p>${esc(active.tree?.summary || active.treeNote || active.note || '')}</p>
           </div>
-          <div class="map-count">${active.tree ? `${treeCount} 个分支卡片` : `待结构化 · 约 ${active.expectedPages || 0} 页`}</div>
+          <div class="map-count">${treeCount} 个分支卡片</div>
         </section>
-        ${active.tree ? renderMindTree(active.tree) : `
-          <div class="notice mind-pending">
-            <strong>这本导图尚未转成结构化节点。</strong>
-            <p>当前阶段不再直接渲染原 PDF/截图，避免原文件线框溢出、字号过小和视觉风格割裂。后续按“章节 → 分支 → 知识点”转成 JSON 后，会在这里生成可检索、可打印、可关联题目的原生导图。</p>
-            ${active.chapterOrder?.length ? `<p>整理顺序：${active.chapterOrder.map(x => esc(x)).join(' → ')}</p>` : ''}
-          </div>`}
-      ` : '<div class="notice">尚未登记导图集合。</div>'}
+        ${renderMindTree(active.tree)}
+      ` : '<div class="notice">暂无可直接展示的结构化导图。</div>'}
+
+      ${mindmapPriorityView()}
+
+      ${backlog.length ? `
+        <section class="map-backlog">
+          <div class="map-section-head">
+            <div>
+              <h2>原始底本处理队列</h2>
+              <p>这些资料尚未恢复“章节 → 分支 → 知识点”层级，不能作为可检索导图使用。</p>
+            </div>
+            <span class="pill">${backlog.length} 项</span>
+          </div>
+          <div class="grid cols-3">
+            ${backlog.map(item => `
+              <article class="card map-source-card">
+                <span class="source-kind">${esc(item.medium || '待处理资料')}</span>
+                <h3>${esc(item.title)}</h3>
+                <p class="map-source-title">${esc(item.sourceTitle || '')}</p>
+                <div class="map-source-metrics">
+                  <span>${item.expectedPages || 0} 物理页</span>
+                  ${item.textChars ? `<span>${Number(item.textChars).toLocaleString()} 个可提取字符</span>` : '<span>无文本层</span>'}
+                </div>
+                <p>${esc(item.extractionRoute || item.note || '')}</p>
+                ${item.chapterOrder?.length ? `
+                  <details class="map-chapter-order">
+                    <summary>章节顺序</summary>
+                    <p>${item.chapterOrder.map(x => esc(x)).join(' → ')}</p>
+                  </details>` : ''}
+              </article>`).join('')}
+          </div>
+        </section>` : ''}
+
       <div class="notice">${esc(D.mindmaps?.notice || '')}</div>`;
   }
 

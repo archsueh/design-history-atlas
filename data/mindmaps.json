@@ -1,5 +1,5 @@
 {
-  "notice": "导图正在从 PDF/截图位图迁移为可检索的结构化节点。未完成结构化的资料只保留书目、章节和物理页索引，不再直接嵌入原图；结构化 JSON 可由私有构建注入。",
+  "notice": "导图只保留两类内容：已经结构化、可检索的原生导图；以及明确标注处理成本的原始底本队列。未完成节点提取的 PDF 不伪装成可用导图，也不直接嵌入页面。",
   "collections": [
     {
       "id": "world-exam-framework-overview",
@@ -20,6 +20,9 @@
       "medium": "文本型 PDF 导图",
       "structure": "pending-structured-extraction",
       "expectedPages": 13,
+      "textLayer": "full",
+      "textChars": 25033,
+      "extractionRoute": "PDF 含可提取文字，可先按字号、坐标和缩进恢复层级，再人工校对工艺名词与分支关系。",
       "chapterOrder": [
         "原始社会",
         "商代",
@@ -43,8 +46,12 @@
       "title": "世界现代设计史思维导图（A3 打印版）",
       "sourceTitle": "00-世界现代设计史思维导图14页（A3纸打印）.pdf",
       "medium": "PDF 导图",
-      "structure": "pending-structured-extraction",
+      "structure": "pending-visual-extraction",
       "expectedPages": 16,
+      "textLayer": "image-only",
+      "textChars": 111,
+      "imagePages": 14,
+      "extractionRoute": "主体是整页位图而非可编辑文字，需要视觉识别节点位置和连线；先选 2–3 页验证识别质量，不直接全量 OCR。",
       "chapterOrder": [],
       "note": "文件名声称 14 页，实际 PDF 为 16 个物理页；页面标签以 PDF 页码为准。"
     },
@@ -56,6 +63,10 @@
       "medium": "扫描 PDF 导图",
       "structure": "pending-ocr-and-structure",
       "expectedPages": 51,
+      "textLayer": "scanned-image",
+      "textChars": 0,
+      "imagePages": 51,
+      "extractionRoute": "51 页均为扫描图像且无文本层，识别和层级校对成本最高；按题库高频章节拆批处理，不优先整册硬转。",
       "chapterOrder": [],
       "note": "无文本层的扫描型导图，共 51 个物理页；需要 OCR 与节点关系校对后再原生重绘。"
     }
