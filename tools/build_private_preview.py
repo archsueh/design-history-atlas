@@ -13,6 +13,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from fill_block_repair import expand_structural_fill_records, has_embedded_fill_block
 from fill_repair import repair_fill_question
 from provenance import load_catalog, merge_source_refs, resolve_source
 from source_block_repair import expand_structural_choice_records
@@ -176,6 +177,8 @@ def clean_question_record(q: dict) -> dict:
     q = split_inline_choice_options(q)
     q = strip_answer_key_blob(q)
     q = apply_ocr_corrections(q)
+    if q.get("type") == "fill" and has_embedded_fill_block(q):
+        q["reviewStatus"] = "needs_structural_split"
     return q
 
 
@@ -225,7 +228,9 @@ def load_and_dedupe(paths: list[Path]) -> list[dict]:
         if not line.strip():
             continue
         raw_count += 1
-        raw_records.extend(expand_structural_choice_records([json.loads(line)]))
+        parsed_record = json.loads(line)
+        expanded_records = expand_structural_choice_records([parsed_record])
+        raw_records.extend(expand_structural_fill_records(expanded_records))
       for raw_record in raw_records:
         q = clean_question_record(raw_record)
         key = dedupe_key(q)
@@ -348,11 +353,21 @@ def main() -> int:
     counts = Counter(q["type"] for q in questions)
     subjects = Counter(q["subject"] for q in questions)
     fill_codes = Counter(code for q in questions for code in q.get("fillRepairCodes", []))
+    rebuilt_fill = sum(
+        1 for q in questions
+        if (q.get("sourceRebuild") or {}).get("from") == "extracted-pdf-fill-block"
+    )
+    pending_fill_split = sum(
+        1 for q in questions
+        if q.get("type") == "fill" and q.get("reviewStatus") == "needs_structural_split"
+    )
     print(f"raw input: {raw_count} records from {len(inputs)} files")
     print(f"deduped: {len(questions)} questions -> {args.out}")
     print("subjects:", dict(subjects))
     print("types:", dict(counts))
     print("fill repair codes:", dict(fill_codes))
+    print("fill block rebuilt questions:", rebuilt_fill)
+    print("fill blocks pending source split:", pending_fill_split)
     print("mindmap trees:", len(mindmap_trees.get("trees", [])))
     print("timeline movements:", len(timeline.get("movements", [])))
     print("size:", args.out.stat().st_size, "bytes")

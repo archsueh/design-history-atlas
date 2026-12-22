@@ -48,6 +48,7 @@ tools/
   source_catalog.json       # 不含本机路径的底本书目、资料形态和公开核验链接
   provenance.py             # 题目到底本书目、PDF/OCR 页码的映射
   source_block_repair.py    # 构建层重建答案键粘连的选择题块
+  fill_block_repair.py      # 构建层重建答案/解析粘连后续题目的填空题块
   audit_ocr_quality.py     # 扫描低置信 OCR 块、错词和解析结构异常
   extract_pdf_text.py       # 文本型 PDF 抽取
   ocr_pdf_pages.py          # 扫描 PDF 逐页 OCR 缓存
@@ -133,6 +134,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 
 ## 版本记录
 
+- `0.6.5`：按底本连续题号重建填空题块，拆分答案或解析中吞入的后续题目；无法可靠拆分的记录标记为结构待拆分并隐藏粘连正文。
 - `0.6.4`：私有构建层识别 OCR 丢失的填空横线，对“还有和”等句式保守补示空位，并在题目上标注需回底本核对。
 - `0.6.3`：知识导图新增由艺术史 JSON 生成的结构树；导图页移除未结构化 PDF 队列展示，仅保留可用节点与题库优先级。
 - `0.6.2`：将艺术史框架与艺术时间线移至世界史坐标之后，同步调整总览快捷入口顺序。
