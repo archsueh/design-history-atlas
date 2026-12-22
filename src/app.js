@@ -152,10 +152,10 @@
               <button class="nav-btn" data-route="home">总览</button>
               <button class="nav-btn" data-route="maps">知识导图</button>
               <button class="nav-btn" data-route="history">世界史坐标</button>
-              <button class="nav-btn" data-route="framework">设计史框架</button>
-              ${PRIVATE_TIMELINE.movements?.length ? '<button class="nav-btn" data-route="timeline">设计时间线</button>' : ''}
               <button class="nav-btn" data-route="art">艺术史框架</button>
               <button class="nav-btn" data-route="art-timeline">艺术时间线</button>
+              <button class="nav-btn" data-route="framework">设计史框架</button>
+              ${PRIVATE_TIMELINE.movements?.length ? '<button class="nav-btn" data-route="timeline">设计时间线</button>' : ''}
             </div>
             <div class="nav-group">
               <h3>地图与题库</h3>
@@ -195,10 +195,11 @@
           <p>按古代、中古、近代、两次大战之间和战后六个阶段，查看政治经济脉络如何影响工艺、设计运动和职业设计师的出现。</p>
           <div class="actions">
             <button class="btn dark" data-go="history">世界史坐标</button>
+            <button class="btn" data-go="art">艺术史框架</button>
+            <button class="btn" data-go="art-timeline">艺术时间线</button>
             <button class="btn" data-go="framework">设计史框架</button>
             ${PRIVATE_TIMELINE.movements?.length ? '<button class="btn" data-go="timeline">设计时间线</button>' : ''}
             <button class="btn" data-go="maps">知识导图</button>
-            <button class="btn" data-go="art">艺术史框架</button>
             <button class="btn primary" data-go="compare">中外地图对照</button>
             <button class="btn" data-go="atlas">专题地图</button>
           </div>
