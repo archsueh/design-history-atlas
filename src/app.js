@@ -37,7 +37,10 @@
     mapCollection: 'framework-tree',
     timelineChapter: 'all',
     timelineRegion: 'all',
-    timelineSelected: null
+    timelineSelected: null,
+    artTimelinePeriod: 'all',
+    artTimelineRegion: 'all',
+    artTimelineSelected: null
   };
 
   const normalizeQuestion = q => {
@@ -53,6 +56,7 @@
   const PRIVATE_SOURCE_CATALOG = window.PRIVATE_SOURCE_CATALOG || { documents: [] };
   const PRIVATE_MINDMAP_TREES = window.PRIVATE_MINDMAP_TREES || { trees: [] };
   const PRIVATE_TIMELINE = window.PRIVATE_DESIGN_TIMELINE || { movements: [] };
+  const ART_TIMELINE = D.artTimeline || { movements: [] };
   const QUESTIONS = D.questions.concat(window.PRIVATE_QUESTIONS || []).map(normalizeQuestion);
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
@@ -151,6 +155,7 @@
               <button class="nav-btn" data-route="framework">设计史框架</button>
               ${PRIVATE_TIMELINE.movements?.length ? '<button class="nav-btn" data-route="timeline">设计时间线</button>' : ''}
               <button class="nav-btn" data-route="art">艺术史框架</button>
+              <button class="nav-btn" data-route="art-timeline">艺术时间线</button>
             </div>
             <div class="nav-group">
               <h3>地图与题库</h3>
@@ -253,6 +258,9 @@
       <div class="page-head">
         <h1>艺术史框架</h1>
         <p>按时期对照中外艺术门类、风格运动、代表作品与设计连接。当前是可扩展的通用骨架，作品解释和图像资料可继续按 JSON 增补。</p>
+        <div class="actions no-print">
+          <button class="btn primary" data-go="art-timeline">打开艺术时间线</button>
+        </div>
       </div>
       <div class="split">
         <section class="card list">
@@ -972,6 +980,157 @@
     `;
   }
 
+  function artTimelineView() {
+    const data = ART_TIMELINE || {};
+    const movements = [...(data.movements || [])].sort((a, b) => a.startYear - b.startYear || a.endYear - b.endYear);
+    if (!movements.length) {
+      return `
+        <div class="page-head">
+          <h1>艺术史时间线</h1>
+          <p>尚未配置结构化时间线数据。</p>
+        </div>`;
+    }
+
+    const domain = data.domain || { startYear: -3500, endYear: 2025 };
+    const startYear = domain.startYear;
+    const endYear = domain.endYear;
+    const span = endYear - startYear;
+    const periodMap = Object.fromEntries((data.periods || []).map(x => [x.id, x.label]));
+    const phaseMap = Object.fromEntries((data.phases || []).map(x => [x.id, x]));
+    const periodOptions = data.periods || [{ id: 'all', label: '全部时期' }];
+    const regionOptions = data.regions || [
+      { id: 'all', label: '全部地区' },
+      { id: 'china', label: '中国' },
+      { id: 'world', label: '世界其他' }
+    ];
+
+    const periodId = periodOptions.some(x => x.id === state.artTimelinePeriod)
+      ? state.artTimelinePeriod
+      : 'all';
+    const regionId = regionOptions.some(x => x.id === state.artTimelineRegion)
+      ? state.artTimelineRegion
+      : 'all';
+
+    const filtered = movements.filter(item => {
+      const periodMatch = periodId === 'all' || item.periodId === periodId;
+      const regionMatch = regionId === 'all' || item.region === regionId;
+      return periodMatch && regionMatch;
+    });
+    const selected = filtered.find(item => item.id === state.artTimelineSelected)
+      || filtered[0]
+      || movements.find(item => item.id === state.artTimelineSelected)
+      || movements[0];
+
+    const position = year => Math.max(0, Math.min(100, ((year - startYear) / span) * 100));
+    const tickStep = span > 4000 ? 500 : span > 2000 ? 250 : span > 900 ? 100 : 50;
+    const formatTick = year => year < 0 ? `前${Math.abs(year)}` : year === 0 ? '元年' : String(year);
+    const ticks = [];
+    for (let year = Math.ceil(startYear / tickStep) * tickStep; year <= endYear; year += tickStep) {
+      ticks.push(year);
+    }
+
+    const detailList = (title, items) => items?.length ? `
+      <section class="tl-list">
+        <h3>${esc(title)}</h3>
+        <ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </section>` : '';
+
+    return `
+      <div class="page-head">
+        <h1>${esc(data.title || '艺术史时间线')}</h1>
+        <p>${esc(data.summary || '')}</p>
+        <div class="actions no-print">
+          <button class="btn" data-go="art">返回艺术史框架</button>
+        </div>
+      </div>
+
+      <section class="card tl-filters no-print">
+        <div class="segmented">
+          ${periodOptions.map(x => `
+            <button type="button" class="${x.id === periodId ? 'active' : ''}" data-art-timeline-period="${esc(x.id)}">
+              ${esc(x.label)}
+            </button>`).join('')}
+        </div>
+        <div class="tl-chip-row">
+          ${regionOptions.map(x => `
+            <button type="button" class="tl-chip ${x.id === regionId ? 'active' : ''}" data-art-timeline-region="${esc(x.id)}">
+              ${esc(x.label)}
+            </button>`).join('')}
+        </div>
+      </section>
+
+      <section class="tl-chart">
+        <div class="tl-inner art-tl-inner">
+          <div class="tl-grid art-tl-grid tl-axis" aria-hidden="true">
+            <span></span>
+            <div class="tl-track">
+              ${ticks.map(year => `<span class="tl-tick" style="left:${position(year)}%">${formatTick(year)}</span>`).join('')}
+            </div>
+            <span></span>
+          </div>
+          <div class="tl-grid art-tl-grid tl-head">
+            <span>文明 / 流派 / 朝代</span>
+            <span>时间轴</span>
+            <span>地区 / 年代</span>
+          </div>
+          ${filtered.length ? filtered.map(item => {
+            const color = phaseMap[item.phaseId]?.color || 'var(--accent)';
+            const left = position(item.startYear);
+            const width = Math.max(1.2, position(item.endYear) - left);
+            return `
+              <button type="button" class="tl-grid art-tl-grid tl-row ${selected?.id === item.id ? 'active' : ''}" data-art-timeline-id="${esc(item.id)}">
+                <span class="tl-name">
+                  <i class="tl-dot" style="background:${esc(color)}"></i>
+                  ${esc(item.name)}
+                </span>
+                <span class="tl-track">
+                  <span class="tl-bar" style="left:${left}%;width:${width}%;background:${esc(color)}"></span>
+                </span>
+                <span class="tl-meta">
+                  <em>${item.region === 'china' ? '中国' : '世界'}</em>
+                  <span>${esc(item.yearLabel)}</span>
+                </span>
+              </button>`;
+          }).join('') : '<div class="notice tl-empty">当前筛选条件下没有条目。</div>'}
+        </div>
+      </section>
+
+      ${selected ? `
+        <article class="card tl-detail">
+          <header class="tl-detail-head">
+            <div>
+              <span class="source-kind">${esc(periodMap[selected.periodId] || '艺术史专题')}</span>
+              <h2>${esc(selected.fullTitle || selected.name)}</h2>
+            </div>
+            <div class="pill-row">
+              <span class="pill exam">${selected.region === 'china' ? '中国' : '世界其他'}</span>
+              <span class="pill">${esc(selected.yearLabel)}</span>
+              ${phaseMap[selected.phaseId] ? `<span class="pill">${esc(phaseMap[selected.phaseId].label)}</span>` : ''}
+            </div>
+          </header>
+          <div class="grid cols-3">
+            ${detailList('代表人物 / 主体', selected.people)}
+            ${detailList('代表作品 / 现象', selected.works)}
+            ${detailList('史论要点', selected.evaluation)}
+          </div>
+        </article>` : ''}
+
+      <section class="card">
+        <h2>资料依据与使用边界</h2>
+        <p class="source-note">年代为常见教学分期，流派、朝代和地域之间存在重叠；具体作品断代、作者归属和历史事件年份在答题时应优先核对指定教材与馆藏记录。</p>
+        <div class="source-list">
+          ${(data.sources || []).map(source => `
+            <div class="source-item">
+              <span class="source-kind">来源</span>
+              <strong>${esc(source.title)}</strong>
+              <p>${esc(source.note)}</p>
+              <a class="source-reference" href="${esc(source.url)}" target="_blank" rel="noreferrer">打开资料</a>
+            </div>`).join('')}
+        </div>
+      </section>
+    `;
+  }
+
   function mapsView() {
     const collections = mindmapCollections();
     if (!collections.some(x => x.id === state.mapCollection)) {
@@ -1095,6 +1254,7 @@
     home: homeView,
     history: historyView,
     art: artView,
+    'art-timeline': artTimelineView,
     compare: compareView,
     atlas: atlasView,
     framework: frameworkView,
@@ -1257,6 +1417,29 @@
     const timelineRowBtn = event.target.closest('[data-timeline-id]');
     if (timelineRowBtn) {
       state.timelineSelected = timelineRowBtn.dataset.timelineId;
+      render();
+      return;
+    }
+
+    const artTimelinePeriodBtn = event.target.closest('[data-art-timeline-period]');
+    if (artTimelinePeriodBtn) {
+      state.artTimelinePeriod = artTimelinePeriodBtn.dataset.artTimelinePeriod;
+      state.artTimelineSelected = null;
+      render();
+      return;
+    }
+
+    const artTimelineRegionBtn = event.target.closest('[data-art-timeline-region]');
+    if (artTimelineRegionBtn) {
+      state.artTimelineRegion = artTimelineRegionBtn.dataset.artTimelineRegion;
+      state.artTimelineSelected = null;
+      render();
+      return;
+    }
+
+    const artTimelineRowBtn = event.target.closest('[data-art-timeline-id]');
+    if (artTimelineRowBtn) {
+      state.artTimelineSelected = artTimelineRowBtn.dataset.artTimelineId;
       render();
       return;
     }

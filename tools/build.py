@@ -32,6 +32,7 @@ def validate(data: dict) -> None:
     meta = data["meta"]
     history = data["worldHistory"]
     art = data["artHistory"]
+    art_timeline = data["artTimeline"]
     framework = data["framework"]
     questions = data["questions"]
     sources = data["sources"]
@@ -90,6 +91,33 @@ def validate(data: dict) -> None:
         for track in tracks:
             for key in ("name", "media", "movements", "works", "designLinks"):
                 require(track.get(key), f"art {period.get('id')}/{track.get('id')} missing {key}")
+
+    require(art_timeline.get("title"), "artTimeline.title is required")
+    domain = art_timeline.get("domain", {})
+    require(isinstance(domain.get("startYear"), int), "artTimeline.domain.startYear must be an integer")
+    require(isinstance(domain.get("endYear"), int), "artTimeline.domain.endYear must be an integer")
+    require(domain["startYear"] < domain["endYear"], "artTimeline domain must have start < end")
+    timeline_periods = {x.get("id") for x in art_timeline.get("periods", [])}
+    require("all" in timeline_periods, "artTimeline periods must include all")
+    require({x for x in timeline_periods if x != "all"} == set(art_ids), "artTimeline periods must align to artHistory")
+    phases = {x.get("id") for x in art_timeline.get("phases", [])}
+    require(len(phases) == 6, "artTimeline should define six phases")
+    art_movements = art_timeline.get("movements", [])
+    require(len(art_movements) >= 24, "artTimeline should contain at least 24 curated entries")
+    movement_ids = [x.get("id") for x in art_movements]
+    require(all(movement_ids), "artTimeline movement ids are required")
+    require(len(movement_ids) == len(set(movement_ids)), "artTimeline movement ids must be unique")
+    for item in art_movements:
+        for key in ("name", "fullTitle", "startYear", "endYear", "yearLabel", "region", "periodId", "phaseId"):
+            require(key in item and item.get(key) not in (None, ""), f"artTimeline {item.get('id')} missing {key}")
+        require(isinstance(item["startYear"], int), f"{item['id']} startYear must be integer")
+        require(isinstance(item["endYear"], int), f"{item['id']} endYear must be integer")
+        require(item["startYear"] <= item["endYear"], f"{item['id']} startYear must be <= endYear")
+        require(item["periodId"] in art_ids, f"{item['id']} periodId must match artHistory")
+        require(item["phaseId"] in phases, f"{item['id']} phaseId must match timeline phases")
+        require(item["region"] in {"china", "world"}, f"{item['id']} region must be china/world")
+        for key in ("people", "works", "evaluation"):
+            require(isinstance(item.get(key), list) and item[key], f"{item['id']} needs {key} list")
 
     compare_provider = atlas.get("compareProvider", {})
     require(compare_provider.get("chinaDemo"), "atlas.compareProvider.chinaDemo is required")
@@ -158,6 +186,7 @@ def main() -> int:
         "meta": load_json("meta.json"),
         "worldHistory": load_json("world-history.json"),
         "artHistory": load_json("art-history.json"),
+        "artTimeline": load_json("art-timeline.json"),
         "framework": load_json("design-framework.json"),
         "questions": load_json("questions.sample.json"),
         "sources": load_json("sources.json"),

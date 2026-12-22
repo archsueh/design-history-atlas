@@ -907,6 +907,8 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .tl-list ul{margin:0;padding-left:19px;font-size:13px;line-height:1.85}
 .tl-note{margin-top:18px}
 .tl-detail .notice{margin-top:14px}
+.art-tl-inner{min-width:980px}
+.art-tl-grid{grid-template-columns:250px minmax(0,1fr) 178px}
 
 @media(max-width:1180px){
   .compare-grid,.art-grid{grid-template-columns:1fr}
