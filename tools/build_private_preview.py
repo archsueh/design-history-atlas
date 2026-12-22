@@ -61,14 +61,24 @@ OCR_CORRECTION_RULES = load_ocr_corrections()
 
 def apply_ocr_corrections(q: dict) -> dict:
     count = 0
+
+    def correct_text(text: str) -> str:
+        nonlocal count
+        for rule in OCR_CORRECTION_RULES:
+            text, changed = rule["regex"].subn(rule["replacement"], text)
+            count += changed
+        return text
+
     for field in CORRECTABLE_FIELDS:
         text = q.get(field)
         if not isinstance(text, str) or not text:
             continue
-        for rule in OCR_CORRECTION_RULES:
-            text, changed = rule["regex"].subn(rule["replacement"], text)
-            count += changed
-        q[field] = text
+        q[field] = correct_text(text)
+
+    for option in q.get("options") or []:
+        if isinstance(option, dict) and isinstance(option.get("text"), str):
+            option["text"] = correct_text(option["text"])
+
     if count:
         q["correctionCount"] = q.get("correctionCount", 0) + count
     return q

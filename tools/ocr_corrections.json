@@ -391,6 +391,13 @@
       ]
     },
     {
+      "pattern": "1BM",
+      "replacement": "IBM",
+      "confidence": "high",
+      "reason": "美国国际商用机器公司简称 IBM，选项中的数字 1 为 OCR 误识。",
+      "sources": []
+    },
+    {
       "pattern": "器血",
       "replacement": "器皿",
       "confidence": "high",
