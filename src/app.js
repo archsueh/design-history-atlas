@@ -7,7 +7,14 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, m => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[m]));
-  const longText = value => esc(value).replace(/\n/g, '<br>');
+  const PRONUNCIATION_HINTS = {
+    '髹': 'xiū'
+  };
+  const annotatePronunciation = html => Object.entries(PRONUNCIATION_HINTS).reduce((result, [char, pinyin]) => {
+    const pattern = new RegExp(`${char}(?![（(]${pinyin}[）)])`);
+    return result.replace(pattern, `${char}（${pinyin}）`);
+  }, html);
+  const longText = value => annotatePronunciation(esc(value).replace(/\n/g, '<br>'));
   const questionHtml = q => longText(q.question)
     .replace(/_{3,}/g, '<span class="fill-slot" aria-label="填空位"></span>');
 
