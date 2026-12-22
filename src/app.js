@@ -149,7 +149,7 @@
     return `
       <div class="app">
         <header class="topbar">
-          <div class="brand">史论与设计坐标总库</div>
+          <button class="brand" type="button" data-route="home" aria-label="返回总览">史论与设计坐标总库</button>
           <div class="brand-sub">设计史 · 世界史 · 艺术史 · 中外地图</div>
           <span class="badge">数据驱动 · 本地进度</span>
           <div class="top-spacer"></div>
@@ -180,6 +180,7 @@
           </aside>
           <main class="main"><div class="container" id="view"></div></main>
         </div>
+        <button class="back-to-top no-print" id="backToTop" type="button" hidden>返回顶部</button>
       </div>`;
   }
 
@@ -1356,12 +1357,19 @@
     sources: sourcesView
   };
 
+  function updateBackToTop() {
+    const button = $('#backToTop');
+    if (!button) return;
+    button.hidden = state.route !== 'exam' || window.scrollY < 480;
+  }
+
   function updateChrome() {
     document.querySelectorAll('[data-route]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.route === state.route);
     });
     const done = QUESTIONS.filter(isAnswered).length;
     $('#topStat').textContent = `学习记录 ${done}/${QUESTIONS.length}`;
+    updateBackToTop();
   }
 
   function render() {
@@ -1476,6 +1484,12 @@
       return;
     }
 
+    const backToTopBtn = event.target.closest('#backToTop');
+    if (backToTopBtn) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     const subjectBtn = event.target.closest('[data-subject]');
     if (subjectBtn) {
       state.subject = subjectBtn.dataset.subject;
@@ -1583,6 +1597,8 @@
       render();
     }
   });
+
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
 
   document.getElementById('app').innerHTML = shell();
   const initialRoute = location.hash.replace(/^#\//, '');

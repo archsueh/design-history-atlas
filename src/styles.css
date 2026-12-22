@@ -54,7 +54,18 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   top:0;
   z-index:10;
 }
-.brand{font-size:15px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.brand{
+  border:0;
+  background:transparent;
+  padding:0;
+  color:var(--ink);
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.04em;
+  white-space:nowrap;
+  text-align:left;
+}
+.brand:hover{color:var(--accent);text-decoration:none}
 .brand-sub{
   color:var(--muted);
   font-size:11px;
@@ -76,6 +87,12 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 
 .layout{flex:1;display:grid;grid-template-columns:248px minmax(0,1fr)}
 .sidebar{
+  position:sticky;
+  top:64px;
+  align-self:start;
+  height:calc(100vh - 64px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
   border-right:1px solid var(--line);
   background:var(--panel);
   padding:24px 0;
@@ -657,6 +674,20 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   font-family:var(--sans);
   font-size:10.5px;
 }
+.back-to-top{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:20;
+  border:1px solid var(--ink);
+  background:var(--panel);
+  color:var(--ink);
+  padding:9px 14px;
+  font-size:13px;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+.back-to-top:hover{background:var(--ink);color:#fff}
+.back-to-top[hidden]{display:none}
 
 .map-tabs{margin:18px 0 16px;flex-wrap:wrap}
 .map-summary{
@@ -955,6 +986,10 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   .topbar{height:auto;min-height:60px;padding:12px 16px;flex-wrap:wrap}
   .layout{grid-template-columns:1fr}
   .sidebar{
+    position:static;
+    height:auto;
+    max-height:none;
+    overflow:visible;
     flex-direction:row;
     overflow-x:auto;
     border-right:0;
