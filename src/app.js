@@ -619,6 +619,9 @@
     if (q.chapter) proofBits.push(q.chapter);
     if (q.correctionCount) proofBits.push(`构建层校词 ${q.correctionCount} 处`);
     if (q.fillBlankLoss) proofBits.push('OCR 未识别填空横线，空位按句式补示，需核对底本');
+    if ((q.answerRepairCodes || []).includes('colon-separator-to-semicolon')) {
+      proofBits.push('答案并列分隔符已按填空答案格式规整');
+    }
     if (q.reviewStatus === 'needs_structural_split') proofBits.push('结构待拆分');
     else if (q.reviewStatus === 'source_rebuilt') proofBits.push('已按底本文本重建');
     else if (q.reviewStatus === 'needs_proofread') proofBits.push('文字待校对');

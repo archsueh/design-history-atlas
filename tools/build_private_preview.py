@@ -14,7 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 from fill_block_repair import expand_structural_fill_records, has_embedded_fill_block
-from fill_repair import repair_fill_question
+from fill_repair import repair_fill_answer_separators, repair_fill_question
 from provenance import load_catalog, merge_source_refs, resolve_source
 from source_block_repair import expand_structural_choice_records
 
@@ -218,6 +218,7 @@ def public_record(q: dict) -> dict:
         "correctionCount": q.get("correctionCount", 0),
         "fillBlankLoss": q.get("fillBlankLoss", False),
         "fillRepairCodes": q.get("fillRepairCodes", []),
+        "answerRepairCodes": q.get("answerRepairCodes", []),
         "answerKeyBlob": q.get("answerKeyBlob", ""),
         "sourceRebuild": q.get("sourceRebuild", {}),
         "private": True,
@@ -276,6 +277,7 @@ def load_and_dedupe(paths: list[Path]) -> list[dict]:
     records = []
     for raw_q in groups.values():
         q = repair_fill_question(raw_q)
+        q = repair_fill_answer_separators(q)
         q["sourceRefs"] = q.pop("_sourceRefs", [])
         for field in ("_key", "_score"):
             q.pop(field, None)
@@ -363,6 +365,9 @@ def main() -> int:
     counts = Counter(q["type"] for q in questions)
     subjects = Counter(q["subject"] for q in questions)
     fill_codes = Counter(code for q in questions for code in q.get("fillRepairCodes", []))
+    answer_repair_codes = Counter(
+        code for q in questions for code in q.get("answerRepairCodes", [])
+    )
     rebuilt_fill = sum(
         1 for q in questions
         if (q.get("sourceRebuild") or {}).get("from") == "extracted-pdf-fill-block"
@@ -376,6 +381,7 @@ def main() -> int:
     print("subjects:", dict(subjects))
     print("types:", dict(counts))
     print("fill repair codes:", dict(fill_codes))
+    print("fill answer repair codes:", dict(answer_repair_codes))
     print("fill block rebuilt questions:", rebuilt_fill)
     print("fill blocks pending source split:", pending_fill_split)
     print("mindmap trees:", len(mindmap_trees.get("trees", [])))

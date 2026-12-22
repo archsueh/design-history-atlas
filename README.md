@@ -48,6 +48,7 @@ tools/
   source_catalog.json       # 不含本机路径的底本书目、资料形态和公开核验链接
   provenance.py             # 题目到底本书目、PDF/OCR 页码的映射
   source_block_repair.py    # 构建层重建答案键粘连的选择题块
+  fill_repair.py            # 构建层补示填空空位并规整短答案分隔符
   fill_block_repair.py      # 构建层重建答案/解析粘连后续题目的填空题块
   audit_ocr_quality.py     # 扫描低置信 OCR 块、错词和解析结构异常
   extract_pdf_text.py       # 文本型 PDF 抽取
@@ -121,7 +122,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 }
 ```
 
-自动解析结果必须保留 `needs_proofread`。`build_private_preview.py` 只在生成私有 HTML 时应用 `ocr_corrections.json` 和来源括号清洗，不回写原始 JSONL；答案键粘连、多题未拆分等结构问题标记为 `needs_structural_split`。已知选择题答案键粘连块会由 `source_block_repair.py` 尝试从本地文本抽取页按题号、选项、答案和解析重建；无法完整匹配时保留坏记录并在前端隐藏粘连正文，仍需回原卷处理。
+自动解析结果必须保留 `needs_proofread`。`build_private_preview.py` 只在生成私有 HTML 时应用 `ocr_corrections.json`、来源括号清洗、填空空位补示和短答案分隔符规整，不回写原始 JSONL；答案键粘连、多题未拆分等结构问题标记为 `needs_structural_split`。已知选择题答案键粘连块会由 `source_block_repair.py` 尝试从本地文本抽取页按题号、选项、答案和解析重建；无法完整匹配时保留坏记录并在前端隐藏粘连正文，仍需回原卷处理。
 
 题目来源分三层展示：题内 `examRefs` 是原书收录的院校/年份真题来源；`source_catalog.json` 记录题库底本书目、扫描影印或文本 PDF 形态；`pageStart` 映射为 PDF 物理页，扫描件同时给出 OCR 页编号。导图页显示资料名称、章节顺序、物理页数和结构化状态；私有节点放在 `private-data/mindmap-trees/*.json`，构建时注入为 `window.PRIVATE_MINDMAP_TREES`，不再把 PDF/截图位图注入 HTML。旧版设计运动时间线由 `tools/import_legacy_timeline.py` 从 `private-data/legacy-html/` 归档稿提取到 `private-data/design-timeline.json`，构建时注入为 `window.PRIVATE_DESIGN_TIMELINE`。构建产物和审计 CSV 不展示 `/Users/...` 本机绝对路径；原始资料路径只保留在被 Git 忽略的解析 manifest 中。运行 `python3 tools/audit_ocr_quality.py` 可生成带底本书名和页码的 `private-data/ocr-quality-audit.csv`。
 
@@ -134,6 +135,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 
 ## 版本记录
 
+- `0.6.9`：填空题短答案中被 OCR 误识为冒号的并列分隔符按答案键格式规整为分号，并保留构建修复标记。
 - `0.6.8`：OCR 校正规则扩展到选择题选项，并将误识 `1BM` 校正为 `IBM`。
 - `0.6.7`：总览首屏改为“时空坐标—世界史语境—艺术/设计专史—题库检验”的递进表述。
 - `0.6.6`：题干、答案和解析首次出现“髹”等低频难字时以括号显示拼音，不改动原始题库文本。

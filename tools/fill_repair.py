@@ -23,10 +23,83 @@ TERMINAL_CUE_RE = re.compile(
     r"形成|写成|誉为|称为“[^”]{0,12}”)$"
 )
 PLACEHOLDER = "______"
+ANSWER_COLON_RE = re.compile(r"[：:]")
+ANSWER_SENTENCE_RE = re.compile(r"[。！？!?]")
+BRACKET_PAIRS = {"《": "》", "（": "）", "(": ")", "“": "”", "‘": "’"}
+CLOSING_BRACKETS = set(BRACKET_PAIRS.values())
 
 
 def has_blank_marker(question: str) -> bool:
     return bool(BLANK_RE.search(question or ""))
+
+
+def split_top_level_answer_colons(text: str) -> list[str]:
+    """Split on colons outside titles/parentheses/quoted spans."""
+    parts: list[str] = []
+    depth: list[str] = []
+    start = 0
+
+    for i, char in enumerate(text):
+        if char in BRACKET_PAIRS:
+            depth.append(BRACKET_PAIRS[char])
+        elif char in CLOSING_BRACKETS and depth and depth[-1] == char:
+            depth.pop()
+        elif char in ":：" and not depth:
+            parts.append(text[start:i])
+            start = i + 1
+
+    parts.append(text[start:])
+    return parts
+
+
+def repair_fill_answer_separators(q: dict[str, Any]) -> dict[str, Any]:
+    """Normalize OCR colons used as separators in short fill answer keys.
+
+    The scanned China craft bank frequently recognizes the answer-key
+    semicolon as a colon.  Only short, sentence-free multi-item answers are
+    transformed; explanatory colons and colons inside titles are preserved.
+    """
+    if q.get("type") != "fill":
+        return q
+
+    answer = q.get("answerText")
+    if not isinstance(answer, str):
+        return q
+
+    text = answer.strip()
+    if (
+        not text
+        or len(text) > 80
+        or ANSWER_SENTENCE_RE.search(text)
+        or not ANSWER_COLON_RE.search(text)
+    ):
+        return q
+
+    parts = split_top_level_answer_colons(text)
+    if len(parts) < 2:
+        return q
+
+    normalized_parts = [part.strip() for part in parts]
+    if any(
+        not part
+        or len(part) > 30
+        or not re.search(r"[\u4e00-\u9fff]", part)
+        for part in normalized_parts
+    ):
+        return q
+
+    repaired_text = "；".join(normalized_parts)
+    if repaired_text == text:
+        return q
+
+    repaired = dict(q)
+    repaired["answerText"] = repaired_text
+    codes = list(q.get("answerRepairCodes") or [])
+    code = "colon-separator-to-semicolon"
+    if code not in codes:
+        codes.append(code)
+    repaired["answerRepairCodes"] = codes
+    return repaired
 
 
 def repair_fill_question(q: dict[str, Any]) -> dict[str, Any]:
