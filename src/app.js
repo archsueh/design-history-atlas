@@ -72,7 +72,8 @@
   const PRIVATE_MINDMAP_TREES = window.PRIVATE_MINDMAP_TREES || { trees: [] };
   const PRIVATE_TIMELINE = window.PRIVATE_DESIGN_TIMELINE || { movements: [] };
   const ART_TIMELINE = D.artTimeline || { movements: [] };
-  const questionSource = Array.isArray(window.PRIVATE_QUESTIONS) ? window.PRIVATE_QUESTIONS : D.questions;
+  const IS_PRIVATE_BUILD = Array.isArray(window.PRIVATE_QUESTIONS);
+  const questionSource = IS_PRIVATE_BUILD ? window.PRIVATE_QUESTIONS : D.questions;
   const QUESTIONS = questionSource.map(normalizeQuestion);
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
@@ -847,9 +848,9 @@
       </div>
       <section class="exam-sheet">
         <header class="paper-header">
-          <div class="paper-kicker">DESIGN HISTORY QUESTION BANK · PRIVATE STUDY COPY</div>
+          <div class="paper-kicker">${IS_PRIVATE_BUILD ? 'DESIGN HISTORY QUESTION BANK · PRIVATE STUDY COPY' : 'DESIGN HISTORY ATLAS · SAMPLE PAPER'}</div>
           <h2>${esc(scopeName)}</h2>
-          <p class="paper-subtitle">题库排版预览 · 非特定院校真题原卷；未结构化的分值、科目代码与考试时间不做虚构。</p>
+          <p class="paper-subtitle">${IS_PRIVATE_BUILD ? '题库排版预览 · 非特定院校真题原卷；未结构化的分值、科目代码与考试时间不做虚构。' : '公开示例题排版演示 · 完整题库与解析仅在私有本地构建中加载。'}</p>
           <div class="paper-info-grid">
             <label>姓名<span></span></label>
             <label>学号<span></span></label>
@@ -877,7 +878,7 @@
             ${section.questions.map((q, i) => paperQuestion(q, i + 1, answerMode)).join('')}
           </section>
         `).join('')}
-        <footer class="paper-footer">设计史论与设计坐标总库 · 私有解析版 · 原始资料版权归原作者及出版机构所有</footer>
+        <footer class="paper-footer">${IS_PRIVATE_BUILD ? '设计史论与设计坐标总库 · 私有解析版 · 原始资料版权归原作者及出版机构所有' : '设计史论与设计坐标总库 · 公开示例版 · 完整题库与解析不包含在公开构建中'}</footer>
       </section>`;
   }
 
