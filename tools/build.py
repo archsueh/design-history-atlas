@@ -164,13 +164,13 @@ def validate(data: dict) -> None:
         subject_id = subject.get("id")
         panorama_config = panorama.get(subject_id)
         require(panorama_config, f"framework.panorama.{subject_id} is required")
-        columns = panorama_config.get("columns", [])
-        require(len(columns) >= 3, f"framework.panorama.{subject_id} needs at least 3 columns")
+        phases = panorama_config.get("phases", panorama_config.get("columns", []))
+        require(len(phases) >= 3, f"framework.panorama.{subject_id} needs at least 3 phases")
         all_indexes = []
-        for column in columns:
-            require(column.get("title"), f"framework.panorama.{subject_id} column title required")
-            indexes = column.get("unitIndexes", [])
-            require(isinstance(indexes, list) and indexes, f"framework.panorama.{subject_id} column needs unitIndexes")
+        for phase in phases:
+            require(phase.get("title"), f"framework.panorama.{subject_id} phase title required")
+            indexes = phase.get("unitIndexes", [])
+            require(isinstance(indexes, list) and indexes, f"framework.panorama.{subject_id} phase needs unitIndexes")
             require(
                 all(isinstance(i, int) and 0 <= i < len(subject.get("units", [])) for i in indexes),
                 f"framework.panorama.{subject_id} has invalid unit index"

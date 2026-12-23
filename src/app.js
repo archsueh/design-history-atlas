@@ -444,17 +444,18 @@
 
   function frameworkPanoramaConfig(subject) {
     const configured = D.framework.panorama?.[subject.id];
-    if (configured?.columns?.length) return configured;
+    if (configured?.phases?.length) return configured;
 
     const chunkSize = subject.id === 'china' ? 3 : 2;
-    const columns = [];
+    const phases = [];
     for (let i = 0; i < subject.units.length; i += chunkSize) {
       const unitIndexes = subject.units.slice(i, i + chunkSize).map((_, offset) => i + offset);
-      columns.push({
+      phases.push({
         title: `第 ${i + 1}–${Math.min(i + chunkSize, subject.units.length)} 单元`,
         subtitle: '',
+        period: '',
         unitIndexes,
-        tone: ['blue', 'purple', 'amber', 'cyan', 'green'][columns.length % 5]
+        tone: ['blue', 'purple', 'amber', 'cyan', 'green'][phases.length % 5]
       });
     }
     return {
@@ -462,7 +463,7 @@
       title: subject.name,
       subtitle: '',
       mainLine: '',
-      columns,
+      phases,
       timelineIds: [],
       focusIds: []
     };
@@ -474,14 +475,18 @@
     const timelineItems = (config.timelineIds || []).map(id => movementMap.get(id)).filter(Boolean);
     const focusItems = (config.focusIds || []).map(id => movementMap.get(id)).filter(Boolean);
 
-    const renderUnitCard = unit => {
+    let unitOrder = 0;
+    const renderUnitCard = (unit, order) => {
       const node = frameworkUnitItem(unit);
       return `
-        <article class="fw-pano-card">
-          <h4>${esc(node.title)}</h4>
-          ${node.detail ? `<p>${esc(node.detail)}</p>` : ''}
-          ${node.children?.length ? `<ul>${node.children.map(child => `<li>${esc(child)}</li>`).join('')}</ul>` : ''}
-        </article>`;
+        <li class="fw-step">
+          <span class="fw-step-no">${String(order).padStart(2, '0')}</span>
+          <article class="fw-pano-card">
+            <h4>${esc(node.title)}</h4>
+            ${node.detail ? `<p>${esc(node.detail)}</p>` : ''}
+            ${node.children?.length ? `<ul>${node.children.map(child => `<li>${esc(child)}</li>`).join('')}</ul>` : ''}
+          </article>
+        </li>`;
     };
 
     return `
@@ -494,16 +499,26 @@
 
         <div class="fw-pano-root">${esc(subject.name)}</div>
 
-        <div class="fw-pano-columns" style="--columns:${config.columns.length}">
-          ${config.columns.map(column => `
-            <section class="fw-pano-col tone-${esc(column.tone || 'blue')}">
-              <div class="fw-pano-col-head">
-                <h3>${esc(column.title)}</h3>
-                ${column.subtitle ? `<p>${esc(column.subtitle)}</p>` : ''}
-              </div>
-              ${column.unitIndexes.map(index => subject.units[index]).filter(Boolean).map(renderUnitCard).join('')}
-            </section>
-          `).join('')}
+        <div class="fw-eras">
+          ${config.phases.map((phase, phaseIndex) => {
+            const startOrder = unitOrder + 1;
+            const cards = phase.unitIndexes.map(index => {
+              const unit = subject.units[index];
+              if (!unit) return '';
+              unitOrder += 1;
+              return renderUnitCard(unit, unitOrder);
+            }).join('');
+            return `
+              <section class="fw-era tone-${esc(phase.tone || 'blue')}">
+                <aside class="fw-era-aside">
+                  <span class="fw-era-index">阶段 ${String(phaseIndex + 1).padStart(2, '0')} · ${startOrder}–${String(unitOrder).padStart(2, '0')}</span>
+                  <h3>${esc(phase.title)}</h3>
+                  ${phase.period ? `<div class="fw-era-period">${esc(phase.period)}</div>` : ''}
+                  ${phase.subtitle ? `<p>${esc(phase.subtitle)}</p>` : ''}
+                </aside>
+                <ol class="fw-era-grid">${cards}</ol>
+              </section>`;
+          }).join('')}
         </div>
 
         ${timelineItems.length ? `
