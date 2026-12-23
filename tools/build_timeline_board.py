@@ -142,7 +142,7 @@ def build(data: dict) -> str:
     }}
     .page {{
       position: relative;
-      width: min(1600px, calc(100vw - 48px));
+      width: 1600px;
       height: 900px;
       margin: 24px auto;
       padding: 32px 44px 30px;
@@ -265,9 +265,15 @@ def build(data: dict) -> str:
       display: flex; justify-content: space-between; gap: 24px;
       color: var(--muted); font-size: 10.5px; line-height: 1.35;
     }}
-    @media screen and (max-width: 1100px) {{
-      html, body {{ overflow-x: auto; }}
-      .page {{ width: 1200px; min-width: 1200px; }}
+    @media screen {{
+      html, body {{ overflow-x: hidden; }}
+      .page {{
+        margin-right: 0;
+        margin-left: 0;
+        transform: translateX(var(--board-x, 0px)) scale(var(--board-scale, 1));
+        transform-origin: top left;
+        margin-bottom: calc(24px - 900px * (1 - var(--board-scale, 1)));
+      }}
     }}
     @media print {{
       html, body {{ background: #fff; }}
@@ -289,7 +295,29 @@ def build(data: dict) -> str:
   <main>{pages}
   </main>
   <script>
-    document.getElementById('print-board').addEventListener('click', () => window.print());
+    (function () {{
+      const root = document.documentElement;
+      function fitPages() {{
+        if (window.matchMedia('print').matches) {{
+          root.style.removeProperty('--board-scale');
+          root.style.removeProperty('--board-x');
+          return;
+        }}
+        const viewportWidth = root.clientWidth;
+        const scale = Math.min(1, (viewportWidth - 48) / 1600);
+        const x = Math.max(24, (viewportWidth - 1600 * scale) / 2);
+        root.style.setProperty('--board-scale', String(scale));
+        root.style.setProperty('--board-x', `${{x}}px`);
+      }}
+      document.getElementById('print-board').addEventListener('click', () => window.print());
+      window.addEventListener('resize', fitPages, {{ passive: true }});
+      window.addEventListener('beforeprint', () => {{
+        root.style.removeProperty('--board-scale');
+        root.style.removeProperty('--board-x');
+      }});
+      window.addEventListener('afterprint', fitPages);
+      fitPages();
+    }}());
   </script>
 </body>
 </html>
