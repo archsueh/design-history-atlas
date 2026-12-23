@@ -263,6 +263,54 @@
       "isbn": "978-7-301-35112-3",
       "note": "分艺术总论、艺术种类和艺术系统三编，覆盖艺术本质、起源、功能、文化系统中的艺术、创作、作品、鉴赏及中国传统艺术精神，可与王宏建教材的六论结构互补。",
       "url": "https://elib.nuist.edu.cn/mspace/searchDetailLocal/m431917d496f5bddaf39319c42ecddf74"
+    },
+    {
+      "id": "plato-literary-dialogues-zhu",
+      "category": "西方美学原典",
+      "title": "柏拉图文艺对话集",
+      "originalTitle": "",
+      "author": "[古希腊] 柏拉图",
+      "translators": "朱光潜",
+      "publication": "人民文学出版社，2022",
+      "isbn": "978-7-02-015881-2",
+      "note": "收入《理想国》《会饮篇》《斐德若篇》等对话，可核对理念、摹仿、迷狂、爱欲与诗教等原始语境；不同版本篇目和译名有差异，引用具体命题时应标对话名和 Stephanus 页码。",
+      "url": "https://book.cppinfo.cn/Encyclopedias/home/index?id=4380940"
+    },
+    {
+      "id": "aristotle-poetics-luo",
+      "category": "西方美学原典",
+      "title": "诗学",
+      "originalTitle": "Περὶ ποιητικῆς",
+      "author": "[古希腊] 亚里士多德",
+      "translators": "罗念生",
+      "publication": "人民文学出版社，2022",
+      "isbn": "978-7-02-017355-6",
+      "note": "讨论悲剧、史诗、情节、性格、净化和摹仿，是西方叙事理论与戏剧理论的基础文本；罗念生译本为常用中文译本，部分版本与贺拉斯《诗艺》合刊。",
+      "url": "https://book.cppinfo.cn/Encyclopedias/home/index?id=4448472"
+    },
+    {
+      "id": "kant-critique-judgment-deng",
+      "category": "西方美学原典",
+      "title": "判断力批判（第3版）",
+      "originalTitle": "Kritik der Urteilskraft",
+      "author": "[德] 康德",
+      "translators": "邓晓芒",
+      "publication": "人民出版社，2017",
+      "isbn": "978-7-01-016728-2",
+      "note": "审美判断力部分分析无利害愉悦、美、崇高、鉴赏判断的普遍性与共通感，是理解现代审美自律和艺术自主性的重要原典。",
+      "url": "https://libopac.lnpu.edu.cn/mspace/searchDetailLocal/mb1960747e9254769586e97631827486a"
+    },
+    {
+      "id": "hegel-aesthetics-zhu",
+      "category": "西方美学原典",
+      "title": "美学（第一卷）",
+      "originalTitle": "Vorlesungen über die Ästhetik",
+      "author": "[德] 黑格尔",
+      "translators": "朱光潜",
+      "publication": "商务印书馆，2022",
+      "isbn": "978-7-100-01140-2",
+      "note": "第一卷讨论艺术美的理念、理想、艺术作品和艺术类型；全书另有第二、三卷，引用象征型、古典型、浪漫型及各门艺术体系时需核对对应卷次。",
+      "url": "https://spacelib.fyust.edu.cn/mspace/searchDetailLocal/mcf5a66e5fa15216baf59672e031600ce"
     }
   ],
   "workflow": [
