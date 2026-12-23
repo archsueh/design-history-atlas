@@ -4,6 +4,20 @@
 
 当前版本是可继续扩充的网站骨架：时期、条目、题目、地图年份和资料来源均由 `data/*.json` 驱动；不依赖后端、数据库或在线字体。题库解析资料属于私有学习数据，不进入公开构建。
 
+## 页面预览
+
+以下截图来自公开构建 `dist/index.html`。
+
+![总览页](docs/screenshots/01-overview.png)
+
+| 中国设计史阶段时序框架 | 世界现代设计史全景框架 |
+| --- | --- |
+| ![中国设计史框架](docs/screenshots/02-framework-china.png) | ![世界设计史框架](docs/screenshots/03-framework-world.png) |
+
+| 设计学概论专题 | 知识导图 |
+| --- | --- |
+| ![设计学概论](docs/screenshots/04-design-theory.png) | ![知识导图](docs/screenshots/05-mindmaps.png) |
+
 ## 当前模块
 
 - **总览**：统一入口、模块统计和学习进度。
