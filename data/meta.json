@@ -1,6 +1,6 @@
 {
   "name": "史论与设计坐标总库",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "language": "zh-CN",
   "defaultRoute": "home",
   "storagePrefix": "dhbank",

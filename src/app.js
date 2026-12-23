@@ -68,7 +68,8 @@
   const PRIVATE_MINDMAP_TREES = window.PRIVATE_MINDMAP_TREES || { trees: [] };
   const PRIVATE_TIMELINE = window.PRIVATE_DESIGN_TIMELINE || { movements: [] };
   const ART_TIMELINE = D.artTimeline || { movements: [] };
-  const QUESTIONS = D.questions.concat(window.PRIVATE_QUESTIONS || []).map(normalizeQuestion);
+  const questionSource = Array.isArray(window.PRIVATE_QUESTIONS) ? window.PRIVATE_QUESTIONS : D.questions;
+  const QUESTIONS = questionSource.map(normalizeQuestion);
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
 
@@ -159,9 +160,12 @@
         <div class="layout">
           <aside class="sidebar">
             <div class="nav-group">
-              <h3>史论框架</h3>
+              <h3>总览与导图</h3>
               <button class="nav-btn" data-route="home">总览</button>
               <button class="nav-btn" data-route="maps">知识导图</button>
+            </div>
+            <div class="nav-group">
+              <h3>史论框架</h3>
               <button class="nav-btn" data-route="history">世界史坐标</button>
               <button class="nav-btn" data-route="art">艺术史框架</button>
               <button class="nav-btn" data-route="art-timeline">艺术时间线</button>
