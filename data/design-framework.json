@@ -34,6 +34,100 @@
       ]
     }
   ],
+  "panorama": {
+    "world": {
+      "eyebrow": "考研全景图",
+      "title": "世界现代设计史 · 完整知识框架",
+      "subtitle": "五组主线 + 时间轴 + 重点流派深展；章节关键词来自框架数据，人物、作品与评价来自设计时间线。",
+      "mainLine": "工业化矛盾 → 手工艺与新艺术改革 → 现代主义制度和形式 → 战后系统设计与消费主义 → 后现代多元转向 → 可持续、交互与智能设计。",
+      "columns": [
+        {
+          "title": "工业化与早期改革",
+          "subtitle": "工业革命 · 工艺美术运动",
+          "unitIndexes": [0, 1],
+          "tone": "blue"
+        },
+        {
+          "title": "新装饰与现代主义前夜",
+          "subtitle": "新艺术 · 装饰艺术",
+          "unitIndexes": [2, 3],
+          "tone": "purple"
+        },
+        {
+          "title": "现代主义与设计制度化",
+          "subtitle": "现代主义 · 包豪斯 · 美国工业设计",
+          "unitIndexes": [4, 5, 6],
+          "tone": "amber"
+        },
+        {
+          "title": "战后体系与多元转向",
+          "subtitle": "乌尔姆 · 国际主义 · 波普 · 后现代",
+          "unitIndexes": [7, 8],
+          "tone": "cyan"
+        },
+        {
+          "title": "当代设计议题",
+          "subtitle": "绿色 · 非物质 · 交互 · 服务 · 智能",
+          "unitIndexes": [9],
+          "tone": "green"
+        }
+      ],
+      "timelineIds": [
+        "victorian",
+        "crafts",
+        "artnouveau",
+        "bauhaus",
+        "streamline",
+        "swiss",
+        "memphis",
+        "digital"
+      ],
+      "focusIds": [
+        "crafts",
+        "artnouveau",
+        "bauhaus",
+        "streamline",
+        "swiss",
+        "memphis",
+        "decon",
+        "digital"
+      ]
+    },
+    "china": {
+      "eyebrow": "工艺史全景图",
+      "title": "中国设计史 / 工艺美术史 · 框架长图",
+      "subtitle": "按历史时段合并单元，突出材料、器物、制度、纹样、技术与中外交流。",
+      "mainLine": "史前器物意识 → 青铜礼制与手工技艺 → 陶瓷、漆器、丝织和家具高峰 → 近现代工业化与设计教育转型 → 当代品牌、视觉传达与数字设计。",
+      "columns": [
+        {
+          "title": "先秦至秦汉",
+          "subtitle": "礼制 · 工艺制度 · 器物体系",
+          "unitIndexes": [0, 1, 2, 3],
+          "tone": "teal"
+        },
+        {
+          "title": "魏晋至隋唐",
+          "subtitle": "民族交融 · 中外交流 · 器物繁荣",
+          "unitIndexes": [4, 5],
+          "tone": "blue"
+        },
+        {
+          "title": "宋辽金元",
+          "subtitle": "文人审美 · 名窑 · 印刷与多民族工艺",
+          "unitIndexes": [6, 7],
+          "tone": "amber"
+        },
+        {
+          "title": "明清至当代",
+          "subtitle": "家具园林 · 工业化转型 · 数字设计",
+          "unitIndexes": [8, 9, 10],
+          "tone": "green"
+        }
+      ],
+      "timelineIds": [],
+      "focusIds": []
+    }
+  },
   "questionTypes": [
     {
       "id": "choice",

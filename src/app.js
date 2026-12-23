@@ -40,6 +40,7 @@
     periodId: D.worldHistory.periods[0]?.id,
     artPeriodId: D.artHistory.periods[0]?.id,
     subject: D.framework.subjects[0]?.id,
+    frameworkMode: 'panorama',
     atlasScope: 'china',
     atlasId: D.atlas.links[0]?.id,
     atlasLoaded: false,
@@ -441,16 +442,123 @@
       </div>`;
   }
 
-  function frameworkView() {
-    const subject = D.framework.subjects.find(x => x.id === state.subject) || D.framework.subjects[0];
+  function frameworkPanoramaConfig(subject) {
+    const configured = D.framework.panorama?.[subject.id];
+    if (configured?.columns?.length) return configured;
+
+    const chunkSize = subject.id === 'china' ? 3 : 2;
+    const columns = [];
+    for (let i = 0; i < subject.units.length; i += chunkSize) {
+      const unitIndexes = subject.units.slice(i, i + chunkSize).map((_, offset) => i + offset);
+      columns.push({
+        title: `第 ${i + 1}–${Math.min(i + chunkSize, subject.units.length)} 单元`,
+        subtitle: '',
+        unitIndexes,
+        tone: ['blue', 'purple', 'amber', 'cyan', 'green'][columns.length % 5]
+      });
+    }
+    return {
+      eyebrow: '知识框架长图',
+      title: subject.name,
+      subtitle: '',
+      mainLine: '',
+      columns,
+      timelineIds: [],
+      focusIds: []
+    };
+  }
+
+  function frameworkPanoramaView(subject) {
+    const config = frameworkPanoramaConfig(subject);
+    const movementMap = new Map((PRIVATE_TIMELINE.movements || []).map(item => [item.id, item]));
+    const timelineItems = (config.timelineIds || []).map(id => movementMap.get(id)).filter(Boolean);
+    const focusItems = (config.focusIds || []).map(id => movementMap.get(id)).filter(Boolean);
+
+    const renderUnitCard = unit => {
+      const node = frameworkUnitItem(unit);
+      return `
+        <article class="fw-pano-card">
+          <h4>${esc(node.title)}</h4>
+          ${node.detail ? `<p>${esc(node.detail)}</p>` : ''}
+          ${node.children?.length ? `<ul>${node.children.map(child => `<li>${esc(child)}</li>`).join('')}</ul>` : ''}
+        </article>`;
+    };
+
     return `
-      <div class="page-head">
-        <h1>中外设计史框架</h1>
-        <p>按历史线索组织中国工艺美术史与世界现代设计史；设计概论、方法、批评和当代议题已拆到独立的“设计理论”模块。</p>
-      </div>
-      <div class="segmented">
-        ${D.framework.subjects.map(x => `<button class="${x.id === subject.id ? 'active' : ''}" data-subject="${x.id}">${esc(x.name.split(' / ')[0])}</button>`).join('')}
-      </div>
+      <section class="fw-panorama" aria-label="${esc(config.title)}">
+        <header class="fw-pano-head">
+          <div class="fw-pano-eyebrow">${esc(config.eyebrow || '知识框架长图')}</div>
+          <h2>${esc(config.title || subject.name)}</h2>
+          <p>${esc(config.subtitle || '')}</p>
+        </header>
+
+        <div class="fw-pano-root">${esc(subject.name)}</div>
+
+        <div class="fw-pano-columns" style="--columns:${config.columns.length}">
+          ${config.columns.map(column => `
+            <section class="fw-pano-col tone-${esc(column.tone || 'blue')}">
+              <div class="fw-pano-col-head">
+                <h3>${esc(column.title)}</h3>
+                ${column.subtitle ? `<p>${esc(column.subtitle)}</p>` : ''}
+              </div>
+              ${column.unitIndexes.map(index => subject.units[index]).filter(Boolean).map(renderUnitCard).join('')}
+            </section>
+          `).join('')}
+        </div>
+
+        ${timelineItems.length ? `
+          <section class="fw-pano-rail" aria-label="时间轴">
+            ${timelineItems.map(item => `
+              <div class="fw-rail-item">
+                <i style="background:${esc((PRIVATE_TIMELINE.phases || []).find(p => p.id === item.phaseId)?.color || '#8a94a6')}"></i>
+                <b>${esc(item.yearLabel)}</b>
+                <span>${esc(item.name)}</span>
+              </div>
+            `).join('')}
+          </section>` : ''}
+
+        ${focusItems.length ? `
+          <section class="fw-pano-focus">
+            <div class="fw-section-title">重点流派 / 运动深展</div>
+            <div class="fw-focus-grid">
+              ${focusItems.map(item => `
+                <article class="fw-focus-card">
+                  <h4>${esc(item.name)}</h4>
+                  <div class="fw-focus-year">${esc(item.yearLabel)} · ${esc(item.region)}</div>
+                  <p><b>人物：</b>${esc((item.people || []).slice(0, 3).join('；'))}</p>
+                  <p><b>作品/事件：</b>${esc((item.works || []).slice(0, 3).join('；'))}</p>
+                  <p><b>评价：</b>${esc((item.evaluation || []).slice(0, 2).join('；'))}</p>
+                </article>
+              `).join('')}
+            </div>
+          </section>` : ''}
+
+        ${config.mainLine ? `
+          <section class="fw-pano-line">
+            <span>一句话主线</span>
+            <p>${esc(config.mainLine)}</p>
+          </section>` : ''}
+
+        <section class="fw-pano-types">
+          <div class="fw-section-title">题型与答题骨架</div>
+          <div class="fw-type-grid">
+            ${D.framework.questionTypes.map(t => `
+              <article>
+                <h4>${esc(t.name)}</h4>
+                <p>${esc(t.skeleton)}</p>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+
+        <footer class="fw-pano-footer">
+          数据来源：design-framework.json${focusItems.length ? '、design-timeline.json' : ''}；仅作学习整理，节点表述以教材和课程大纲为准。
+        </footer>
+      </section>`;
+  }
+
+  function frameworkListView(subject) {
+    return `
       <section class="card">
         <h2>${esc(subject.name)}</h2>
         <ol class="framework-list">${subject.units.map(unit => {
@@ -471,6 +579,26 @@
           `).join('')}
         </div>
       </section>`;
+  }
+
+  function frameworkView() {
+    const subject = D.framework.subjects.find(x => x.id === state.subject) || D.framework.subjects[0];
+    const isPanorama = state.frameworkMode !== 'list';
+    return `
+      <div class="page-head">
+        <h1>中外设计史框架</h1>
+        <p>按历史线索组织中国工艺美术史与世界现代设计史；设计概论、方法、批评和当代议题已拆到独立的“设计学概论”模块。</p>
+      </div>
+      <div class="fw-toolbar">
+        <div class="segmented">
+          ${D.framework.subjects.map(x => `<button class="${x.id === subject.id ? 'active' : ''}" data-subject="${x.id}">${esc(x.name.split(' / ')[0])}</button>`).join('')}
+        </div>
+        <div class="segmented">
+          <button class="${!isPanorama ? 'active' : ''}" data-framework-mode="list">列表框架</button>
+          <button class="${isPanorama ? 'active' : ''}" data-framework-mode="panorama">全景长图</button>
+        </div>
+      </div>
+      ${isPanorama ? frameworkPanoramaView(subject) : frameworkListView(subject)}`;
   }
 
   function choiceBody(q, r) {
@@ -1601,6 +1729,13 @@
     const backToTopBtn = event.target.closest('#backToTop');
     if (backToTopBtn) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const frameworkModeBtn = event.target.closest('[data-framework-mode]');
+    if (frameworkModeBtn) {
+      state.frameworkMode = frameworkModeBtn.dataset.frameworkMode;
+      render();
       return;
     }
 
