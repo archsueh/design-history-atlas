@@ -239,6 +239,30 @@
       "isbn": "978-7-102-03916-9",
       "note": "从人与自然、道与器、生活需要、功能与装饰及儒墨等美学思想梳理中国工艺观念，可补充《考工记》《天工开物》等文献的思想史解释；2018年第三版 ISBN 为 978-7-102-08175-5。",
       "url": "https://libopac.bift.edu.cn/bookInfo_01h0043460.html"
+    },
+    {
+      "id": "wang-art-introduction-2022",
+      "category": "艺术学概论核心教材",
+      "title": "艺术概论（2022年修订版）",
+      "originalTitle": "",
+      "author": "王宏建主编",
+      "translators": "",
+      "publication": "文化艺术出版社，2022",
+      "isbn": "978-7-5039-4335-5",
+      "note": "主体包括艺术本质论、门类论、发展论、创作论、作品论和接受论，是艺术学理论导图的主要教材骨架；同一 ISBN 对应不同印次/版次说明，引用页码需按实际纸质版核对。",
+      "url": "https://metalib.nefu.edu.cn/mspace/searchDetailLocal/m3dbf0dbdac3ff5940250417a51fe89bd"
+    },
+    {
+      "id": "peng-art-studies-introduction-2024",
+      "category": "艺术学概论核心教材",
+      "title": "艺术学概论（第6版）",
+      "originalTitle": "",
+      "author": "彭吉象",
+      "translators": "",
+      "publication": "北京大学出版社，2024",
+      "isbn": "978-7-301-35112-3",
+      "note": "分艺术总论、艺术种类和艺术系统三编，覆盖艺术本质、起源、功能、文化系统中的艺术、创作、作品、鉴赏及中国传统艺术精神，可与王宏建教材的六论结构互补。",
+      "url": "https://elib.nuist.edu.cn/mspace/searchDetailLocal/m431917d496f5bddaf39319c42ecddf74"
     }
   ],
   "workflow": [

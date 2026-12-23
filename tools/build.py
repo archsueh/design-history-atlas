@@ -28,13 +28,38 @@ def require(condition: bool, message: str) -> None:
         raise SystemExit(f"data validation failed: {message}")
 
 
+def validate_theory(module: dict, expected_id: str, label: str, min_groups: int, min_nodes: int):
+    require(module.get("id") == expected_id, f"{label}.id must be {expected_id}")
+    require(module.get("name"), f"{label}.name is required")
+    groups = module.get("groups", [])
+    require(len(groups) >= min_groups, f"{label} should contain at least {min_groups} groups")
+    group_ids = []
+    source_ids = set()
+    node_count = 0
+    for group in groups:
+        require(group.get("id") and group.get("title"), f"{label} group id/title required")
+        group_ids.append(group["id"])
+        group_source_ids = group.get("sourceIds", [])
+        require(isinstance(group_source_ids, list), f"{label} group {group['id']} sourceIds must be a list")
+        source_ids.update(group_source_ids)
+        nodes = group.get("nodes", [])
+        require(nodes, f"{label} group {group.get('id')} needs nodes")
+        node_count += len(nodes)
+        for node in nodes:
+            require(node.get("title"), f"{label} node in {group.get('id')} missing title")
+    require(len(group_ids) == len(set(group_ids)), f"{label} group ids must be unique")
+    require(node_count >= min_nodes, f"{label} should contain at least {min_nodes} core nodes")
+    return node_count, source_ids
+
+
 def validate(data: dict) -> None:
     meta = data["meta"]
     history = data["worldHistory"]
     art = data["artHistory"]
     art_timeline = data["artTimeline"]
     framework = data["framework"]
-    theory = data["designTheory"]
+    design_theory = data["designTheory"]
+    art_theory = data["artTheory"]
     questions = data["questions"]
     sources = data["sources"]
     atlas = data["atlas"]
@@ -135,26 +160,13 @@ def validate(data: dict) -> None:
     require(len(framework.get("subjects", [])) >= 2, "framework needs China and world history subjects")
     require(len(framework.get("questionTypes", [])) >= 6, "framework needs question types")
 
-    require(theory.get("id") == "design-theory", "designTheory.id must be design-theory")
-    require(theory.get("name"), "designTheory.name is required")
-    theory_groups = theory.get("groups", [])
-    require(len(theory_groups) >= 4, "designTheory should contain four thematic groups")
-    theory_node_count = 0
-    theory_ids = []
-    theory_source_ids = set()
-    for group in theory_groups:
-        require(group.get("id") and group.get("title"), "theory group id/title required")
-        theory_ids.append(group["id"])
-        source_ids = group.get("sourceIds", [])
-        require(isinstance(source_ids, list), f"theory group {group['id']} sourceIds must be a list")
-        theory_source_ids.update(source_ids)
-        nodes = group.get("nodes", [])
-        require(nodes, f"theory group {group.get('id')} needs nodes")
-        theory_node_count += len(nodes)
-        for node in nodes:
-            require(node.get("title"), f"theory node in {group.get('id')} missing title")
-    require(len(theory_ids) == len(set(theory_ids)), "theory group ids must be unique")
-    require(theory_node_count >= 12, "designTheory should contain at least 12 core nodes")
+    design_theory_count, design_theory_sources = validate_theory(
+        design_theory, "design-theory", "designTheory", 4, 12
+    )
+    art_theory_count, art_theory_sources = validate_theory(
+        art_theory, "art-theory", "artTheory", 5, 14
+    )
+    theory_source_ids = design_theory_sources | art_theory_sources
 
     ids = [q.get("id") for q in questions]
     require(all(ids), "every question needs an id")
@@ -213,6 +225,7 @@ def main() -> int:
         "artTimeline": load_json("art-timeline.json"),
         "framework": load_json("design-framework.json"),
         "designTheory": load_json("design-theory.json"),
+        "artTheory": load_json("art-theory.json"),
         "questions": load_json("questions.sample.json"),
         "sources": load_json("sources.json"),
         "atlas": load_json("atlas.json"),
@@ -241,7 +254,8 @@ def main() -> int:
     print(f"periods={len(data['worldHistory']['periods'])} "
           f"artPeriods={len(data['artHistory']['periods'])} "
           f"units={sum(len(s['units']) for s in data['framework']['subjects'])} "
-          f"theoryNodes={sum(len(g.get('nodes', [])) for g in data['designTheory']['groups'])} "
+          f"designTheoryNodes={sum(len(g.get('nodes', [])) for g in data['designTheory']['groups'])} "
+          f"artTheoryNodes={sum(len(g.get('nodes', [])) for g in data['artTheory']['groups'])} "
           f"questions={len(data['questions'])} "
           f"atlasLinks={len(data['atlas']['links'])}+"
           f"{len(data['atlas'].get('worldLinks', []))} "

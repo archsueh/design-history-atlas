@@ -2,7 +2,10 @@
   'use strict';
 
   const D = window.BANK_DATA;
-  const THEORY = D.designTheory || { name: '设计理论', groups: [] };
+  const THEORY_MODULES = {
+    design: D.designTheory || { name: '设计学概论', groups: [] },
+    art: D.artTheory || { name: '艺术学概论', groups: [] }
+  };
   const STORAGE_KEY = `${D.meta.storagePrefix}.progress.v1`;
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, m => ({
@@ -167,6 +170,7 @@
             <div class="nav-group">
               <h3>史论框架</h3>
               <button class="nav-btn" data-route="history">世界史坐标</button>
+              <button class="nav-btn" data-route="art-theory">艺术学概论</button>
               <button class="nav-btn" data-route="art">艺术史框架</button>
               <button class="nav-btn" data-route="art-timeline">艺术时间线</button>
               <button class="nav-btn" data-route="theory">设计学概论</button>
@@ -193,14 +197,17 @@
   function homeView() {
     const periodCount = D.worldHistory.periods.length;
     const historyUnitCount = D.framework.subjects.reduce((sum, x) => sum + x.units.length, 0);
-    const theoryUnitCount = THEORY.groups.reduce((sum, group) => sum + (group.nodes || []).length, 0);
+    const theoryUnitCount = Object.values(THEORY_MODULES).reduce(
+      (sum, module) => sum + module.groups.reduce((groupSum, group) => groupSum + (group.nodes || []).length, 0),
+      0
+    );
     const unitCount = historyUnitCount + theoryUnitCount;
     const questionCount = QUESTIONS.length;
     const doneCount = QUESTIONS.filter(isAnswered).length;
     return `
       <div class="page-head">
-        <h1>从世界史与地图坐标出发，进入艺术史、设计史和题库训练</h1>
-        <p>时间线与地图负责定位，世界史提供语境，艺术史和设计史展开流派、作品与人物，题目用于检验记忆。网站内容按 JSON 数据模块扩展，题库进度只保存在当前浏览器。</p>
+        <h1>从世界史与地图坐标出发，进入艺术学理论、艺术史、设计史和题库训练</h1>
+        <p>时间线与地图负责定位，世界史提供语境，理论模块建立学科框架，艺术史和设计史展开流派、作品与人物，题目用于检验记忆。网站内容按 JSON 数据模块扩展，题库进度只保存在当前浏览器。</p>
       </div>
       <div class="grid cols-4 stat-grid">
         <div class="card stat"><div class="num">${periodCount}</div><div class="lbl">世界史时期</div></div>
@@ -214,6 +221,7 @@
           <p>按古代、中古、近代、两次大战之间和战后六个阶段，查看政治经济脉络如何影响工艺、设计运动和职业设计师的出现。</p>
           <div class="actions">
             <button class="btn dark" data-go="history">世界史坐标</button>
+            <button class="btn" data-go="art-theory">艺术学概论</button>
             <button class="btn" data-go="art">艺术史框架</button>
             <button class="btn" data-go="art-timeline">艺术时间线</button>
             <button class="btn" data-go="theory">设计学概论</button>
@@ -817,14 +825,14 @@
     };
   }
 
-  function theoryMindTree() {
+  function theoryMindTree(module) {
     const works = D.academicSources?.works || [];
     return {
-      root: THEORY.name,
-      summary: THEORY.summary,
+      root: module.name,
+      summary: module.summary,
       sections: [{
         title: '理论专题',
-        groups: (THEORY.groups || []).map(group => ({
+        groups: (module.groups || []).map(group => ({
           title: group.title,
           detail: group.sourceNote || '',
           sourceRefs: (group.sourceIds || [])
@@ -837,13 +845,22 @@
     };
   }
 
-  function theoryView() {
+  function theoryView(kind) {
+    const module = THEORY_MODULES[kind] || THEORY_MODULES.design;
     return `
       <div class="page-head">
-        <h1>${esc(THEORY.name)}</h1>
-        <p>${esc(THEORY.summary)}</p>
+        <h1>${esc(module.name)}</h1>
+        <p>${esc(module.summary)}</p>
       </div>
-      ${renderMindTree(theoryMindTree())}`;
+      ${renderMindTree(theoryMindTree(module))}`;
+  }
+
+  function designTheoryView() {
+    return theoryView('design');
+  }
+
+  function artTheoryView() {
+    return theoryView('art');
   }
 
   function artMindTree() {
@@ -880,11 +897,19 @@
     };
     const theoryFramework = {
       id: 'theory-tree',
-      title: '设计理论结构树',
+      title: '设计学概论结构树',
       sourceTitle: 'design-theory.json',
       medium: '结构化框架',
-      note: '按理论专题组织，与历史时间线并列；文献版本见“资料来源”。',
-      tree: theoryMindTree()
+      note: '按设计理论专题组织，与设计史和时间线并列；文献版本见“资料来源”。',
+      tree: theoryMindTree(THEORY_MODULES.design)
+    };
+    const artTheoryFramework = {
+      id: 'art-theory-tree',
+      title: '艺术学概论结构树',
+      sourceTitle: 'art-theory.json',
+      medium: '结构化框架',
+      note: '按艺术一般原理、门类、发展、创作与接受组织，不并入艺术史时间线。',
+      tree: theoryMindTree(THEORY_MODULES.art)
     };
     const artFramework = {
       id: 'art-history-tree',
@@ -916,7 +941,7 @@
       };
     });
 
-    return [framework, theoryFramework, artFramework, ...registered, ...extraTrees];
+    return [framework, theoryFramework, artTheoryFramework, artFramework, ...registered, ...extraTrees];
   }
 
   function renderMindTree(tree) {
@@ -1438,7 +1463,8 @@
     compare: compareView,
     atlas: atlasView,
     framework: frameworkView,
-    theory: theoryView,
+    theory: designTheoryView,
+    'art-theory': artTheoryView,
     timeline: timelineView,
     maps: mapsView,
     exam: examView,
