@@ -43,6 +43,14 @@ def candidate_pdfs(scan_root: Path, keywords: tuple[str, ...]) -> list[Path]:
     )
 
 
+def stored_output_path(record: dict) -> Path | None:
+    output = record.get("output")
+    if not output:
+        return None
+    path = Path(output)
+    return path if path.is_absolute() else ROOT / path
+
+
 def extract_one(path: Path, out_dir: Path) -> dict:
     stat = path.stat()
     file_hash = sha256_file(path)
@@ -90,7 +98,11 @@ def extract_one(path: Path, out_dir: Path) -> dict:
         "avgCharsPerPage": round(avg_chars, 1),
         "encrypted": encrypted,
         "status": status,
-        "output": str(out_path.relative_to(ROOT)) if error is None else None,
+        "output": (
+            str(out_path.relative_to(ROOT))
+            if error is None and out_path.is_relative_to(ROOT)
+            else str(out_path)
+        ) if error is None else None,
         "error": error,
         "extractedAt": datetime.now(timezone.utc).isoformat(),
     }
@@ -127,17 +139,39 @@ def main() -> int:
         if record["sha256"] in seen_hashes:
             record["status"] = "duplicate"
             record["duplicateOf"] = seen_hashes[record["sha256"]]
-            if record.get("output"):
-                Path(record["output"]).unlink(missing_ok=True)
+            duplicate_output = stored_output_path(record)
+            if duplicate_output:
+                duplicate_output.unlink(missing_ok=True)
         else:
             seen_hashes[record["sha256"]] = record["id"]
         records.append(record)
         print(f"{record['status']:9s} {record['pages']:>4}p {record['sourceName']}")
 
+    existing_documents: list[dict] = []
+    if args.manifest.exists():
+        try:
+            existing_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+            existing_documents = existing_manifest.get("documents", [])
+        except (json.JSONDecodeError, OSError) as exc:
+            raise SystemExit(f"cannot merge existing manifest {args.manifest}: {exc}") from exc
+
+    documents_by_sha: dict[str, dict] = {}
+    for old_record in existing_documents:
+        sha = old_record.get("sha256")
+        if sha:
+            documents_by_sha[sha] = old_record
+
+    # Duplicate runs for the same content update the canonical record; in-run
+    # duplicate files only remove their own newly generated text and do not
+    # replace the first retained source record.
+    for record in records:
+        if record.get("status") != "duplicate":
+            documents_by_sha[record["sha256"]] = record
+
     manifest = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "note": "Private extraction only. Do not commit source PDFs, extracted text, or commercial question-bank content.",
-        "documents": records,
+        "documents": list(documents_by_sha.values()),
     }
     args.manifest.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nmanifest: {args.manifest}")

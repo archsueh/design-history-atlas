@@ -139,6 +139,10 @@ def validate(data: dict) -> None:
         require(isinstance(item["startYear"], int), f"{item['id']} startYear must be integer")
         require(isinstance(item["endYear"], int), f"{item['id']} endYear must be integer")
         require(item["startYear"] <= item["endYear"], f"{item['id']} startYear must be <= endYear")
+        require(
+            item["startYear"] >= domain["startYear"] and item["endYear"] <= domain["endYear"],
+            f"{item['id']} year range must stay within artTimeline.domain"
+        )
         require(item["periodId"] in art_ids, f"{item['id']} periodId must match artHistory")
         require(item["phaseId"] in phases, f"{item['id']} phaseId must match timeline phases")
         require(item["region"] in {"china", "world"}, f"{item['id']} region must be china/world")

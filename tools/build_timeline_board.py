@@ -42,7 +42,7 @@ def render_lane(lane: dict) -> str:
     </article>"""
 
 
-def render_period(period: dict, index: int, total: int) -> str:
+def render_period(period: dict, index: int, total: int, source_title: str) -> str:
     events = period.get("events", [])
     lanes = period.get("lanes", [])
     design_items = "".join(f"<li>{esc(x)}</li>" for x in period.get("designContext", []))
@@ -89,7 +89,7 @@ def render_period(period: dict, index: int, total: int) -> str:
     </div>
 
     <footer class="page-foot">
-      <span>资料结构：本地《世界史时间轴.pdf》六页内容整理；年代保留“约”“世纪”等原始口径。</span>
+      <span>资料结构：{source_title}；年代保留“约”“世纪”等原始口径。</span>
       <span>{index + 1} / {total}</span>
     </footer>
   </section>"""
@@ -97,8 +97,8 @@ def render_period(period: dict, index: int, total: int) -> str:
 
 def build(data: dict) -> str:
     periods = data.get("periods", [])
-    pages = "".join(render_period(p, i, len(periods)) for i, p in enumerate(periods))
     source_title = esc(data.get("source", {}).get("title", "世界史时间轴"))
+    pages = "".join(render_period(p, i, len(periods), source_title) for i, p in enumerate(periods))
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>

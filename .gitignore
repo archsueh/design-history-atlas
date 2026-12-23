@@ -4,3 +4,4 @@ __pycache__/
 private-data/*
 !private-data/.gitkeep
 node_modules/
+dist/*.pdf

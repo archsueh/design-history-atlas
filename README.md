@@ -80,6 +80,7 @@ tools/
   build_timeline_board.py   # 可选：世界史时间轴展板/PDF 生成器
 dist/
   index.html                # 公开单文件构建，不含私有题库
+  world-timeline.html       # 世界史时间轴展板构建产物
 private-data/               # OCR、解析 JSONL、结构化导图/时间线、旧 HTML 归档、私有 HTML；禁止提交/公开发布
 ```
 
@@ -95,11 +96,22 @@ python3 tools/import_legacy_timeline.py
 # 从 private-data/*.jsonl、mindmap-trees/*.json 和 design-timeline.json 重建私有题库版
 python3 tools/build_private_preview.py
 
+# 文本型 PDF 抽取与题库解析（输出均位于 private-data/）
+python3 tools/extract_pdf_text.py /path/to/exam.pdf
+python3 tools/parse_shengcai_bank.py <world-extracted.txt...> --subject world
+python3 tools/parse_shengcai_bank.py <china-extracted.txt...> --subject china
+# 仅当 extracted/ 内全部文本属于同一科目时，才可使用 --all-extracted
+
+# 重建世界史时间轴展板
+python3 tools/build_timeline_board.py
+
 # 浏览器语法、控制台和交互自检（使用本机 html skill）
 python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 ```
 
 直接用浏览器打开 `dist/index.html` 即可。学习进度保存在浏览器 `localStorage`，键前缀为 `dhbank`。
+
+可选工具依赖：PDF 文本抽取和页面渲染需要 `PyMuPDF`（`pip install pymupdf`）；扫描页 OCR 另需本机可用的 `mediakit-cli`。核心网站构建只使用 Python 标准库。
 
 ## 扩充内容
 
@@ -158,6 +170,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 
 ## 版本记录
 
+- `0.9.5`：收口外部 review 发现的前后端与构建工具问题：公开全景副标题按时间线数据可用性生成，自测卡片可切回试卷模式；抽取 manifest 按哈希合并、题库解析按科目区分默认输出，私有构建增加空题库和 dist 输出保护；同步时间轴展板、艺术时间线边界校验和 README 工具说明。
 - `0.9.4`：修正公开构建试卷页仍显示“私有解析版 / PRIVATE STUDY COPY”的文案，公开版改为示例试卷标识；补充试卷与资料来源页面截图。
 - `0.9.3`：将补充讲义中的设计需求层次、设计范畴、工业设计定义、现代设计教育方法、设计哲学及设计/美术/工程边界合并进既有设计学概论节点，不新增重复条目。
 - `0.9.2`：依据《世界现代设计史》补充笔记，在外国设计史最前面新增“工业革命前的欧洲设计与新古典运动”单元，覆盖陶瓷印刷、新古典家具建筑、民间产品和托内特弯木家具，并同步全景阶段索引。

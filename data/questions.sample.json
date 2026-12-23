@@ -4,7 +4,6 @@
     "type": "choice",
     "subject": "world",
     "periodId": "late-modern",
-    "chapterId": "arts-and-crafts",
     "question": "艺术与手工艺运动的理论指导者通常被认为是？",
     "options": ["约翰·拉斯金", "勒·柯布西耶", "雷蒙德·罗维", "迪特·拉姆斯"],
     "answerIndex": 0,
@@ -16,7 +15,6 @@
     "type": "term",
     "subject": "world",
     "periodId": "interwar",
-    "chapterId": "bauhaus",
     "question": "包豪斯",
     "answer": {
       "summary": "1919年在德国魏玛成立的现代设计学校，是现代主义设计教育和实践的重要中心。",
@@ -35,7 +33,6 @@
     "type": "short",
     "subject": "china",
     "periodId": "ancient",
-    "chapterId": "song-ceramics",
     "question": "简述宋代陶瓷的主要艺术成就。",
     "answer": {
       "summary": "宋代陶瓷在釉色、器型、窑口体系和审美趣味上都达到很高水平。",

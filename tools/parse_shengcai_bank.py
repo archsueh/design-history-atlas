@@ -17,7 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_EXTRACTED = ROOT / "private-data" / "extracted"
 DEFAULT_MANIFEST = ROOT / "private-data" / "extraction-manifest.json"
-DEFAULT_OUT = ROOT / "private-data" / "parsed-questions.jsonl"
+DEFAULT_OUTPUTS = {
+    "world": ROOT / "private-data" / "parsed-questions.jsonl",
+    "china": ROOT / "private-data" / "parsed-china-questions.jsonl",
+    "theory": ROOT / "private-data" / "parsed-theory-questions.jsonl",
+}
 
 PART_RE = re.compile(r"^第[0-9一二三四五六七八九十]+部分\s*(.*)$")
 CHAPTER_RE = re.compile(r"^第\s*(\d+)\s*章\s*(.*)$")
@@ -248,8 +252,9 @@ def main() -> int:
     parser.add_argument("inputs", nargs="*", type=Path)
     parser.add_argument("--all-extracted", action="store_true")
     parser.add_argument("--subject", choices=["world", "china", "theory"], default="world")
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--out", type=Path, help="输出 JSONL；默认按 subject 区分，避免覆盖其他科目")
     args = parser.parse_args()
+    output_path = args.out or DEFAULT_OUTPUTS[args.subject]
 
     inputs = list(args.inputs)
     if args.all_extracted:
@@ -273,12 +278,12 @@ def main() -> int:
         summary[path.name] = {"total": len(records), "types": by_type}
         print(f"{len(records):4d}  {path.name}  {by_type}")
 
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    with args.out.open("w", encoding="utf-8") as f:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8") as f:
         for record in all_records:
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
-    print(f"\nwrote {len(all_records)} records -> {args.out}")
+    print(f"\nwrote {len(all_records)} records -> {output_path}")
     return 0
 
 

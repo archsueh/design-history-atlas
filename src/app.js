@@ -475,6 +475,9 @@
     const movementMap = new Map((PRIVATE_TIMELINE.movements || []).map(item => [item.id, item]));
     const timelineItems = (config.timelineIds || []).map(id => movementMap.get(id)).filter(Boolean);
     const focusItems = (config.focusIds || []).map(id => movementMap.get(id)).filter(Boolean);
+    const panoramaSubtitle = timelineItems.length || focusItems.length
+      ? `${config.subtitle || ''} 时间轴、人物作品与重点流派深展来自已注入的结构化时间线。`.trim()
+      : (config.baseSubtitle || config.subtitle || '');
 
     let unitOrder = 0;
     const renderUnitCard = (unit, order) => {
@@ -495,7 +498,7 @@
         <header class="fw-pano-head">
           <div class="fw-pano-eyebrow">${esc(config.eyebrow || '知识框架长图')}</div>
           <h2>${esc(config.title || subject.name)}</h2>
-          <p>${esc(config.subtitle || '')}</p>
+          <p>${esc(panoramaSubtitle)}</p>
         </header>
 
         <div class="fw-pano-root">${esc(subject.name)}</div>
@@ -677,6 +680,9 @@
         <h1>题库自测</h1>
         <p>共 ${QUESTIONS.length} 题；其中私有解析资料仅在本机预览文件中注入，学习进度保存在当前浏览器。扫描件和自动解析题目标记为“待校对”。</p>
       </div>
+      <div class="exam-toolbar no-print">
+        ${examModeSwitch()}
+      </div>
       <div class="segmented exam-filters">
         ${filterTypes.map(id => `
           <button class="${state.examType === id ? 'active' : ''}" data-qtype="${esc(id)}">
@@ -818,6 +824,14 @@
       </article>`;
   }
 
+  function examModeSwitch() {
+    return `
+      <div class="segmented">
+        <button class="${state.examMode === 'paper' ? 'active' : ''}" data-exam-mode="paper">试卷模式</button>
+        <button class="${state.examMode === 'practice' ? 'active' : ''}" data-exam-mode="practice">自测卡片</button>
+      </div>`;
+  }
+
   function paperExamView(visibleQuestions, counts, filterTypes) {
     const sections = examSections(visibleQuestions);
     const scopeName = state.examType === 'all'
@@ -830,10 +844,7 @@
         <p>按真实试题纸的连续题号、题型分区和选项排版组织；答案默认隐藏，可逐题展开或切换为答案卷。</p>
       </div>
       <div class="exam-toolbar no-print">
-        <div class="segmented">
-          <button class="${state.examMode === 'paper' ? 'active' : ''}" data-exam-mode="paper">试卷模式</button>
-          <button class="${state.examMode === 'practice' ? 'active' : ''}" data-exam-mode="practice">自测卡片</button>
-        </div>
+        ${examModeSwitch()}
         <div class="segmented">
           <button class="${answerMode ? 'active' : ''}" data-exam-answers="show">答案卷</button>
           <button class="${!answerMode ? 'active' : ''}" data-exam-answers="hide">试题卷</button>

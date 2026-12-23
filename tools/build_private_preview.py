@@ -348,10 +348,22 @@ def main() -> int:
     missing = [str(p) for p in inputs if not p.exists()]
     if missing:
         raise SystemExit(f"missing parsed questions: {missing}")
+    if not inputs:
+        raise SystemExit("no question JSONL inputs found; pass --input or add private-data/parsed-*.jsonl")
     if not args.dist.exists():
         raise SystemExit(f"missing built html: {args.dist}; run tools/build.py first")
 
+    dist_dir = (ROOT / "dist").resolve()
+    out_resolved = args.out.resolve()
+    try:
+        out_resolved.relative_to(dist_dir)
+        raise SystemExit(f"private preview must not be written into dist/: {args.out}")
+    except ValueError:
+        pass
+
     questions, raw_count = load_and_dedupe(inputs)
+    if not questions:
+        raise SystemExit("question loading produced 0 records; refusing to generate an empty private preview")
     mindmap_trees = load_private_mindmap_trees()
     timeline = load_private_timeline()
     html = inject(
