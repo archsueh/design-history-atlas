@@ -142,7 +142,8 @@ def build(data: dict) -> str:
     }}
     .page {{
       position: relative;
-      width: 1600px; height: 900px;
+      width: min(1600px, calc(100vw - 48px));
+      height: 900px;
       margin: 24px auto;
       padding: 32px 44px 30px;
       overflow: hidden;
@@ -263,6 +264,10 @@ def build(data: dict) -> str:
       position: absolute; left: 44px; right: 44px; bottom: 12px;
       display: flex; justify-content: space-between; gap: 24px;
       color: var(--muted); font-size: 10.5px; line-height: 1.35;
+    }}
+    @media screen and (max-width: 1100px) {{
+      html, body {{ overflow-x: auto; }}
+      .page {{ width: 1200px; min-width: 1200px; }}
     }}
     @media print {{
       html, body {{ background: #fff; }}

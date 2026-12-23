@@ -41,7 +41,8 @@
     }
     .page {
       position: relative;
-      width: 1600px; height: 900px;
+      width: min(1600px, calc(100vw - 48px));
+      height: 900px;
       margin: 24px auto;
       padding: 32px 44px 30px;
       overflow: hidden;
@@ -162,6 +163,10 @@
       position: absolute; left: 44px; right: 44px; bottom: 12px;
       display: flex; justify-content: space-between; gap: 24px;
       color: var(--muted); font-size: 10.5px; line-height: 1.35;
+    }
+    @media screen and (max-width: 1100px) {
+      html, body { overflow-x: auto; }
+      .page { width: 1200px; min-width: 1200px; }
     }
     @media print {
       html, body { background: #fff; }
@@ -385,7 +390,7 @@
     </footer>
   </section>
   <section class="page" id="period-early-modern" aria-labelledby="title-early-modern">
-    <p class="sr-only">近代前期，16—18世纪。主线事件 9 项；语境分栏：经济与扩张、政治与制度、思想与科技；并列出与设计史的连接。</p>
+    <p class="sr-only">近代前期，16—18世纪。主线事件 9 项；语境分栏：经济与扩张、政治与制度、思想与科技、中国脉络；并列出与设计史的连接。</p>
     <header class="page-head">
       <div class="title-block">
         <div class="eyebrow">WORLD HISTORY × DESIGN CONTEXT · 03/06</div>
@@ -485,6 +490,10 @@
       <h3>思想与科技</h3>
       <ul><li>文艺复兴</li><li>启蒙运动</li><li>近代科学兴起</li><li>牛顿经典力学体系</li></ul>
     </article>
+    <article class="lane">
+      <h3>中国脉络</h3>
+      <ul><li>明清易代与统一多民族国家巩固</li><li>康乾时期人口增长和商品经济发展</li><li>江南市镇、商帮与海外贸易</li><li>传教士来华与西学东渐</li><li>清代广州一口通商和十三行贸易</li></ul>
+    </article>
       <article class="lane design-lane">
         <h3>设计史连接</h3>
         <ul><li>印刷术和出版业使书籍、海报、插图、商标和公共信息设计快速发展。</li><li>殖民贸易带来新原料、新纹样和新消费群体，也形成欧洲中心的现代设计叙事。</li><li>资产阶级和城市消费扩大，家具、陶瓷、服饰、建筑装饰从宫廷趣味转向更广泛市场。</li><li>机械化生产与传统手工艺的冲突，直接构成工艺美术运动和现代设计改革的历史背景。</li></ul>
@@ -497,7 +506,7 @@
     </footer>
   </section>
   <section class="page" id="period-late-modern" aria-labelledby="title-late-modern">
-    <p class="sr-only">近代后期，19世纪—20世纪初。主线事件 9 项；语境分栏：革命与战争、制度与思潮、经济与技术；并列出与设计史的连接。</p>
+    <p class="sr-only">近代后期，19世纪—20世纪初。主线事件 9 项；语境分栏：革命与战争、制度与思潮、经济与技术、中国脉络；并列出与设计史的连接。</p>
     <header class="page-head">
       <div class="title-block">
         <div class="eyebrow">WORLD HISTORY × DESIGN CONTEXT · 04/06</div>
@@ -597,6 +606,10 @@
       <h3>经济与技术</h3>
       <ul><li>第一次工业革命与蒸汽时代</li><li>第二次工业革命与电气时代</li><li>自由资本主义到垄断资本主义</li><li>资本输出和世界市场最终形成</li></ul>
     </article>
+    <article class="lane">
+      <h3>中国脉络</h3>
+      <ul><li>两次鸦片战争与太平天国运动</li><li>洋务运动和近代工业、新式教育兴起</li><li>甲午战争、戊戌变法与清末新政</li><li>辛亥革命结束君主专制</li><li>民族工业和近代城市消费文化发展</li></ul>
+    </article>
       <article class="lane design-lane">
         <h3>设计史连接</h3>
         <ul><li>1851年水晶宫博览会集中暴露机器产品审美和质量问题，成为现代设计改革的重要节点。</li><li>工艺美术运动、新艺术运动、装饰艺术运动和现代主义相继回应工业化、城市化和新材料。</li><li>设计师从工匠、艺术家和建筑师中逐渐分化，企业识别、广告、产品和环境设计开始职业化。</li><li>标准化、批量生产、铁路与城市系统推动字体、标识、包装和公共视觉系统发展。</li></ul>
@@ -609,12 +622,12 @@
     </footer>
   </section>
   <section class="page" id="period-interwar" aria-labelledby="title-interwar">
-    <p class="sr-only">两次世界大战之间，1914—1945年。主线事件 7 项；语境分栏：战争与革命、经济与秩序、法西斯与反法西斯；并列出与设计史的连接。</p>
+    <p class="sr-only">两次世界大战与战间期，1914—1945年。主线事件 7 项；语境分栏：战争与革命、经济与秩序、法西斯与反法西斯、中国脉络；并列出与设计史的连接。</p>
     <header class="page-head">
       <div class="title-block">
         <div class="eyebrow">WORLD HISTORY × DESIGN CONTEXT · 05/06</div>
         <div class="title-row">
-          <h1 id="title-interwar">两次世界大战之间</h1>
+          <h1 id="title-interwar">两次世界大战与战间期</h1>
           <span class="range">1914—1945年</span>
         </div>
       </div>
@@ -626,7 +639,7 @@
         <h2>主线节点</h2>
         <span>上下交错仅用于避让；节点按历史叙事顺序排列，不代表等比例时间长度</span>
       </div>
-      <ol class="timeline" style="--nodes:7" aria-label="两次世界大战之间主线事件">
+      <ol class="timeline" style="--nodes:7" aria-label="两次世界大战与战间期主线事件">
         <span class="axis" aria-hidden="true"></span>
         
     <li class="node above">
@@ -695,6 +708,10 @@
       <h3>法西斯与反法西斯</h3>
       <ul><li>德国法西斯统治</li><li>日本军部法西斯化</li><li>局部反法西斯战争</li><li>世界反法西斯同盟建立</li></ul>
     </article>
+    <article class="lane">
+      <h3>中国脉络</h3>
+      <ul><li>新文化运动与五四运动</li><li>中国共产党成立和国民革命</li><li>土地革命、长征与抗日救亡</li><li>全民族抗日战争</li><li>解放战争与新中国成立前夕</li></ul>
+    </article>
       <article class="lane design-lane">
         <h3>设计史连接</h3>
         <ul><li>包豪斯、风格派、构成主义和现代建筑运动共同奠定现代主义设计语言。</li><li>装饰艺术运动连接传统装饰、现代材料和都市消费，流线型设计体现美国商业设计兴起。</li><li>战争、经济危机和新政使设计与社会需求、就业、宣传和公共工程发生更紧密联系。</li><li>欧洲设计师流亡推动现代主义教育和设计方法向美国及全球扩散。</li></ul>
@@ -707,7 +724,7 @@
     </footer>
   </section>
   <section class="page" id="period-postwar" aria-labelledby="title-postwar">
-    <p class="sr-only">二战后的世界，1945年至今。主线事件 9 项；语境分栏：国际秩序、经济与社会、技术与文化；并列出与设计史的连接。</p>
+    <p class="sr-only">二战后的世界，1945年至今。主线事件 9 项；语境分栏：国际秩序、经济与社会、技术与文化、中国脉络；并列出与设计史的连接。</p>
     <header class="page-head">
       <div class="title-block">
         <div class="eyebrow">WORLD HISTORY × DESIGN CONTEXT · 06/06</div>
@@ -806,6 +823,10 @@
     <article class="lane">
       <h3>技术与文化</h3>
       <ul><li>日本和欧洲经济崛起</li><li>亚洲四小龙</li><li>计算机与互联网</li><li>政治多极化和文化多元</li></ul>
+    </article>
+    <article class="lane">
+      <h3>中国脉络</h3>
+      <ul><li>新中国成立和社会主义建设</li><li>改革开放与社会主义市场经济发展</li><li>香港、澳门回归</li><li>加入世界贸易组织</li><li>互联网、制造业升级与城市化加速</li></ul>
     </article>
       <article class="lane design-lane">
         <h3>设计史连接</h3>

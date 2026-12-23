@@ -250,7 +250,7 @@
     return `
       <div class="page-head">
         <h1>世界史坐标</h1>
-        <p>来源为本地《世界史时间轴.pdf》的六页结构整理；这里不把历史事件年表等同于设计史考点，而是补充设计现象背后的社会、技术和经济语境。</p>
+        <p>来源底本：${esc(D.worldHistory.source.title)}；原始 PDF 不进入公开仓库。这里不把历史事件年表等同于设计史考点，而是补充设计现象背后的社会、技术和经济语境。</p>
       </div>
       <div class="split">
         <section class="card list">
@@ -398,7 +398,7 @@
       : '把中国设计史时期定位到江山时序的疆域、城市、事件和人物路线。地图由上游站点渲染，当前仓库只维护设计史专题与地图参数的映射。';
     return `
       <div class="page-head">
-        <h1>历史地图</h1>
+        <h1>专题历史地图</h1>
         <p>${intro}</p>
       </div>
       <div class="segmented" role="tablist" aria-label="地图范围">
@@ -840,14 +840,14 @@
     const answerMode = state.examAnswers;
     return `
       <div class="page-head exam-page-head">
-        <h1>题库试卷版</h1>
-        <p>按真实试题纸的连续题号、题型分区和选项排版组织；答案默认隐藏，可逐题展开或切换为答案卷。</p>
+        <h1>题库自测</h1>
+        <p>试卷模式：按连续题号、题型分区和选项排版组织；答案默认隐藏，可逐题展开或切换为答案卷。</p>
       </div>
       <div class="exam-toolbar no-print">
         ${examModeSwitch()}
         <div class="segmented">
-          <button class="${answerMode ? 'active' : ''}" data-exam-answers="show">答案卷</button>
           <button class="${!answerMode ? 'active' : ''}" data-exam-answers="hide">试题卷</button>
+          <button class="${answerMode ? 'active' : ''}" data-exam-answers="show">答案卷</button>
         </div>
         <button class="btn" data-print>打印 / 导出 PDF</button>
       </div>
@@ -889,7 +889,7 @@
             ${section.questions.map((q, i) => paperQuestion(q, i + 1, answerMode)).join('')}
           </section>
         `).join('')}
-        <footer class="paper-footer">${IS_PRIVATE_BUILD ? '设计史论与设计坐标总库 · 私有解析版 · 原始资料版权归原作者及出版机构所有' : '设计史论与设计坐标总库 · 公开示例版 · 完整题库与解析不包含在公开构建中'}</footer>
+        <footer class="paper-footer">${IS_PRIVATE_BUILD ? '史论与设计坐标总库 · 私有解析版 · 原始资料版权归原作者及出版机构所有' : '史论与设计坐标总库 · 公开示例版 · 完整题库与解析不包含在公开构建中'}</footer>
       </section>`;
   }
 
@@ -1007,7 +1007,7 @@
         <h1>${esc(module.name)}</h1>
         <p>${esc(module.summary)}</p>
       </div>
-      ${renderMindTree(theoryMindTree(module))}`;
+      ${renderMindTree(theoryMindTree(module), { compact: true })}`;
   }
 
   function designTheoryView() {
@@ -1099,13 +1099,13 @@
     return [framework, theoryFramework, artTheoryFramework, artFramework, ...registered, ...extraTrees];
   }
 
-  function renderMindTree(tree) {
+  function renderMindTree(tree, options = {}) {
     if (!tree) return '';
     const sections = tree.sections || [{ groups: tree.groups || [] }];
     return `
-      <div class="mind-canvas">
-        <div class="mind-root">${esc(tree.root || '知识导图')}</div>
-        ${tree.summary ? `<p class="mind-summary">${esc(tree.summary)}</p>` : ''}
+      <div class="mind-canvas${options.compact ? ' compact' : ''}">
+        ${options.compact ? '' : `<div class="mind-root">${esc(tree.root || '知识导图')}</div>`}
+        ${!options.compact && tree.summary ? `<p class="mind-summary">${esc(tree.summary)}</p>` : ''}
         ${sections.map(section => `
           <section class="mind-section">
             ${section.title ? `<h2 class="mind-section-title">${esc(section.title)}</h2>` : ''}
@@ -1516,7 +1516,7 @@
           </div>
           <div class="map-count">${treeCount} 个分支卡片</div>
         </section>
-        ${renderMindTree(active.tree)}
+        ${renderMindTree(active.tree, { compact: true })}
       ` : '<div class="notice">暂无可直接展示的结构化导图。</div>'}
 
       ${mindmapPriorityView()}`;
@@ -1633,9 +1633,15 @@
   }
 
   function updateChrome() {
-    document.querySelectorAll('[data-route]').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.route === state.route);
+    let activeNav = null;
+    document.querySelectorAll('.sidebar [data-route]').forEach(btn => {
+      const active = btn.dataset.route === state.route;
+      btn.classList.toggle('active', active);
+      if (active) activeNav = btn;
     });
+    if (activeNav && window.matchMedia('(max-width: 920px)').matches) {
+      activeNav.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
     const done = QUESTIONS.filter(isAnswered).length;
     $('#topStat').textContent = `学习记录 ${done}/${QUESTIONS.length}`;
     updateBackToTop();

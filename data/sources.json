@@ -8,7 +8,7 @@
       "note": "6 页时间轴内容整理；具体年代和事件因果在正式背诵前仍需对照教材或权威年表。"
     },
     {
-      "id": "yunyi-exam-materials",
+      "id": "private-exam-materials",
       "title": "考研资料文本与 OCR 解析集合",
       "kind": "私有解析数据",
       "locator": "原始 PDF、OCR 页图、抽取文本、manifest 和 JSONL 均位于 private-data/，不提交公开仓库。",

@@ -12,7 +12,7 @@
     { "id": "medieval", "label": "中古" },
     { "id": "early-modern", "label": "近代前期" },
     { "id": "late-modern", "label": "近代后期" },
-    { "id": "interwar", "label": "两次大战之间" },
+    { "id": "interwar", "label": "两次大战与战间" },
     { "id": "postwar", "label": "二战后至今" }
   ],
   "regions": [
@@ -198,7 +198,7 @@
       "periodId": "medieval",
       "phaseId": "medieval",
       "people": ["荆浩、关仝、董源、巨然", "宋徽宗", "张择端", "苏轼", "米芾"],
-      "works": ["《千里江山图》", "《清明上河图》", "《溪山行旅图》", "《富春山居图》前序传统"],
+      "works": ["《千里江山图》", "《清明上河图》", "《溪山行旅图》", "《万壑松风图》"],
       "evaluation": ["山水画成为独立大科，形成北方雄浑与江南平淡等地域传统", "画院写实、文人写意和城市风俗画并行，诗书画结合趋势增强"]
     },
     {
@@ -240,8 +240,8 @@
       "periodId": "medieval",
       "phaseId": "medieval",
       "people": ["教堂建筑师", "石雕与彩色玻璃工匠", "手抄本画师"],
-      "works": ["沙特尔大教堂", "巴黎圣母院", "《凯尔经》"],
-      "evaluation": ["教堂雕刻、彩色玻璃和手抄本承担圣经教育功能", "哥特式尖拱、飞扶壁和高窗改变建筑空间与光线体验"]
+      "works": ["沙特尔大教堂", "巴黎圣母院", "《贝叶挂毯》"],
+      "evaluation": ["教堂雕刻、彩色玻璃和手抄本承担圣经教育功能", "罗马式厚重墙体与哥特式尖拱、飞扶壁、高窗先后改变宗教建筑空间和光线体验"]
     },
     {
       "id": "china-yuan",
@@ -251,8 +251,8 @@
       "endYear": 1368,
       "yearLabel": "1271–1368",
       "region": "china",
-      "periodId": "early-modern",
-      "phaseId": "early-modern",
+      "periodId": "medieval",
+      "phaseId": "medieval",
       "people": ["赵孟頫", "黄公望", "倪瓒", "王蒙", "吴镇"],
       "works": ["《富春山居图》", "《鹊华秋色图》", "元青花"],
       "evaluation": ["文人画占据主流，强调古意、士气、书法用笔和主观心境", "山水、竹石、梅兰题材与题跋、印章形成综合画面形式"]
@@ -260,10 +260,10 @@
     {
       "id": "china-ming-qing",
       "name": "明清画派与商业美术",
-      "fullTitle": "明吴门、清初正统与个性派、扬州八怪（15—18世纪）",
-      "startYear": 1450,
+      "fullTitle": "明代吴门、清初正统与个性派、扬州八怪（14—18世纪）",
+      "startYear": 1368,
       "endYear": 1800,
-      "yearLabel": "约1450–1800",
+      "yearLabel": "1368–1800",
       "region": "china",
       "periodId": "early-modern",
       "phaseId": "early-modern",
@@ -288,16 +288,30 @@
     {
       "id": "world-baroque-rococo",
       "name": "巴洛克与洛可可",
-      "fullTitle": "巴洛克、洛可可与新古典主义（约1600—1850）",
+      "fullTitle": "巴洛克与洛可可（约1600—1780）",
       "startYear": 1600,
-      "endYear": 1850,
-      "yearLabel": "约1600–1850",
+      "endYear": 1780,
+      "yearLabel": "约1600–1780",
       "region": "world",
       "periodId": "early-modern",
       "phaseId": "early-modern",
-      "people": ["卡拉瓦乔", "贝尼尼", "伦勃朗", "华托", "大卫"],
-      "works": ["圣彼得大教堂广场", "《夜巡》", "凡尔赛宫", "《荷拉斯兄弟之誓》"],
-      "evaluation": ["巴洛克以动势、明暗和剧场感服务宗教与王权；洛可可转向轻巧亲密的贵族趣味", "新古典主义以理性、古典题材和清晰形式回应革命与启蒙语境"]
+      "people": ["卡拉瓦乔", "贝尼尼", "伦勃朗", "华托"],
+      "works": ["圣彼得大教堂广场", "《夜巡》", "凡尔赛宫"],
+      "evaluation": ["巴洛克以动势、明暗和剧场感服务宗教与王权", "洛可可转向轻巧亲密的贵族趣味，主要流行于 18 世纪法国宫廷与贵族沙龙"]
+    },
+    {
+      "id": "world-neoclassicism",
+      "name": "新古典主义",
+      "fullTitle": "新古典主义美术（约1750—1830）",
+      "startYear": 1750,
+      "endYear": 1830,
+      "yearLabel": "约1750–1830",
+      "region": "world",
+      "periodId": "late-modern",
+      "phaseId": "late-modern",
+      "people": ["大卫", "安格尔", "卡诺瓦"],
+      "works": ["《荷拉斯兄弟之誓》", "《马拉之死》", "《泉》"],
+      "evaluation": ["以古典题材、严谨素描和清晰秩序回应启蒙理性与革命语境", "与巴洛克动势、洛可可纤巧形成对照，并影响学院派历史画和公共纪念艺术"]
     },
     {
       "id": "china-haipai-lingnan",
@@ -329,7 +343,7 @@
     },
     {
       "id": "world-romantic-realism",
-      "name": "浪漫主义与现实主义",
+      "name": "浪漫主义、现实主义与印象派",
       "fullTitle": "浪漫主义、现实主义与印象派（约1780—1890）",
       "startYear": 1780,
       "endYear": 1890,
@@ -352,7 +366,7 @@
       "periodId": "late-modern",
       "phaseId": "late-modern",
       "people": ["塞尚", "凡·高", "高更", "穆夏", "克里姆特"],
-      "works": ["《星月夜》", "《亚维农少女》前夜", "新艺术海报与建筑装饰"],
+      "works": ["《星月夜》", "《圣维克多山》", "新艺术海报与建筑装饰"],
       "evaluation": ["形体结构、主观色彩、原始性和装饰性被进一步解放", "绘画、海报、工艺和建筑共享世纪末形式实验，连接现代设计史"]
     },
     {

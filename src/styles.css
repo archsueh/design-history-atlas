@@ -178,7 +178,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   padding-bottom:12px;
   border-bottom:1px solid var(--line);
 }
-.card h3{font-size:15px;font-weight:700;margin:16px 0 8px}
+.card h3{font-size:15px;font-weight:700;margin:16px 0 8px;text-wrap:balance}
 .card p{color:var(--muted);margin:8px 0}
 .card ul{color:#28313d}
 
@@ -735,6 +735,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   line-height:1.75;
 }
 .mind-section{margin-top:26px}
+.mind-canvas.compact .mind-section:first-child{margin-top:0}
 .mind-section-title{
   margin:0 0 12px;
   padding-bottom:7px;
@@ -1029,7 +1030,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   .nav-btn.active{border-left:0;border-bottom-color:var(--accent)}
   .main{padding:24px 16px 48px}
   .cols-2,.cols-3,.cols-4,.split,.compare-hints{grid-template-columns:1fr}
-  .stat-grid{gap:16px;background:transparent;border:0}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:transparent;border:0}
   .stat{border:1px solid var(--line);border-top:3px solid var(--ink)}
   .list{max-height:280px}
   .framework-list{columns:1}
