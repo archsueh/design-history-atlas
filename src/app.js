@@ -2,6 +2,7 @@
   'use strict';
 
   const D = window.BANK_DATA;
+  const THEORY = D.designTheory || { name: '设计理论', groups: [] };
   const STORAGE_KEY = `${D.meta.storagePrefix}.progress.v1`;
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, m => ({
@@ -150,7 +151,7 @@
       <div class="app">
         <header class="topbar">
           <button class="brand" type="button" data-route="home" aria-label="返回总览">史论与设计坐标总库</button>
-          <div class="brand-sub">设计史 · 世界史 · 艺术史 · 中外地图</div>
+          <div class="brand-sub">设计史 · 设计理论 · 世界史 · 艺术史 · 中外地图</div>
           <span class="badge">数据驱动 · 本地进度</span>
           <div class="top-spacer"></div>
           <div class="top-stat" id="topStat"></div>
@@ -165,6 +166,7 @@
               <button class="nav-btn" data-route="art">艺术史框架</button>
               <button class="nav-btn" data-route="art-timeline">艺术时间线</button>
               <button class="nav-btn" data-route="framework">设计史框架</button>
+              <button class="nav-btn" data-route="theory">设计理论</button>
               ${PRIVATE_TIMELINE.movements?.length ? '<button class="nav-btn" data-route="timeline">设计时间线</button>' : ''}
             </div>
             <div class="nav-group">
@@ -186,7 +188,9 @@
 
   function homeView() {
     const periodCount = D.worldHistory.periods.length;
-    const unitCount = D.framework.subjects.reduce((sum, x) => sum + x.units.length, 0);
+    const historyUnitCount = D.framework.subjects.reduce((sum, x) => sum + x.units.length, 0);
+    const theoryUnitCount = THEORY.groups.reduce((sum, group) => sum + (group.nodes || []).length, 0);
+    const unitCount = historyUnitCount + theoryUnitCount;
     const questionCount = QUESTIONS.length;
     const doneCount = QUESTIONS.filter(isAnswered).length;
     return `
@@ -209,6 +213,7 @@
             <button class="btn" data-go="art">艺术史框架</button>
             <button class="btn" data-go="art-timeline">艺术时间线</button>
             <button class="btn" data-go="framework">设计史框架</button>
+            <button class="btn" data-go="theory">设计理论</button>
             ${PRIVATE_TIMELINE.movements?.length ? '<button class="btn" data-go="timeline">设计时间线</button>' : ''}
             <button class="btn" data-go="maps">知识导图</button>
             <button class="btn primary" data-go="compare">中外地图对照</button>
@@ -428,8 +433,8 @@
     const subject = D.framework.subjects.find(x => x.id === state.subject) || D.framework.subjects[0];
     return `
       <div class="page-head">
-        <h1>通用知识框架</h1>
-        <p>不绑定特定院校代码；确定目标院校后，可在自己的题库数据中增加院校、参考书、题型分值和官方大纲字段。</p>
+        <h1>中外设计史框架</h1>
+        <p>按历史线索组织中国工艺美术史与世界现代设计史；设计概论、方法、批评和当代议题已拆到独立的“设计理论”模块。</p>
       </div>
       <div class="segmented">
         ${D.framework.subjects.map(x => `<button class="${x.id === subject.id ? 'active' : ''}" data-subject="${x.id}">${esc(x.name.split(' / ')[0])}</button>`).join('')}
@@ -802,10 +807,39 @@
     });
 
     return {
-      root: '设计史与设计理论',
-      summary: '由现有章节结构化数据自动生成；设计理论分支按教材目录、设计方法、设计批评与当代议题展开，并在资料来源页列出核验书目。',
-      sections: [{ title: '学科主干', groups }]
+      root: '中外设计史',
+      summary: '按中国工艺美术史与世界现代设计史两条历史线索组织；设计理论已独立为“设计理论”类别。',
+      sections: [{ title: '历史主干', groups }]
     };
+  }
+
+  function theoryMindTree() {
+    const works = D.academicSources?.works || [];
+    return {
+      root: THEORY.name,
+      summary: THEORY.summary,
+      sections: [{
+        title: '理论专题',
+        groups: (THEORY.groups || []).map(group => ({
+          title: group.title,
+          detail: group.sourceNote || '',
+          sourceRefs: (group.sourceIds || [])
+            .map(id => works.find(work => work.id === id))
+            .filter(Boolean)
+            .map(work => work.title),
+          items: group.nodes || []
+        }))
+      }]
+    };
+  }
+
+  function theoryView() {
+    return `
+      <div class="page-head">
+        <h1>${esc(THEORY.name)}</h1>
+        <p>${esc(THEORY.summary)}</p>
+      </div>
+      ${renderMindTree(theoryMindTree())}`;
   }
 
   function artMindTree() {
@@ -837,8 +871,16 @@
       title: '设计史结构树',
       sourceTitle: 'design-framework.json',
       medium: '结构化框架',
-      note: '不使用 PDF 截图，由章节 JSON 原生渲染；详细分支将逐章补充。',
+      note: '中国史与世界史的历史主干；不使用 PDF 截图，由章节 JSON 原生渲染。',
       tree: frameworkMindTree()
+    };
+    const theoryFramework = {
+      id: 'theory-tree',
+      title: '设计理论结构树',
+      sourceTitle: 'design-theory.json',
+      medium: '结构化框架',
+      note: '按理论专题组织，与历史时间线并列；文献版本见“资料来源”。',
+      tree: theoryMindTree()
     };
     const artFramework = {
       id: 'art-history-tree',
@@ -870,7 +912,7 @@
       };
     });
 
-    return [framework, artFramework, ...registered, ...extraTrees];
+    return [framework, theoryFramework, artFramework, ...registered, ...extraTrees];
   }
 
   function renderMindTree(tree) {
@@ -891,6 +933,11 @@
                     ${group.tag ? `<span>${esc(group.tag)}</span>` : ''}
                   </header>
                   ${group.detail ? `<p class="mind-branch-detail">${esc(group.detail)}</p>` : ''}
+                  ${group.sourceRefs?.length ? `
+                    <div class="mind-source-refs">
+                      <span>文献依据</span>
+                      ${group.sourceRefs.map(title => `<em>${esc(title)}</em>`).join('')}
+                    </div>` : ''}
                   ${group.items?.length ? `
                     <ul class="mind-nodes">
                       ${group.items.map(item => {
@@ -1387,6 +1434,7 @@
     compare: compareView,
     atlas: atlasView,
     framework: frameworkView,
+    theory: theoryView,
     timeline: timelineView,
     maps: mapsView,
     exam: examView,

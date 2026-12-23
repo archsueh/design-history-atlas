@@ -785,6 +785,30 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   font-size:12px;
   line-height:1.7;
 }
+.mind-source-refs{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px;
+  margin-top:9px;
+  padding-top:8px;
+  border-top:1px solid var(--line);
+}
+.mind-source-refs span{
+  flex:0 0 auto;
+  color:var(--accent);
+  font-size:10.5px;
+  font-weight:750;
+  letter-spacing:.04em;
+}
+.mind-source-refs em{
+  font-style:normal;
+  border:1px solid var(--line);
+  padding:2px 6px;
+  color:var(--muted);
+  font-size:10.5px;
+  line-height:1.45;
+}
 .mind-nodes{
   list-style:none;
   margin:12px 0 0;

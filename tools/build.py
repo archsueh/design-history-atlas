@@ -34,6 +34,7 @@ def validate(data: dict) -> None:
     art = data["artHistory"]
     art_timeline = data["artTimeline"]
     framework = data["framework"]
+    theory = data["designTheory"]
     questions = data["questions"]
     sources = data["sources"]
     atlas = data["atlas"]
@@ -131,8 +132,29 @@ def validate(data: dict) -> None:
         require(item.get("periodId") in period_ids, f"compare year {year} periodId must match a world period")
         require(item.get("chinaHint") and item.get("worldHint"), f"compare year {year} needs hints")
 
-    require(len(framework.get("subjects", [])) >= 3, "framework needs at least three subjects")
+    require(len(framework.get("subjects", [])) >= 2, "framework needs China and world history subjects")
     require(len(framework.get("questionTypes", [])) >= 6, "framework needs question types")
+
+    require(theory.get("id") == "design-theory", "designTheory.id must be design-theory")
+    require(theory.get("name"), "designTheory.name is required")
+    theory_groups = theory.get("groups", [])
+    require(len(theory_groups) >= 4, "designTheory should contain four thematic groups")
+    theory_node_count = 0
+    theory_ids = []
+    theory_source_ids = set()
+    for group in theory_groups:
+        require(group.get("id") and group.get("title"), "theory group id/title required")
+        theory_ids.append(group["id"])
+        source_ids = group.get("sourceIds", [])
+        require(isinstance(source_ids, list), f"theory group {group['id']} sourceIds must be a list")
+        theory_source_ids.update(source_ids)
+        nodes = group.get("nodes", [])
+        require(nodes, f"theory group {group.get('id')} needs nodes")
+        theory_node_count += len(nodes)
+        for node in nodes:
+            require(node.get("title"), f"theory node in {group.get('id')} missing title")
+    require(len(theory_ids) == len(set(theory_ids)), "theory group ids must be unique")
+    require(theory_node_count >= 12, "designTheory should contain at least 12 core nodes")
 
     ids = [q.get("id") for q in questions]
     require(all(ids), "every question needs an id")
@@ -179,6 +201,8 @@ def validate(data: dict) -> None:
     for work in academic_works:
         for key in ("title", "author", "publication", "note"):
             require(work.get(key), f"academic work {work.get('id')} missing {key}")
+    unknown_theory_sources = theory_source_ids - set(academic_ids)
+    require(not unknown_theory_sources, f"theory sourceIds not found: {sorted(unknown_theory_sources)}")
 
 
 def main() -> int:
@@ -188,6 +212,7 @@ def main() -> int:
         "artHistory": load_json("art-history.json"),
         "artTimeline": load_json("art-timeline.json"),
         "framework": load_json("design-framework.json"),
+        "designTheory": load_json("design-theory.json"),
         "questions": load_json("questions.sample.json"),
         "sources": load_json("sources.json"),
         "atlas": load_json("atlas.json"),
@@ -216,6 +241,7 @@ def main() -> int:
     print(f"periods={len(data['worldHistory']['periods'])} "
           f"artPeriods={len(data['artHistory']['periods'])} "
           f"units={sum(len(s['units']) for s in data['framework']['subjects'])} "
+          f"theoryNodes={sum(len(g.get('nodes', [])) for g in data['designTheory']['groups'])} "
           f"questions={len(data['questions'])} "
           f"atlasLinks={len(data['atlas']['links'])}+"
           f"{len(data['atlas'].get('worldLinks', []))} "
