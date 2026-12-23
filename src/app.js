@@ -247,10 +247,17 @@
 
   function historyView() {
     const period = D.worldHistory.periods.find(x => x.id === state.periodId) || D.worldHistory.periods[0];
+    const boardHref = location.pathname.includes('/private-data/')
+      ? '../dist/world-timeline.html'
+      : 'world-timeline.html';
     return `
       <div class="page-head">
         <h1>世界史坐标</h1>
         <p>来源底本：${esc(D.worldHistory.source.title)}；原始 PDF 不进入公开仓库。这里不把历史事件年表等同于设计史考点，而是补充设计现象背后的社会、技术和经济语境。</p>
+        <div class="actions no-print">
+          <button class="btn primary" type="button" data-go="world-board">页内查看展板</button>
+          <a class="btn" href="${boardHref}" target="_blank" rel="noopener">新窗口 / 导出 PDF</a>
+        </div>
       </div>
       <div class="split">
         <section class="card list">
@@ -280,6 +287,22 @@
           `).join('')}</div>
         </section>
       </div>`;
+  }
+
+  function worldBoardView() {
+    const boardHref = location.pathname.includes('/private-data/')
+      ? '../dist/world-timeline.html'
+      : 'world-timeline.html';
+    return `
+      <div class="page-head">
+        <h1>世界史时间轴展板</h1>
+        <p>六期世界史与中国脉络的打印版长展板。页内用于快速预览；导出 PDF 或处理窄屏缩放时使用独立窗口。</p>
+        <div class="actions no-print">
+          <button class="btn" type="button" data-go="history">返回世界史坐标</button>
+          <a class="btn primary" href="${boardHref}" target="_blank" rel="noopener">新窗口 / 导出 PDF</a>
+        </div>
+      </div>
+      <iframe class="board-frame" src="${boardHref}" title="世界史时间轴展板"></iframe>`;
   }
 
   function artView() {
@@ -1613,6 +1636,7 @@
   const views = {
     home: homeView,
     history: historyView,
+    'world-board': worldBoardView,
     art: artView,
     'art-timeline': artTimelineView,
     compare: compareView,

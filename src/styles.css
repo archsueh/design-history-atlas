@@ -233,6 +233,16 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.board-frame{
+  display:block;
+  width:100%;
+  height:min(82vh,1100px);
+  border:1px solid var(--line);
+  background:#fff;
+}
+@media(max-width:720px){
+  .board-frame{height:70vh}
+}
 .hero .btn{background:transparent;border-color:rgba(255,255,255,.38);color:#fff}
 .hero .btn:hover{border-color:#fff}
 .hero .btn.dark,.hero .btn.primary{background:#fff;border-color:#fff;color:var(--accent)}
