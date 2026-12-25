@@ -170,6 +170,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 
 ## 版本记录
 
+- `0.9.10`：世界史坐标内页签顺序调整为“时间轴展板 | 坐标内容”。
 - `0.9.9`：世界史展板页改为前端直接读取 `world-history.json` 原生渲染，不再用 iframe 嵌入独立 HTML；固定尺寸展板仅用于打印/PDF 导出。
 - `0.9.8`：世界史坐标页内增加“坐标内容 / 时间轴展板”切换，展板路由保持侧边栏“世界史坐标”高亮。
 - `0.9.7`：世界史坐标页增加展板入口，支持页内预览 `world-timeline.html`，也可新窗口打开并导出 PDF。

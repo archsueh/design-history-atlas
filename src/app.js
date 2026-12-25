@@ -255,8 +255,8 @@
     return `
       <div class="actions history-toolbar no-print">
         <div class="segmented" role="tablist" aria-label="世界史内容视图">
-          <button type="button" class="${activeMode === 'coordinates' ? 'active' : ''}" data-go="history">坐标内容</button>
           <button type="button" class="${activeMode === 'board' ? 'active' : ''}" data-go="world-board">时间轴展板</button>
+          <button type="button" class="${activeMode === 'coordinates' ? 'active' : ''}" data-go="history">坐标内容</button>
         </div>
         <a class="btn" href="${timelineBoardHref()}" target="_blank" rel="noopener">打印 / PDF 版</a>
       </div>`;
