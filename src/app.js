@@ -258,7 +258,7 @@
           <button type="button" class="${activeMode === 'coordinates' ? 'active' : ''}" data-go="history">坐标内容</button>
           <button type="button" class="${activeMode === 'board' ? 'active' : ''}" data-go="world-board">时间轴展板</button>
         </div>
-        <a class="btn" href="${timelineBoardHref()}" target="_blank" rel="noopener">新窗口 / 导出 PDF</a>
+        <a class="btn" href="${timelineBoardHref()}" target="_blank" rel="noopener">打印 / PDF 版</a>
       </div>`;
   }
 
@@ -300,14 +300,81 @@
       </div>`;
   }
 
+  function boardEventView(event, index) {
+    const position = index % 2 === 0 ? 'above' : 'below';
+    return `
+      <li class="wb-node wb-${position}">
+        <div class="wb-event-card">
+          <div class="wb-event-year">${esc(event.year)}</div>
+          <div class="wb-event-label">${esc(event.label)}</div>
+        </div>
+        <div class="wb-rail" aria-hidden="true"><span class="wb-dot"></span></div>
+      </li>`;
+  }
+
+  function boardLaneView(lane) {
+    return `
+      <article class="wb-lane">
+        <h3>${esc(lane.name)}</h3>
+        <ul>${(lane.items || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+      </article>`;
+  }
+
+  function boardPeriodView(period, index, total, sourceTitle) {
+    const events = period.events || [];
+    return `
+      <section class="wb-page" id="wb-period-${esc(period.id)}" aria-labelledby="wb-title-${esc(period.id)}">
+        <header class="wb-head">
+          <div class="wb-title-block">
+            <div class="wb-eyebrow">WORLD HISTORY × DESIGN CONTEXT · ${String(index + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}</div>
+            <div class="wb-title-row">
+              <h2 id="wb-title-${esc(period.id)}">${esc(period.title)}</h2>
+              <span class="wb-range">${esc(period.range)}</span>
+            </div>
+          </div>
+          <p class="wb-summary">${esc(period.summary)}</p>
+        </header>
+
+        <div class="wb-timeline-block">
+          <div class="wb-block-head">
+            <h3>主线节点</h3>
+            <span>上下交错仅用于避让；节点按历史叙事顺序排列，不代表等比例时间长度</span>
+          </div>
+          <div class="wb-axis-scroll">
+            <ol class="wb-timeline" style="--nodes:${Math.max(events.length, 1)}" aria-label="${esc(period.title)}主线事件">
+              <span class="wb-axis" aria-hidden="true"></span>
+              ${events.map(boardEventView).join('')}
+            </ol>
+          </div>
+        </div>
+
+        <div class="wb-context">
+          ${(period.lanes || []).map(boardLaneView).join('')}
+          <article class="wb-lane wb-design">
+            <h3>设计史连接</h3>
+            <ul>${(period.designContext || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+          </article>
+        </div>
+
+        <footer class="wb-foot">
+          <span>资料结构：${esc(sourceTitle)}；年代保留“约”“世纪”等原始口径。</span>
+          <span>${index + 1} / ${total}</span>
+        </footer>
+      </section>`;
+  }
+
   function worldBoardView() {
+    const sourceTitle = D.worldHistory.source.title;
+    const periods = D.worldHistory.periods || [];
     return `
       <div class="page-head">
         <h1>世界史时间轴展板</h1>
-        <p>归属“世界史坐标”的打印版长展板，整合六期主线节点、中国脉络与设计史连接。页内用于快速预览；导出 PDF 或处理窄屏缩放时使用独立窗口。</p>
+        <p>归属“世界史坐标”的结构化展板，直接由 <code>world-history.json</code> 渲染；需要固定 1600×900 打印版式时再使用独立 PDF 构建页。</p>
         ${historyModeTabs('board')}
       </div>
-      <iframe class="board-frame" src="${timelineBoardHref()}" title="世界史时间轴展板"></iframe>`;
+      <div class="wb-stack">
+        ${periods.map((period, index) => boardPeriodView(period, index, periods.length, sourceTitle)).join('')}
+      </div>`;
   }
 
   function artView() {
