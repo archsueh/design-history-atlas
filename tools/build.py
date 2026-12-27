@@ -162,6 +162,12 @@ def validate(data: dict) -> None:
         require(item.get("chinaHint") and item.get("worldHint"), f"compare year {year} needs hints")
 
     require(len(framework.get("subjects", [])) >= 2, "framework needs China and world history subjects")
+    for subject in framework.get("subjects", []):
+        for u_idx, unit in enumerate(subject.get("units", [])):
+            require(isinstance(unit, dict), f"framework subject {subject.get('id')} unit {u_idx} must be a complete object, not bare string")
+            require(unit.get("title") and unit.get("period") and unit.get("detail"), f"unit {subject.get('id')}[{u_idx}] needs title/period/detail")
+            children = unit.get("children") or []
+            require(isinstance(children, list) and len(children) >= 4, f"unit {subject.get('id')}[{u_idx}] needs at least 4 bullet points")
     require(len(framework.get("questionTypes", [])) >= 6, "framework needs question types")
     style_axis = framework.get("styleAxis", {})
     style_items = style_axis.get("items", [])

@@ -962,18 +962,45 @@
   }
 
   function frameworkListView(subject) {
+    const styleItems = D.framework.styleAxis?.items || [];
     return `
-      <section class="card">
-        <h2>${esc(subject.name)}</h2>
-        <ol class="framework-list">${subject.units.map((unit, idx) => {
-          const node = typeof unit === 'string' ? { title: unit } : unit;
-          return `
-            <li id="fw-list-unit-${idx}" class="${state.frameworkHighlightIndex === idx ? 'fw-unit-highlight' : ''}">
-              <strong>${esc(node.title || '')}</strong>
-              ${node.detail ? `<p>${esc(node.detail)}</p>` : ''}
-              ${node.children?.length ? `<ul>${node.children.map(child => `<li>${esc(child)}</li>`).join('')}</ul>` : ''}
-            </li>`;
-        }).join('')}</ol>
+      <section class="card fw-chapter-panel">
+        <div class="fw-list-summary">
+          <div>
+            <h2>${esc(subject.name)}</h2>
+            <p>共 ${subject.units.length} 个单元 · 按历史先后连续编号 01–${String(subject.units.length).padStart(2, '0')} · 每单元含核心线索、年代坐标与要点拆解</p>
+          </div>
+          ${subject.id === 'world' ? `
+            <div class="actions no-print">
+              <button type="button" class="btn" data-framework-mode="styles">在风格时间轴上看流派</button>
+            </div>` : ''}
+        </div>
+        <div class="fw-chapter-list">
+          ${subject.units.map((raw, idx) => {
+            const unit = typeof raw === 'string' ? { title: raw, detail: '', children: [] } : raw;
+            const sLinks = (unit.styleIds || []).map(id => styleItems.find(s => s.id === id)).filter(Boolean);
+            return `
+              <article id="fw-list-unit-${idx}" class="fw-chapter-card${state.frameworkHighlightIndex === idx ? ' fw-unit-highlight' : ''}">
+                <div class="fw-chapter-no">${String(idx + 1).padStart(2, '0')}</div>
+                <div class="fw-chapter-body">
+                  <div class="fw-chapter-head">
+                    <h3>${esc(unit.title || '')}</h3>
+                    ${unit.period ? `<span class="pill fw-period-pill">${esc(unit.period)}</span>` : ''}
+                  </div>
+                  ${unit.detail ? `<p class="fw-chapter-detail">${esc(unit.detail)}</p>` : ''}
+                  ${unit.children?.length ? `<ul class="fw-chapter-points">${unit.children.map(child => `<li>${esc(child)}</li>`).join('')}</ul>` : ''}
+                  ${sLinks.length ? `
+                    <div class="fw-chapter-styles no-print">
+                      <span>时间轴对应风格：</span>
+                      ${sLinks.map(s => `
+                        <button type="button" class="fw-style-chip" data-list-style="${esc(s.id)}">
+                          <i style="background:${esc(s.color)}"></i>${esc(s.shortName)}
+                        </button>`).join('')}
+                    </div>` : ''}
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
       </section>
       <section class="card">
         <h2>题型与答题骨架</h2>
@@ -2397,6 +2424,18 @@
       render();
       requestAnimationFrame(() => {
         document.getElementById(`fw-list-unit-${idx}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      return;
+    }
+
+    const listStyleBtn = event.target.closest('[data-list-style]');
+    if (listStyleBtn) {
+      state.subject = 'world';
+      state.frameworkMode = 'styles';
+      state.designStyleSelected = listStyleBtn.dataset.listStyle;
+      render();
+      requestAnimationFrame(() => {
+        document.querySelector('.ds-axis-board')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
       return;
     }
