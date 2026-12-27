@@ -39,6 +39,11 @@
     route: D.meta.defaultRoute || 'home',
     periodId: D.worldHistory.periods[0]?.id,
     artPeriodId: D.artHistory.periods[0]?.id,
+    artFrameworkMode: 'axis',
+    artAxisRegion: 'compare',
+    artAxisPeriod: 'all',
+    artAxisSelected: null,
+    artAxisFit: true,
     subject: D.framework.subjects[0]?.id,
     frameworkMode: 'panorama',
     atlasScope: 'china',
@@ -377,17 +382,299 @@
       </div>`;
   }
 
+  const ART_AXIS_SHORT_NAMES = {
+    'china-yangshao': '仰韶彩陶',
+    'china-bronze': '商周青铜',
+    'china-qin-han': '秦汉雕塑',
+    'china-weijin': '魏晋书画',
+    'world-egypt': '古埃及',
+    'world-greece': '古希腊',
+    'world-rome': '古罗马',
+    'china-buddhist': '佛教艺术',
+    'china-tang': '隋唐绘画',
+    'china-song': '五代两宋',
+    'world-byzantine': '拜占庭',
+    'world-islamic': '伊斯兰',
+    'world-romanesque-gothic': '罗马哥特',
+    'china-yuan': '元代文人画',
+    'china-ming-qing': '明清画派',
+    'world-renaissance': '文艺复兴',
+    'world-baroque-rococo': '巴洛克',
+    'world-neoclassicism': '新古典主义',
+    'china-haipai-lingnan': '海派岭南',
+    'china-yuefenpai': '月份牌',
+    'world-romantic-realism': '浪漫现实印象',
+    'world-post-impression': '后印象派',
+    'china-woodcut': '新兴木刻',
+    'china-modernism': '现代主义',
+    'world-avantgarde': '先锋派',
+    'world-bauhaus': '构成与包豪斯',
+    'world-dada-surrealism': '达达超现实',
+    'china-socialist-realism': '新中国美术',
+    'china-85-new-wave': '八五新潮',
+    'china-contemporary': '当代多元',
+    'world-abstract-pop': '抽象与波普',
+    'world-postmodern-digital': '后现代数字'
+  };
+
   function artView() {
-    const periods = D.artHistory.periods || [];
-    const period = periods.find(x => x.id === state.artPeriodId) || periods[0];
+    const mode = state.artFrameworkMode === 'detail' ? 'detail' : 'axis';
+    const region = state.artAxisRegion || 'compare';
     return `
       <div class="page-head">
         <h1>艺术史框架</h1>
-        <p>按时期对照中外艺术门类、风格运动、代表作品与设计连接。当前是可扩展的通用骨架，作品解释和图像资料可继续按 JSON 增补。</p>
+        <p>一条主干时间轴看清中外艺术先后：上排金色牵引线为世界/外国艺术，下排朱红牵引线为中国艺术（切到单地区时上下交错）。点击节点查看人物与作品，或切换「时期明细」对照各门类。</p>
         <div class="actions no-print">
           <button class="btn primary" data-go="art-timeline">打开艺术时间线</button>
         </div>
       </div>
+      <div class="fw-toolbar no-print">
+        <div class="segmented" role="tablist" aria-label="艺术史框架视图">
+          <button type="button" class="${mode === 'axis' ? 'active' : ''}" data-art-fw-mode="axis">时间轴框架</button>
+          <button type="button" class="${mode === 'detail' ? 'active' : ''}" data-art-fw-mode="detail">时期明细</button>
+        </div>
+        ${mode === 'axis' ? `
+          <div class="segmented" role="tablist" aria-label="艺术脉络范围">
+            <button type="button" class="${region === 'compare' ? 'active' : ''}" data-art-axis-region="compare">中外对照（上外下中）</button>
+            <button type="button" class="${region === 'world' ? 'active' : ''}" data-art-axis-region="world">世界艺术</button>
+            <button type="button" class="${region === 'china' ? 'active' : ''}" data-art-axis-region="china">中国艺术</button>
+          </div>` : ''}
+      </div>
+      ${mode === 'axis' ? artAxisFrameworkView() : artDetailView()}`;
+  }
+
+  function artAxisLayout() {
+    const periods = D.artHistory.periods || [];
+    const allMovements = D.artTimeline?.movements || [];
+    const region = state.artAxisRegion || 'compare';
+    const focusPeriod = state.artAxisPeriod || 'all';
+    const activePeriods = focusPeriod === 'all'
+      ? periods
+      : periods.filter(p => p.id === focusPeriod);
+
+    const shortOf = m => ART_AXIS_SHORT_NAMES[m.id] || m.name;
+    const leftPad = 44;
+    const rightPad = 56;
+    const axisY = 150;
+    const H = 296;
+    const minSlotW = focusPeriod !== 'all' ? 640 : 200;
+
+    let cursorX = leftPad;
+    const nodes = [];
+    const boundaries = activePeriods.map(period => {
+      const regionItems = allMovements
+        .filter(m => m.periodId === period.id)
+        .filter(m => region === 'compare' ? true : (region === 'china' ? m.region === 'china' : m.region !== 'china'))
+        .slice()
+        .sort((a, b) => (a.startYear - b.startYear) || (a.endYear - b.endYear) || a.id.localeCompare(b.id));
+
+      const topItems = [];
+      const bottomItems = [];
+      regionItems.forEach((m, idx) => {
+        if (region === 'compare') {
+          (m.region === 'china' ? bottomItems : topItems).push(m);
+        } else {
+          (idx % 2 === 0 ? topItems : bottomItems).push(m);
+        }
+      });
+
+      const maxTopLen = topItems.reduce((acc, m) => Math.max(acc, shortOf(m).length), 1);
+      const maxBottomLen = bottomItems.reduce((acc, m) => Math.max(acc, shortOf(m).length), 1);
+      const gapTop = Math.max(88, maxTopLen * 15 + 26);
+      const gapBottom = Math.max(88, maxBottomLen * 15 + 26);
+      const sideSpan = (k, gap) => (k > 1 ? (k - 1) * gap : 0) + 128;
+      const slotW = Math.max(minSlotW, sideSpan(topItems.length, gapTop), sideSpan(bottomItems.length, gapBottom), 200);
+      const startX = cursorX;
+      const endX = startX + slotW;
+      cursorX = endX;
+
+      const emitSide = (items, gap, side) => {
+        const span = (items.length - 1) * gap;
+        const firstX = startX + (slotW - span) / 2;
+        items.forEach((m, i) => {
+          nodes.push({
+            movement: m,
+            shortName: shortOf(m),
+            x: Math.round(firstX + i * gap),
+            side,
+            period
+          });
+        });
+      };
+      emitSide(topItems, gapTop, 'top');
+      emitSide(bottomItems, gapBottom, 'bottom');
+      return { period, startX, endX };
+    });
+
+    const axisW = cursorX - leftPad;
+    const W = Math.round(leftPad + axisW + rightPad);
+    return { nodes, boundaries, W, H, axisY, leftPad, rightPad };
+  }
+
+  function artAxisFrameworkView() {
+    const periods = D.artHistory.periods || [];
+    const phaseMap = new Map((D.artTimeline?.phases || []).map(p => [p.id, p]));
+    const region = state.artAxisRegion || 'compare';
+    const focusPeriod = state.artAxisPeriod || 'all';
+    const fit = state.artAxisFit !== false;
+    const layout = artAxisLayout();
+
+    const visibleIds = new Set(layout.nodes.map(n => n.movement.id));
+    let selected = (D.artTimeline?.movements || []).find(m => m.id === state.artAxisSelected);
+    if (!selected || !visibleIds.has(selected.id)) {
+      selected = layout.nodes[0]?.movement || null;
+    }
+
+    const selectedNode = selected ? layout.nodes.find(n => n.movement.id === selected.id) : null;
+    const axisStartX = layout.leftPad - 24;
+    const axisEndX = layout.W - 26;
+    const selectedPeriod = selected ? periods.find(p => p.id === selected.periodId) : periods[0];
+
+    const nodeSvg = node => {
+      const isSel = selected && node.movement.id === selected.id;
+      const isTop = node.side === 'top';
+      const stemColor = isTop ? '#b9a86c' : '#b46048';
+      const x = node.x;
+      const yStart = isTop ? layout.axisY - 6 : layout.axisY + 76;
+      const yEnd = isTop ? 76 : layout.axisY + 14;
+      const tipY = isTop ? 68 : layout.axisY + 7;
+      const baseY = isTop ? 79 : layout.axisY + 18;
+      const yearY = isTop ? 56 : layout.axisY + 96;
+      const labelY = isTop ? 38 : layout.axisY + 118;
+      const labelColor = isSel ? '#ffb7a3' : '#f2efe9';
+      return `
+        <g class="art-axis-node${isSel ? ' selected' : ''}" data-art-node="${esc(node.movement.id)}" role="button" tabindex="0" aria-label="${esc(node.movement.name)}">
+          <rect x="${x - 40}" y="${isTop ? 18 : layout.axisY + 4}" width="80" height="${isTop ? layout.axisY - 16 : 130}" fill="transparent"></rect>
+          <title>${esc(node.movement.fullTitle || node.movement.name)}</title>
+          <line x1="${x}" y1="${yStart}" x2="${x}" y2="${yEnd}" stroke="${stemColor}" stroke-width="${isSel ? 2.4 : 1.7}" stroke-linecap="round"></line>
+          <polygon points="${x},${tipY} ${x - 4.5},${baseY} ${x + 4.5},${baseY}" fill="${stemColor}"></polygon>
+          <circle cx="${x}" cy="${layout.axisY}" r="${isSel ? 0 : 2.8}" fill="${stemColor}"></circle>
+          <text x="${x}" y="${yearY}" text-anchor="middle" font-size="11.5" fill="${isTop ? '#c4b47c' : '#cf826b'}" font-weight="500">${esc(node.movement.yearLabel)}</text>
+          <text x="${x}" y="${labelY}" text-anchor="middle" font-size="16" font-weight="${isSel ? '700' : '600'}" fill="${labelColor}">${esc(node.shortName)}</text>
+        </g>`;
+    };
+
+    return `
+      <section class="art-axis-wrap">
+        <div class="art-stage-chips no-print" role="tablist" aria-label="按宏观时期聚焦时间轴">
+          <button type="button" class="${focusPeriod === 'all' ? 'active' : ''}" data-art-axis-period="all">全部六期</button>
+          ${periods.map((p, i) => `
+            <button type="button" class="${focusPeriod === p.id ? 'active' : ''}" data-art-axis-period="${esc(p.id)}" title="${esc(p.range)}">
+              <b>${String(i + 1).padStart(2, '0')}</b> ${esc(p.title)}
+            </button>`).join('')}
+        </div>
+
+        <div class="art-axis-board">
+          <div class="art-axis-board-head">
+            <div class="art-axis-title-block">
+              <span class="art-axis-kicker">ART HISTORY · 主干时间轴</span>
+              <strong>${focusPeriod === 'all' ? '中外艺术史主干脉络' : esc(periods.find(p => p.id === focusPeriod)?.title || '')}</strong>
+            </div>
+            <div class="art-axis-board-tools no-print">
+              <span class="art-axis-legend-item"><i class="lg-world"></i>世界 / 外国艺术</span>
+              <span class="art-axis-legend-item"><i class="lg-china"></i>中国艺术</span>
+              <span class="art-axis-legend-item"><i class="lg-dot"></i>当前定位</span>
+              <button type="button" class="art-axis-fit-btn" data-art-axis-fit="1">${fit ? '切换原大滑动' : '适应页面宽度'}</button>
+            </div>
+          </div>
+
+          <div class="art-axis-scroll${fit ? ' fit' : ''}">
+            <svg class="art-axis-svg" viewBox="0 0 ${layout.W} ${layout.H}" ${fit ? '' : `width="${layout.W}" height="${layout.H}"`} style="${fit ? '' : `min-width:${layout.W}px`}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="艺术史主干交错时间轴">
+              <defs>
+                <radialGradient id="artGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff7b5c" stop-opacity="0.85"></stop>
+                  <stop offset="45%" stop-color="#f25c40" stop-opacity="0.35"></stop>
+                  <stop offset="100%" stop-color="#f25c40" stop-opacity="0"></stop>
+                </radialGradient>
+                <marker id="artAxisArrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#eef2f8"></path>
+                </marker>
+              </defs>
+              ${layout.boundaries.map((b, idx) => `
+                <g>
+                  ${idx > 0 ? `<line x1="${b.startX}" y1="18" x2="${b.startX}" y2="${layout.H - 14}" stroke="rgba(255,255,255,0.09)" stroke-width="1" stroke-dasharray="4 6"></line>` : ''}
+                  <text x="${b.startX + 10}" y="${layout.axisY - 16}" font-size="11" fill="#7d8798" font-weight="600">${String(idx + 1).padStart(2, '0')}</text>
+                </g>`).join('')}
+              <line x1="${axisStartX}" y1="${layout.axisY}" x2="${axisEndX}" y2="${layout.axisY}" stroke="#eef2f8" stroke-width="3.2" stroke-linecap="round" marker-end="url(#artAxisArrowHead)"></line>
+              <text x="${axisStartX + 2}" y="${layout.axisY + 32}" font-size="14" fill="#d8dee9" font-weight="600" letter-spacing="1">艺术史</text>
+              ${layout.nodes.map(nodeSvg).join('')}
+              ${selectedNode ? `
+                <g class="art-axis-anchor">
+                  <circle cx="${selectedNode.x}" cy="${layout.axisY}" r="18" fill="url(#artGlow)"></circle>
+                  <circle cx="${selectedNode.x}" cy="${layout.axisY}" r="6.5" fill="#f26b4f" fill-opacity="0.55"></circle>
+                  <circle cx="${selectedNode.x}" cy="${layout.axisY}" r="4.3" fill="#ffa58c" stroke="#0f1218" stroke-width="1.2"></circle>
+                </g>` : ''}
+            </svg>
+          </div>
+          <div class="art-axis-board-foot">六大时期等宽分段 · 段内按起始年代先后排布（非线性年份比例） · ${focusPeriod === 'all' && fit ? '点击上方「全部六期」旁的阶段按钮可放大单期细读' : '点击任意流派查看人物、作品与评价'}</div>
+        </div>
+
+        ${selected ? `
+          <section class="card art-axis-detail" aria-live="polite">
+            <div class="art-axis-detail-head">
+              <div>
+                <span class="pill ${selected.region === 'china' ? 'exam' : 'world'}">${selected.region === 'china' ? '中国艺术' : '世界艺术'}</span>
+                <span class="pill">${esc(phaseMap.get(selected.phaseId)?.label || '')}</span>
+                <h2>${esc(selected.name)} <span class="range">${esc(selected.yearLabel)}</span></h2>
+              </div>
+              <div class="actions no-print">
+                <button type="button" class="btn" data-art-fw-open-period="${esc(selected.periodId)}">查看「${esc(selectedPeriod?.title || '')}」明细</button>
+              </div>
+            </div>
+            <div class="art-axis-detail-grid">
+              <div>
+                <h4>代表人物</h4>
+                <p>${esc((selected.people || []).join('、') || '—')}</p>
+              </div>
+              <div>
+                <h4>代表作品 / 事件</h4>
+                <p>${esc((selected.works || []).join('、') || '—')}</p>
+              </div>
+              <div>
+                <h4>核心评价</h4>
+                <ul>${(selected.evaluation || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+              </div>
+            </div>
+          </section>` : ''}
+
+        <section class="art-era-overview">
+          <div class="art-era-overview-head">
+            <h2>六大时期阶段框架</h2>
+            <span>连续编号 01–06 · 点击卡片查看门类、作品与「设计史连接」</span>
+          </div>
+          <div class="art-era-grid">
+            ${periods.map((p, i) => {
+              const pMovements = (D.artTimeline?.movements || []).filter(m => m.periodId === p.id);
+              const cn = pMovements.filter(m => m.region === 'china').map(m => m.name);
+              const wd = pMovements.filter(m => m.region !== 'china').map(m => m.name);
+              return `
+                <article class="art-era-card tone-${i % 6}">
+                  <div class="art-era-card-top">
+                    <span class="art-era-no">${String(i + 1).padStart(2, '0')}</span>
+                    <span class="art-era-range">${esc(p.range)}</span>
+                  </div>
+                  <h3>${esc(p.title)}</h3>
+                  <div class="art-era-phase">${esc(phaseMap.get(p.id)?.label || '')}</div>
+                  <p>${esc(p.summary)}</p>
+                  <div class="art-era-lines">
+                    ${cn.length ? `<div><b>中国</b><span>${esc(cn.join(' · '))}</span></div>` : ''}
+                    ${wd.length ? `<div><b>世界</b><span>${esc(wd.join(' · '))}</span></div>` : ''}
+                  </div>
+                  <div class="art-era-actions no-print">
+                    <button type="button" class="btn sm" data-art-axis-focus-period="${esc(p.id)}">在轴上看本时期</button>
+                    <button type="button" class="btn sm primary-ghost" data-art-fw-open-period="${esc(p.id)}">时期明细 →</button>
+                  </div>
+                </article>`;
+            }).join('')}
+          </div>
+        </section>
+      </section>`;
+  }
+
+  function artDetailView() {
+    const periods = D.artHistory.periods || [];
+    const period = periods.find(x => x.id === state.artPeriodId) || periods[0];
+    return `
       <div class="split">
         <section class="card list">
           ${periods.map(x => `
@@ -1777,6 +2064,67 @@
       return;
     }
 
+    const artFwModeBtn = event.target.closest('[data-art-fw-mode]');
+    if (artFwModeBtn) {
+      state.artFrameworkMode = artFwModeBtn.dataset.artFwMode;
+      render();
+      return;
+    }
+
+    const artAxisRegionBtn = event.target.closest('[data-art-axis-region]');
+    if (artAxisRegionBtn) {
+      state.artAxisRegion = artAxisRegionBtn.dataset.artAxisRegion;
+      state.artAxisSelected = null;
+      render();
+      return;
+    }
+
+    const artAxisPeriodBtn = event.target.closest('[data-art-axis-period]');
+    if (artAxisPeriodBtn) {
+      state.artAxisPeriod = artAxisPeriodBtn.dataset.artAxisPeriod;
+      if (state.artAxisPeriod !== 'all') state.artPeriodId = state.artAxisPeriod;
+      state.artAxisSelected = null;
+      render();
+      return;
+    }
+
+    const artAxisFocusPeriodBtn = event.target.closest('[data-art-axis-focus-period]');
+    if (artAxisFocusPeriodBtn) {
+      state.artAxisPeriod = artAxisFocusPeriodBtn.dataset.artAxisFocusPeriod;
+      state.artPeriodId = state.artAxisPeriod;
+      state.artAxisSelected = null;
+      state.artFrameworkMode = 'axis';
+      render();
+      return;
+    }
+
+    const artFwOpenPeriodBtn = event.target.closest('[data-art-fw-open-period]');
+    if (artFwOpenPeriodBtn) {
+      state.artPeriodId = artFwOpenPeriodBtn.dataset.artFwOpenPeriod;
+      state.artFrameworkMode = 'detail';
+      render();
+      return;
+    }
+
+    const artAxisFitBtn = event.target.closest('[data-art-axis-fit]');
+    if (artAxisFitBtn) {
+      state.artAxisFit = state.artAxisFit === false;
+      render();
+      return;
+    }
+
+    const artNodeBtn = event.target.closest('[data-art-node]');
+    if (artNodeBtn) {
+      const targetId = artNodeBtn.dataset.artNode;
+      const movement = (D.artTimeline?.movements || []).find(m => m.id === targetId);
+      if (movement) {
+        state.artAxisSelected = targetId;
+        state.artPeriodId = movement.periodId;
+        render();
+      }
+      return;
+    }
+
     const comparePresetBtn = event.target.closest('[data-compare-year]');
     if (comparePresetBtn) {
       state.compareYear = Number(comparePresetBtn.dataset.compareYear);
@@ -1966,6 +2314,10 @@
     if (event.key === 'Enter' && event.target.id === 'compareYearInput') {
       event.preventDefault();
       document.querySelector('[data-compare-apply]')?.click();
+    }
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('[data-art-node]')) {
+      event.preventDefault();
+      event.target.closest('[data-art-node]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
     }
   });
 
