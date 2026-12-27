@@ -163,6 +163,25 @@ def validate(data: dict) -> None:
 
     require(len(framework.get("subjects", [])) >= 2, "framework needs China and world history subjects")
     require(len(framework.get("questionTypes", [])) >= 6, "framework needs question types")
+    style_axis = framework.get("styleAxis", {})
+    style_items = style_axis.get("items", [])
+    require(len(style_items) == 16, "framework.styleAxis needs exactly 16 style nodes")
+    style_ids = [x.get("id") for x in style_items]
+    require(len(set(style_ids)) == len(style_ids), "styleAxis item ids must be unique")
+    world_units_len = next((len(s.get("units", [])) for s in framework["subjects"] if s.get("id") == "world"), 0)
+    prev_start = None
+    for item in style_items:
+        for key in ("shortName", "name", "yearLabel", "range", "region", "color"):
+            require(item.get(key), f"styleAxis {item.get('id')} missing {key}")
+        require(len(item.get("palette", [])) >= 3, f"styleAxis {item['id']} needs at least 3 palette colors")
+        require(item.get("visual") and item.get("people") and item.get("works") and item.get("notes"), f"styleAxis {item['id']} needs visual/people/works/notes")
+        start_y = item.get("startYear")
+        require(isinstance(start_y, int), f"styleAxis {item['id']} startYear must be int")
+        if prev_start is not None:
+            require(start_y > prev_start, f"styleAxis {item['id']} startYear must strictly increase left-to-right")
+        prev_start = start_y
+        u_idx = item.get("unitIndex")
+        require(isinstance(u_idx, int) and 0 <= u_idx < world_units_len, f"styleAxis {item['id']} unitIndex out of range")
     panorama = framework.get("panorama", {})
     for subject in framework["subjects"]:
         subject_id = subject.get("id")

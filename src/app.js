@@ -46,6 +46,9 @@
     artAxisFit: true,
     subject: D.framework.subjects[0]?.id,
     frameworkMode: 'panorama',
+    designStyleSelected: null,
+    designStyleFit: true,
+    frameworkHighlightIndex: null,
     atlasScope: 'china',
     atlasId: D.atlas.links[0]?.id,
     atlasLoaded: false,
@@ -962,10 +965,10 @@
     return `
       <section class="card">
         <h2>${esc(subject.name)}</h2>
-        <ol class="framework-list">${subject.units.map(unit => {
+        <ol class="framework-list">${subject.units.map((unit, idx) => {
           const node = typeof unit === 'string' ? { title: unit } : unit;
           return `
-            <li>
+            <li id="fw-list-unit-${idx}" class="${state.frameworkHighlightIndex === idx ? 'fw-unit-highlight' : ''}">
               <strong>${esc(node.title || '')}</strong>
               ${node.detail ? `<p>${esc(node.detail)}</p>` : ''}
               ${node.children?.length ? `<ul>${node.children.map(child => `<li>${esc(child)}</li>`).join('')}</ul>` : ''}
@@ -982,24 +985,174 @@
       </section>`;
   }
 
+  function designStyleAxisView() {
+    const cfg = D.framework.styleAxis || { items: [] };
+    const items = cfg.items || [];
+    if (!items.length) return '<section class="card"><p>风格时间轴数据尚未配置。</p></section>';
+
+    const fit = state.designStyleFit !== false;
+    const slotGap = 94;
+    const leftPad = 82;
+    const rightPad = 108;
+    const axisY = 108;
+    const H = 286;
+    const W = leftPad + (items.length - 1) * slotGap + rightPad;
+
+    let selected = items.find(it => it.id === state.designStyleSelected) || items[5] || items[0];
+
+    const bands = [
+      { from: 0, to: 5, label: '01 现代设计酝酿与先锋' },
+      { from: 6, to: 9, label: '02 工业成熟与战后现代' },
+      { from: 10, to: 15, label: '03 消费反叛与当代多元' }
+    ];
+
+    const nodesSvg = items.map((it, i) => {
+      const x = leftPad + i * slotGap;
+      const isSel = it.id === selected.id;
+      const row2 = i % 2 === 1;
+      const yLabel = row2 ? axisY + 118 : axisY + 68;
+      const yStemEnd = yLabel - 16;
+      const gid = `dsGlow-${i}`;
+      return `
+        <defs>
+          <radialGradient id="${gid}" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="${esc(it.color)}" stop-opacity="${isSel ? '0.9' : '0.62'}"></stop>
+            <stop offset="45%" stop-color="${esc(it.color)}" stop-opacity="${isSel ? '0.42' : '0.26'}"></stop>
+            <stop offset="100%" stop-color="${esc(it.color)}" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <g class="ds-node${isSel ? ' selected' : ''}" data-style-node="${esc(it.id)}" role="button" tabindex="0" aria-label="${esc(it.name)}">
+          <rect x="${x - slotGap / 2 + 1}" y="${axisY - 40}" width="${slotGap - 2}" height="${axisY - 40 > 0 ? (row2 ? axisY + 134 - (axisY - 40) : axisY + 84 - (axisY - 40)) : 170}" fill="transparent"></rect>
+          <title>${esc(it.name)}（${esc(it.range)}）</title>
+          <circle cx="${x}" cy="${axisY}" r="${isSel ? 44 : 32}" fill="url(#${gid})"></circle>
+          ${isSel ? `<circle cx="${x}" cy="${axisY}" r="15" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.9"></circle>` : ''}
+          <circle cx="${x}" cy="${axisY}" r="10" fill="${esc(it.color)}"></circle>
+          <circle cx="${x}" cy="${axisY}" r="4.2" fill="#0d1016"></circle>
+          <text x="${x}" y="${axisY - 26}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${isSel ? '#ffd3c2' : '#d4dce8'}">${esc(it.yearLabel)}</text>
+          <line x1="${x}" y1="${axisY + 12}" x2="${x}" y2="${yStemEnd}" stroke="${isSel ? '#ffab8f' : '#7d8898'}" stroke-width="${isSel ? 1.9 : 1.2}"></line>
+          <text x="${x}" y="${yLabel}" text-anchor="middle" font-size="16" font-weight="${isSel ? '700' : '600'}" fill="${isSel ? '#ffc4ae' : '#eef1f6'}">${esc(it.shortName)}</text>
+        </g>`;
+    }).join('');
+
+    const axisStart = leftPad - 52;
+    const axisEnd = W - 32;
+    const bandsSvg = bands.map(b => {
+      const bx1 = leftPad + b.from * slotGap - slotGap / 2 + 8;
+      const bx2 = leftPad + b.to * slotGap + slotGap / 2 - 8;
+      const cx = (bx1 + bx2) / 2;
+      return `
+        <line x1="${bx1}" y1="${axisY + 145}" x2="${bx2}" y2="${axisY + 145}" stroke="rgba(255,255,255,0.14)" stroke-width="1"></line>
+        <text x="${cx}" y="${axisY + 162}" text-anchor="middle" font-size="11.5" fill="#8c97a8" font-weight="600">${esc(b.label)}</text>`;
+    }).join('');
+
+    return `
+      <section class="ds-axis-wrap">
+        <div class="ds-axis-board">
+          <div class="ds-axis-board-head">
+            <div>
+              <span class="ds-axis-kicker">${esc(cfg.eyebrow || 'WORLD MODERN DESIGN')}</span>
+              <strong class="ds-axis-title">${esc(cfg.title || '十六种风格 · 一条主干轴')}</strong>
+              <span class="ds-axis-sub">${esc(cfg.subtitle || '')}</span>
+            </div>
+            <div class="ds-axis-tools no-print">
+              <button type="button" class="ds-fit-btn" data-style-fit="1">${fit ? '切换原大滑动' : '适应页面宽度'}</button>
+            </div>
+          </div>
+          <div class="ds-axis-scroll${fit ? ' fit' : ''}">
+            <svg class="ds-axis-svg" viewBox="0 0 ${W} ${H}" ${fit ? '' : `width="${W}" height="${H}"`} style="${fit ? '' : `min-width:${W}px`}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="世界现代设计十六种风格主干时间轴">
+              <defs>
+                <marker id="dsAxisArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#aeb8c7"></path>
+                </marker>
+              </defs>
+              <line x1="${axisStart}" y1="${axisY}" x2="${axisEnd}" y2="${axisY}" stroke="rgba(214,222,235,0.6)" stroke-width="2" marker-end="url(#dsAxisArrow)"></line>
+              ${nodesSvg}
+              ${bandsSvg}
+            </svg>
+          </div>
+          <p class="ds-axis-caption">${esc(cfg.summary || '')}</p>
+        </div>
+
+        <section class="card ds-detail" style="border-left-color:${esc(selected.color)}" aria-live="polite">
+          <div class="ds-detail-head">
+            <div>
+              <div class="ds-detail-meta">
+                <span class="ds-color-chip"><i style="background:${esc(selected.color)}"></i>${esc(selected.shortName)}</span>
+                <span class="pill">${esc(selected.range)}</span>
+                <span class="pill">${esc(selected.region)}</span>
+              </div>
+              <h2>${esc(selected.name)}</h2>
+            </div>
+            <div class="actions no-print">
+              <button type="button" class="btn" data-style-jump-unit="${selected.unitIndex}">跳到对应框架单元</button>
+              <button type="button" class="btn" data-framework-mode="panorama">查看全景长图</button>
+            </div>
+          </div>
+          <div class="ds-visual-block">
+            <div class="ds-palette-bar">${selected.palette.map(c => `<span style="background:${esc(c)}" title="${esc(c)}"></span>`).join('')}</div>
+            <div class="ds-palette-hexes">${selected.palette.map(c => `<code>${esc(c)}</code>`).join('')}</div>
+            <div class="ds-visual-tags">${selected.visual.map(v => `<span class="ds-visual-tag">${esc(v)}</span>`).join('')}</div>
+          </div>
+          <div class="ds-detail-grid">
+            <div>
+              <h4>代表人物 / 机构</h4>
+              <p>${esc(selected.people.join('、'))}</p>
+            </div>
+            <div>
+              <h4>代表作品与事件</h4>
+              <ul>${selected.works.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+            </div>
+            <div>
+              <h4>核心评价与考点提醒</h4>
+              <ul>${selected.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="ds-grid-section">
+          <div class="art-era-overview-head">
+            <h2>十六种风格 · 视觉速查色卡</h2>
+            <span>点击任意卡片定位到上方主轴与详情</span>
+          </div>
+          <div class="ds-style-grid">
+            ${items.map((it, i) => `
+              <article class="ds-style-card${it.id === selected.id ? ' active' : ''}" data-style-card="${esc(it.id)}" role="button" tabindex="0" style="${it.id === selected.id ? `border-color:${esc(it.color)}` : ''}">
+                <div class="ds-card-top">
+                  <span class="ds-card-dot" style="background:${esc(it.color)}"></span>
+                  <span class="ds-card-year">${esc(it.yearLabel)}</span>
+                  <span class="ds-card-idx">${String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <h3>${esc(it.shortName)}</h3>
+                <div class="ds-mini-palette">${it.palette.map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div>
+                <p class="ds-card-visual">${esc(it.visual.join(' · '))}</p>
+                <p class="ds-card-people">${esc(it.people.slice(0, 2).join('、'))}</p>
+              </article>`).join('')}
+          </div>
+        </section>
+      </section>`;
+  }
+
   function frameworkView() {
     const subject = D.framework.subjects.find(x => x.id === state.subject) || D.framework.subjects[0];
-    const isPanorama = state.frameworkMode !== 'list';
+    const mode = state.frameworkMode || 'panorama';
+    const isStyles = mode === 'styles' && subject.id === 'world';
+    const isList = mode === 'list' && !isStyles;
     return `
       <div class="page-head">
         <h1>中外设计史框架</h1>
-        <p>按历史线索组织中国工艺美术史与世界现代设计史；设计概论、方法、批评和当代议题已拆到独立的“设计学概论”模块。</p>
+        <p>按历史线索组织中国工艺美术史与世界现代设计史；设计概论、方法、批评和当代议题已拆到独立的“设计学概论”模块。世界现代设计史支持「风格时间轴」「全景长图」「列表框架」三种视角。</p>
       </div>
-      <div class="fw-toolbar">
+      <div class="fw-toolbar no-print">
         <div class="segmented">
           ${D.framework.subjects.map(x => `<button class="${x.id === subject.id ? 'active' : ''}" data-subject="${x.id}">${esc(x.name.split(' / ')[0])}</button>`).join('')}
         </div>
         <div class="segmented">
-          <button class="${!isPanorama ? 'active' : ''}" data-framework-mode="list">列表框架</button>
-          <button class="${isPanorama ? 'active' : ''}" data-framework-mode="panorama">全景长图</button>
+          <button class="${isStyles ? 'active' : ''}" data-framework-mode="styles">风格时间轴</button>
+          <button class="${!isStyles && !isList ? 'active' : ''}" data-framework-mode="panorama">全景长图</button>
+          <button class="${isList ? 'active' : ''}" data-framework-mode="list">列表框架</button>
         </div>
       </div>
-      ${isPanorama ? frameworkPanoramaView(subject) : frameworkListView(subject)}`;
+      ${isStyles ? designStyleAxisView() : (isList ? frameworkListView(subject) : frameworkPanoramaView(subject))}`;
   }
 
   function choiceBody(q, r) {
@@ -2213,6 +2366,8 @@
     const frameworkModeBtn = event.target.closest('[data-framework-mode]');
     if (frameworkModeBtn) {
       state.frameworkMode = frameworkModeBtn.dataset.frameworkMode;
+      if (state.frameworkMode === 'styles') state.subject = 'world';
+      if (state.frameworkMode !== 'list') state.frameworkHighlightIndex = null;
       render();
       return;
     }
@@ -2220,7 +2375,42 @@
     const subjectBtn = event.target.closest('[data-subject]');
     if (subjectBtn) {
       state.subject = subjectBtn.dataset.subject;
+      state.frameworkHighlightIndex = null;
+      if (state.subject === 'china' && state.frameworkMode === 'styles') state.frameworkMode = 'panorama';
       render();
+      return;
+    }
+
+    const styleFitBtn = event.target.closest('[data-style-fit]');
+    if (styleFitBtn) {
+      state.designStyleFit = state.designStyleFit === false;
+      render();
+      return;
+    }
+
+    const styleJumpUnitBtn = event.target.closest('[data-style-jump-unit]');
+    if (styleJumpUnitBtn) {
+      const idx = Number(styleJumpUnitBtn.dataset.styleJumpUnit);
+      state.subject = 'world';
+      state.frameworkMode = 'list';
+      state.frameworkHighlightIndex = idx;
+      render();
+      requestAnimationFrame(() => {
+        document.getElementById(`fw-list-unit-${idx}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      return;
+    }
+
+    const styleTarget = event.target.closest('[data-style-node], [data-style-card]');
+    if (styleTarget) {
+      state.designStyleSelected = styleTarget.dataset.styleNode || styleTarget.dataset.styleCard;
+      const wasCard = Boolean(styleTarget.dataset.styleCard);
+      render();
+      if (wasCard) {
+        requestAnimationFrame(() => {
+          document.querySelector('.ds-axis-board')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
       return;
     }
 
@@ -2315,9 +2505,10 @@
       event.preventDefault();
       document.querySelector('[data-compare-apply]')?.click();
     }
-    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('[data-art-node]')) {
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('[data-art-node], [data-style-node], [data-style-card]')) {
       event.preventDefault();
-      event.target.closest('[data-art-node]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      const el = event.target.closest('[data-art-node], [data-style-node], [data-style-card]');
+      el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     }
   });
 
