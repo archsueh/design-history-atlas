@@ -1477,7 +1477,7 @@
     }
     if (q.reviewStatus === 'needs_structural_split') proofBits.push('结构待拆分');
     else if (q.reviewStatus === 'source_rebuilt') proofBits.push('已按底本文本重建');
-    else if (q.reviewStatus === 'needs_proofread') proofBits.push('文字待校对');
+    else if (q.reviewStatus === 'needs_proofread') proofBits.push('解析待校对');
 
     return `
       <article class="paper-q" data-qid="${esc(q.id)}">
@@ -2327,7 +2327,6 @@
               <h4>学习笔记</h4>
               <div>${longText(selected.note)}</div>
             </div>` : ''}
-          ${selected.editorNote ? `<div class="notice">${esc(selected.editorNote)}</div>` : ''}
         </article>` : ''}
     `;
   }

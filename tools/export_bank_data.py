@@ -37,7 +37,7 @@ def main() -> int:
     inputs = [p for p in priv.DEFAULT_INPUTS if p.exists()]
     questions, raw_count = priv.load_and_dedupe(inputs)
     if len(questions) < 800:
-        raise SystemExit(f"expected full bank (~848 questions), got {len(questions)}")
+        raise SystemExit(f"expected full bank (>=800 questions), got {len(questions)}")
 
     clean_questions = []
     for q in questions:
@@ -54,6 +54,8 @@ def main() -> int:
     write_checked("mindmap-trees.json", priv.load_private_mindmap_trees())
 
     timeline = priv.load_private_timeline()
+    for movement in timeline.get("movements", []):
+        movement.pop("editorNote", None)
     timeline["title"] = "世界现代设计运动年表"
     timeline["summary"] = (
         "32 条主干运动已按中英对照人名与具体代表作清洗校对，并按起始年份升序排列；"
