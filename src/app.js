@@ -32,6 +32,18 @@
     return safe;
   }
 
+  function isShortHeading(text) {
+    const t = String(text || '').trim();
+    return t.length > 0 && t.length <= 14 && !/[：。，；！？]/.test(t);
+  }
+
+  function formatAnswerItemBody(text) {
+    if (isShortHeading(text)) {
+      return `<strong class="ans-label">${annotatePronunciation(esc(String(text).trim()))}</strong>`;
+    }
+    return formatAnswerInline(text);
+  }
+
   function formatAnswerHtml(text) {
     const rawLines = String(text || '').split(/\r?\n/);
     const blocks = [];
@@ -51,9 +63,10 @@
         /《[^》]+》.*(?:配套|模拟试题|详解)/.test(s) || /^(?:来源|出处|整理自)[:：]/.test(s)
       );
       if (l1) {
-        listItems.push(`<div class="ans-item l1"><span class="ans-marker">（${l1[1]}）</span><span class="ans-body">${formatAnswerInline(l1[2])}</span></div>`);
+        const subCls = isShortHeading(l1[2]) ? ' is-subhead' : '';
+        listItems.push(`<div class="ans-item l1${subCls}"><span class="ans-marker">（${l1[1]}）</span><span class="ans-body">${formatAnswerItemBody(l1[2])}</span></div>`);
       } else if (l2) {
-        listItems.push(`<div class="ans-item l2"><span class="ans-marker">${l2[1]}</span><span class="ans-body">${formatAnswerInline(l2[2])}</span></div>`);
+        listItems.push(`<div class="ans-item l2"><span class="ans-marker">${l2[1]}</span><span class="ans-body">${formatAnswerItemBody(l2[2])}</span></div>`);
       } else if (isCredit) {
         flushList();
         blocks.push(`<div class="ans-credit">${annotatePronunciation(esc(s))}</div>`);

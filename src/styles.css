@@ -2030,7 +2030,8 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .qb-detail-stem{font-size:14px;line-height:1.75;color:var(--ink);font-weight:500}
 .qb-detail-options{list-style:none;padding:0;margin:10px 0 0;font-size:13.5px;line-height:1.8}
 .qb-detail-options li.is-right{color:var(--ok);font-weight:600}
-.qb-detail-answer{margin-top:12px}
+.qb-detail-answer{margin-top:14px;background:#fff;padding:16px 20px;border:1px solid var(--line)}
+.qb-detail-answer h4{letter-spacing:.04em;font-size:12px;color:var(--ink);padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid var(--line)}
 .qb-choice-ans{margin-bottom:6px;color:var(--ok);font-size:13.5px}
 .qb-exp-block{margin-top:8px}
 .qb-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -2094,15 +2095,18 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 }
 
 /* Answer typography for normalized OCR numbered lists */
-.ans-list{margin:4px 0 10px}
-.ans-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px dashed #e2e7ee;line-height:1.75;break-inside:avoid}
-.ans-item:last-child{border-bottom:0}
-.ans-item.l2{margin-left:26px;padding:3px 0;border-bottom-color:#eef1f5;font-size:13.5px}
+.ans-list{margin:6px 0 10px}
+.ans-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;line-height:1.8;break-inside:avoid}
+.ans-item.l1{padding-top:8px;padding-bottom:8px}
+.ans-item.l1.is-subhead{padding-bottom:2px}
+.ans-item.l2{margin-left:22px;padding:3px 0;font-size:13.5px;color:#232a35}
+.ans-item.l2 + .ans-item.l1{border-top:1px solid #e6ecf3;padding-top:12px;margin-top:6px}
+.ans-item.l2 + .ans-item.l1.is-subhead{border-top:1px solid #e6ecf3}
 .ans-marker{flex:none;min-width:40px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;line-height:inherit}
-.ans-item.l2 .ans-marker{min-width:20px;font-weight:600;color:var(--ink)}
+.ans-item.l2 .ans-marker{min-width:20px;font-weight:600;color:var(--accent)}
 .ans-body{flex:1;min-width:0;overflow-wrap:anywhere}
 .ans-label{color:var(--ink);font-weight:600}
-.ans-p{margin:0 0 9px;line-height:1.75}
+.ans-p{margin:0 0 9px;line-height:1.8}
 .ans-p:last-child{margin-bottom:0}
 
 /* P1: structured lens layer (interpretation separated from exam facts; no border-left bars) */

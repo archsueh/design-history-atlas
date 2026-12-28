@@ -20,6 +20,7 @@ from fill_block_repair import expand_structural_fill_records, has_embedded_fill_
 from fill_repair import repair_fill_answer_separators, repair_fill_question
 from ocr_blank_repair import repair_ocr_blank_positions
 from provenance import load_catalog, merge_source_refs, resolve_source
+from verified_answer_fixes import apply_verified_answer_overrides
 from source_block_repair import expand_structural_choice_records
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -288,6 +289,7 @@ def load_and_dedupe(paths: list[Path]) -> list[dict]:
             q.pop(field, None)
         records.append(public_record(q))
 
+    apply_verified_answer_overrides(records)
     records.sort(key=lambda x: (x.get("subject", ""), x.get("chapter", ""), x.get("type", ""), x.get("question", "")))
     return records, raw_count
 
