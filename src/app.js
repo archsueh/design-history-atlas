@@ -1136,6 +1136,14 @@
           </div>
         </section>
 
+        ${cfg.driverNote ? `
+        <section class="card ds-driver-note">
+          <h3>${esc(cfg.driverNote.title)}</h3>
+          <p class="ds-driver-text">${esc(cfg.driverNote.text)}</p>
+          <ul class="ds-driver-points">${(cfg.driverNote.points || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          ${cfg.driverNote.caveat ? `<p class="ds-driver-caveat">${esc(cfg.driverNote.caveat)}</p>` : ''}
+        </section>` : ''}
+
         <section class="ds-grid-section">
           <div class="art-era-overview-head">
             <h2>十六种风格 · 视觉速查色卡</h2>

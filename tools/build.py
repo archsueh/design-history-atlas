@@ -172,6 +172,10 @@ def validate(data: dict) -> None:
     style_axis = framework.get("styleAxis", {})
     style_items = style_axis.get("items", [])
     require(len(style_items) == 16, "framework.styleAxis needs exactly 16 style nodes")
+    driver_note = style_axis.get("driverNote") or {}
+    require(driver_note.get("title") and driver_note.get("text"), "styleAxis.driverNote needs title/text")
+    require(len(driver_note.get("points") or []) >= 2, "styleAxis.driverNote needs at least 2 points")
+    require(driver_note.get("caveat"), "styleAxis.driverNote needs caveat (non-exam perspective note)")
     style_ids = [x.get("id") for x in style_items]
     require(len(set(style_ids)) == len(style_ids), "styleAxis item ids must be unique")
     world_units_len = next((len(s.get("units", [])) for s in framework["subjects"] if s.get("id") == "world"), 0)

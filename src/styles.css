@@ -1903,3 +1903,16 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   .fw-chapter-card{break-inside:avoid}
   .fw-chapter-points{grid-template-columns:1fr}
 }
+
+/* Style axis driver note (macro mechanism guide) */
+.ds-driver-note{
+  margin-top:14px;
+  background:#fbfaf7;
+  border:1px solid #e7e3d8;
+  border-left:4px solid #b08a4a;
+}
+.ds-driver-note h3{margin:0 0 8px;font-size:15px;color:#2a313c}
+.ds-driver-text{margin:0 0 10px;font-size:13px;line-height:1.75;color:#3d4652}
+.ds-driver-points{margin:0 0 10px;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.7;color:#2f3742}
+.ds-driver-caveat{margin:0;padding-top:8px;border-top:1px dashed #e2dccd;font-size:12px;line-height:1.65;color:#7a6b4d}
+@media print{.ds-driver-note{break-inside:avoid}}
