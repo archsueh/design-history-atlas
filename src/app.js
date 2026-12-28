@@ -12,7 +12,9 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[m]));
   const PRONUNCIATION_HINTS = {
-    '髹': 'xiū'
+    '髹': 'xiū',
+    '窠': 'kē',
+    '瑁': 'mào'
   };
   const annotatePronunciation = html => Object.entries(PRONUNCIATION_HINTS).reduce((result, [char, pinyin]) => {
     const pattern = new RegExp(`${char}(?![（(]${pinyin}[）)])`);

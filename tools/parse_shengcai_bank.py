@@ -29,10 +29,30 @@ SECTION_RE = re.compile(
     r"^(?:[一二三四五六七八九十]+[、.．]\s*)?"
     r"(填空题|选择题|单项选择题|多项选择题|判断题|名词解释|简答题|论述题|材料分析题)"
 )
+# Broad matcher for continuation / title checks.
 QUESTION_RE = re.compile(r"^(\d{1,3})(?:[.、．\s]+|(?=[\u4e00-\u9fff“\"A-Za-z]))\s*(.*)$")
+# Strict matcher for opening a NEW question block: requires an explicit number
+# separator (dot/dunhao/OCR comma) or a separate space; bare "2动" list items do not
+# pass this on their own (see is_new_question for the narrow bare-number fallback).
+NUMBERED_LINE_RE = re.compile(r"^(\d{1,3})(?:\s*[.、．，]\s*|\s+)(.+)$")
+NEW_QUESTION_RE = NUMBERED_LINE_RE
+BARE_NUM_LINE_RE = re.compile(r"^(\d{1,3})(?=[\u4e00-\u9fff])(.+)$")
 OPTION_RE = re.compile(r"^([A-D])\s*[.、．]\s*(.+)$")
 EXAM_REF_RE = re.compile(r"\[([^\]]*(?:大学|学院|研|联考)[^\]]*)\]")
 PAGE_RE = re.compile(r"^===== PAGE \d+ =====$")
+
+# OCR sometimes drops the opening bracket of 【答案】/【解析】 -> "答案】…".
+ANSWER_LINE_RE = re.compile(r"^(?:【答案】|答案】|答\s*[:：])")
+ANSWER_PREFIX_RE = re.compile(r"^(?:【答案】|答案】|答\s*[:：])\s*")
+EXPLANATION_LINE_RE = re.compile(r"^(?:【解析】|解析】)")
+EXPLANATION_PREFIX_RE = re.compile(r"^(?:【解析】|解析】)\s*")
+
+# Running book headers at top of scanned pages (e.g. Tian Zibing workbook).
+RUNNING_HEADER_RE = re.compile(
+    r"^(?:田自秉|《?中国工艺美术史》?|《中国工艺美术史》|"
+    r"配套(?:模拟)?(?:试题|题库).{0,14}|"
+    r".{0,8}配套模拟试题及详解[（(]?[一二三四五六七八九十\d]*[)）]?)$"
+)
 
 TYPE_MAP = {
     "填空题": "fill",
@@ -46,22 +66,107 @@ TYPE_MAP = {
     "材料分析题": "material",
 }
 
+QUESTION_VERB_RE = re.compile(r"^(?:简述|试述|简析|论述|论|分析|谈谈)")
+
+
+def is_running_header_line(line: str) -> bool:
+    s = line.strip()
+    if not s or len(s) > 26 or "。" in s or "：" in s or ":" in s:
+        return False
+    return bool(RUNNING_HEADER_RE.match(s))
+
 
 def clean_lines(text: str) -> list[tuple[int, str]]:
     lines = []
     page = 0
+    page_head_count = 0
     for raw in text.splitlines():
         line = raw.strip()
         m = PAGE_RE.match(line)
         if m:
             page += 1
+            page_head_count = 0
             continue
         if not line or re.fullmatch(r"\d{1,4}", line):
+            continue
+        page_head_count += 1
+        if page_head_count <= 6 and is_running_header_line(line):
             continue
         # PDF extraction can glue question number to a year: "21860年" -> "2 1860年".
         line = re.sub(r"^(\d{1,2})((?:1[6-9]|20)\d{2}\s*年)", r"\1 \2", line)
         lines.append((page, line))
     return lines
+
+
+def is_section_boundary(line: str) -> bool:
+    return (
+        (PART_RE.match(line) and len(line) < 40)
+        or (CHAPTER_RE.match(line) and len(line) < 80)
+        or (SECTION_RE.match(line) and len(line) < 40)
+    )
+
+
+def has_answer_ahead(lines: list[tuple[int, str]], idx: int, max_lines: int = 5) -> bool:
+    """Look ahead up to max_lines non-empty lines for an answer marker, stopping at
+    section headers or at another explicit dot-numbered candidate line."""
+    for j in range(idx + 1, min(len(lines), idx + 1 + max_lines)):
+        s = lines[j][1]
+        if ANSWER_LINE_RE.match(s):
+            return True
+        if is_section_boundary(s):
+            return False
+        if NEW_QUESTION_RE.match(s):
+            return False
+    return False
+
+
+def is_new_question(lines: list[tuple[int, str]], idx: int, expected_no: int | None) -> tuple[bool, re.Match | None]:
+    """Decide whether lines[idx] starts a real new question, returning match with
+    group(1)=number and group(2)=stem body."""
+    if expected_no is None:
+        return False, None
+    line = lines[idx][1]
+
+    m = NEW_QUESTION_RE.match(line)
+    if not m and re.fullmatch(r"\d{1,3}\s*[.、．，]", line):
+        # OCR split the dot-number and its stem onto the next line ("5.\n是唐代…").
+        body_only = line.strip()[:-1].strip()
+        m = re.match(r"^(\d{1,3})(\s*)$", body_only + " ")
+    if m:
+        number = int(m.group(1))
+        body = m.group(2).strip()
+        seq_ok = (number == expected_no) or (number == 1 and expected_no == 1)
+        # Allow a small forward jump only when a strong answer marker is within 3 lines
+        # (covers one question number dropped by OCR without letting inner items jump).
+        if not seq_ok and expected_no < number <= expected_no + 2:
+            seq_ok = has_answer_ahead(lines, idx, max_lines=3)
+        if seq_ok:
+            if has_answer_ahead(lines, idx, max_lines=5):
+                return True, m
+            # Rare source omission of "答：" (verified on p.27): short "简述…" stem
+            # directly followed by a (1)/① body line.
+            if body and QUESTION_VERB_RE.match(body) and len(body) <= 45 and idx + 1 < len(lines):
+                nxt = lines[idx + 1][1]
+                if re.match(r"^(?:[（(]\s*1\s*[)）]|[①])", nxt):
+                    return True, m
+        return False, None
+
+    # Narrow bare-number fallback: only a short title-like line (no period, <= 28 chars)
+    # matching expected_no with an answer marker immediately within next 3 lines before
+    # any other numbered line. Rejects inner answer items such as "2构图…" / "7表号纹".
+    bm = BARE_NUM_LINE_RE.match(line)
+    if bm:
+        number = int(bm.group(1))
+        body = bm.group(2).strip()
+        if number == expected_no and len(body) <= 28 and "。" not in body and body:
+            for j in range(idx + 1, min(len(lines), idx + 4)):
+                s = lines[j][1]
+                if ANSWER_LINE_RE.match(s):
+                    synth = re.match(r"^(\d{1,3})(.+)$", line)
+                    return True, synth
+                if is_section_boundary(s) or NUMBERED_LINE_RE.match(s) or BARE_NUM_LINE_RE.match(s):
+                    break
+    return False, None
 
 
 def normalize_join(lines: list[str]) -> str:
@@ -87,6 +192,8 @@ def parse_file(path: Path, source_meta: dict | None, subject: str = "world") -> 
     q_type = ""
     expected_no = None
     chapter_title_pending = False
+    section_header_pending = False
+    section_first_lines = 0
     current: dict | None = None
     mode = "question"  # question | answer | explanation
     records: list[dict] = []
@@ -97,7 +204,7 @@ def parse_file(path: Path, source_meta: dict | None, subject: str = "world") -> 
         question = normalize_join(block["questionLines"])
         answer = normalize_join(block["answerLines"])
         explanation = normalize_join(block["explanationLines"])
-        if len(question) < 3 or (not answer and not explanation):
+        if not question or (not answer and not explanation):
             return
         question, refs = split_exam_refs(question)
         options = []
@@ -119,9 +226,7 @@ def parse_file(path: Path, source_meta: dict | None, subject: str = "world") -> 
         answer_match = re.match(r"^【答案】\s*(.*?)(?:\n【解析】|$)", answer, re.S)
         if answer_match:
             answer_value = answer_match.group(1).strip()
-        elif answer_value.startswith("答："):
-            answer_value = answer_value[2:].strip()
-        elif answer_value.startswith("答:"):
+        elif answer_value.startswith("答：") or answer_value.startswith("答:"):
             answer_value = answer_value[2:].strip()
 
         qid_seed = f"{path.name}:{block.get('number')}:{stem[:80]}"
@@ -149,7 +254,8 @@ def parse_file(path: Path, source_meta: dict | None, subject: str = "world") -> 
             "reviewStatus": "needs_proofread",
         })
 
-    for page, line in lines:
+    for idx in range(len(lines)):
+        page, line = lines[idx]
         pm = PART_RE.match(line)
         cm = CHAPTER_RE.match(line)
         sm = SECTION_RE.match(line)
@@ -163,6 +269,7 @@ def parse_file(path: Path, source_meta: dict | None, subject: str = "world") -> 
             q_type = ""
             expected_no = None
             chapter_title_pending = False
+            section_header_pending = False
             continue
 
         if cm and len(line) < 80:
@@ -173,10 +280,11 @@ def parse_file(path: Path, source_meta: dict | None, subject: str = "world") -> 
             section = ""
             q_type = ""
             expected_no = None
+            section_header_pending = False
             continue
 
         if chapter_title_pending and current is None and not sm and len(line) <= 50:
-            if not QUESTION_RE.match(line) and not line.startswith("【"):
+            if not NEW_QUESTION_RE.match(line) and not line.startswith("【"):
                 chapter = f"{chapter} {line}".strip()
                 chapter_title_pending = False
                 continue
@@ -189,41 +297,62 @@ def parse_file(path: Path, source_meta: dict | None, subject: str = "world") -> 
             q_type = TYPE_MAP.get(section, "unknown")
             expected_no = 1
             mode = "question"
+            section_header_pending = True
+            section_first_lines = 0
             continue
 
-        qm = QUESTION_RE.match(line)
         starts_question = False
-        if qm and q_type and expected_no is not None:
-            try:
-                number = int(qm.group(1))
-            except ValueError:
-                number = -1
-            if number == expected_no or (expected_no == 1 and number == 1):
-                starts_question = True
+        qm = None
+        num_val = None
+        isq, qm = is_new_question(lines, idx, expected_no)
+        if isq and qm:
+            starts_question = True
+            num_val = int(qm.group(1))
+            body_text = qm.group(2).strip()
+        elif (
+            section_header_pending
+            and current is None
+            and expected_no == 1
+            and section_first_lines < 3
+            and len(line) <= 50
+            and not line.startswith(("【", "（", "("))
+            and (QUESTION_VERB_RE.match(line) or "。" in line or "？" in line)
+            and has_answer_ahead(lines, idx, max_lines=4)
+        ):
+            # Source omitted the leading "1." after a section header (verified on p.27 / p.42).
+            starts_question = True
+            num_val = 1
+            body_text = line
+        section_header_pending = False
+        section_first_lines += 1
 
         if starts_question:
             finalize(current)
             chapter_title_pending = False
-            expected_no = int(qm.group(1)) + 1
+            expected_no = int(num_val) + 1
             current = {
-                "number": int(qm.group(1)),
+                "number": int(num_val),
                 "pageStart": page,
-                "questionLines": [qm.group(2).strip()],
+                "questionLines": [body_text] if body_text else [],
                 "answerLines": [],
                 "explanationLines": [],
             }
-            mode = "question"
+            mode = (
+                "answer"
+                if (isq and not has_answer_ahead(lines, idx, max_lines=5))
+                else "question"
+            )
             continue
 
         if current is None:
             continue
 
-        if line.startswith("【解析】"):
+        if EXPLANATION_LINE_RE.match(line):
             mode = "explanation"
-            current["explanationLines"].append(line.replace("【解析】", "", 1).strip())
-        elif line.startswith("【答案】") or line.startswith("答：") or line.startswith("答:"):
+            current["explanationLines"].append(EXPLANATION_PREFIX_RE.sub("", line, count=1).strip())
+        elif ANSWER_LINE_RE.match(line):
             mode = "answer"
-            cleaned = re.sub(r"^(【答案】|答：|答:)\s*", "", line)
+            cleaned = ANSWER_PREFIX_RE.sub("", line, count=1)
             current["answerLines"].append(cleaned)
         elif mode == "question":
             current["questionLines"].append(line)

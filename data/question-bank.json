@@ -1,68 +1,8 @@
 {
  "version": 1,
- "rawRecordCount": 1062,
+ "rawRecordCount": 1128,
  "description": "去重合并后的完整题库（含 OCR 校正、填空补示与底本页码溯源）；整理自公开流传复习资料，版权归原作者所有。",
  "questions": [
-  {
-   "id": "sq-84143f9694dbe08e",
-   "type": "essay",
-   "subject": "china",
-   "question": "味：指装饰味，汉代的纹样具有独特的风格，即样式化的装饰美。这种装饰美富有韵味，耐人寻味。\n（2）汉代的装饰图案表现手法有四个特点：\n1变形的处理上应用了剪切法。汉代图案在刻画形象方面，多用剪影法的侧面处理，因此它侧重于观察物象的特征和性格，表现其典型的动态。\n2构图的处理上应用了分割法。装饰画法多用线作分割处理，有画像石的分割直线，尤漆器、织锦的云气纹曲线。即运用散点透视，达到连续展开的效果，又取得穿插组合的统一的效果。\n③装饰的处理上应用了填充法。汉代的装饰是空间填物，不流余白。画像石的人物之间，漆器、织锦的云气纹之间，大多填以各种动物，或填以文字。大小相宜，动静相间，交映成趣。\n4材料的处理上应用了减地法。减地法主要应用于石刻。画像石多用保留装饰的物象，而剔去纹样以外的空间，既省工省料，又取得了良好的艺术效果。\n2.试述宋代各窑场的特点",
-   "options": [],
-   "answerText": "（1）汝窑青瓷：汝窑烧制的青瓷，含铁量适当，烧制过程中火焰控制适度，釉色呈现出一种淡淡的天青色，它不以装饰为重，仅以釉色作为美化器体的手段。\n（2）哥窑青瓷：哥窑瓷器釉色有粉青、米色、灰青色等，以粉青色为正色，其特征是釉面布满龟裂的纹片，称“开片”\n（3）官窑青瓷：官窑釉色以粉青为主，色调淡雅含蓄，一般很少施加纹饰，除了有蟹爪纹开片，还有“紫口铁足”的特点。\n（4）钓窑青瓷：突出的釉色变化就是复色釉的烧制，即通常所说的“窑变”\n（5）龙泉窑青瓷：以粉青釉和梅子青作为独特的瓷器风格。\n（6）耀州窑青瓷：胎厚，花纹深刻，纹饰有坡度，具有浑厚、粗放的民间艺术特色。\n（7）定窑白瓷：瓷釉层薄，滑腻滋润，釉色白中透着微黄，定窑的刻印装饰纹样在白釉中掩映生辉，别具一格，定窑瓷器的装饰题材以花卉为主\n（8）磁州窑所烧白釉黑花瓶最有特色，磁州窑瓷器装饰手法多样，有刻画、剔花、剔刻填花、珍珠地、“铁釉画花”等。\n（9）建州黑瓷以兔毫釉为代表。吉州窑黑瓷，釉色上往往有黑、褐、黄等深浅变化，即所谓“斑增斑”“油滴斑”等。\n田自秉《中国工艺美术史》配套模拟试题及详解（二）",
-   "explanation": "",
-   "chapter": "",
-   "section": "论述题",
-   "examRefs": [],
-   "reviewStatus": "needs_proofread",
-   "correctionCount": 0,
-   "fillBlankLoss": false,
-   "fillRepairCodes": [],
-   "answerRepairCodes": [],
-   "answerKeyBlob": "",
-   "sourceRebuild": {},
-   "sourceDocId": "e7fdb836c0",
-   "sourcePage": 47,
-   "sourceLocator": "PDF p.47；OCR p0047",
-   "sourceRefs": [
-    {
-     "docId": "e7fdb836c0",
-     "page": 47
-    }
-   ],
-   "duplicateCount": 1
-  },
-  {
-   "id": "sq-0b2ff33a29d144b4",
-   "type": "essay",
-   "subject": "china",
-   "question": "画像石的成就与地位田像石不仅是汉代以前中国古典美术艺术发展的巅峰，而且对汉代以后的美术艺术也产生了深远的影响，在中国美术史上占有承前启后的重要地位。在艺术形式上它上承战国绘画古朴之风，下开魏普风度艺术之先河，奠定了中国画的基本法规和规范，成为我国文化艺术中杰出的代表和文化艺术瑰宝\n（2）画像砖\n1画像砖的含义画像砖即用拍印和模印方法制成的图像砖，形状分为大型空心砖和实心的扁方砖两类，是秦汉时代的一种建筑装饰构件。秦汉至西汉初期，多用于装饰宫殿街舍的阶基：西汉中期以后，主要用于装饰墓室壁画：东汉则是画像砖艺术的鼎盛时期。\n②画像砖的内容a．反映汉代农业、副业、手工业和商业。如播种、收割、春米、酿酒、盐井、桑园、采莲、市井等为主题的画像砖。这类画像砖，内容最为丰富，颜具研究价值。\nb.表现墓主身份和经历。如车骑出巡图、挽剑起舞图等。画像砖的墓主多为当地的豪强显贵。\nc.表现当时社会生活和政治制度。诸如以市集、杂技、讲学授经、尊贤养老等为主题的画像砖。\nd.表现墓主享乐生活。诸如宴饮、庭院、盾厨、乐舞、白戏等画像砖。这也从一定的角度反映了汉代建筑、民俗风情等的实际情况。\ne.表现当时神话传说和迷信思想。诸如伏羲、女娲、日月、仙人六博等。\n3画像砖的成就与地位画像砖形制多样、图案精彩、主题丰富，深刻反映了汉代的社会风情和审美风格，是中国美术发展史上的一座里程碑。\n3.论敦煌石窟、云冈石窟和龙门石窟的艺术成就。清华大学2004年研",
-   "options": [],
-   "answerText": "敦煌莫高窟、山西大同云冈石窟和河南洛阳龙门石窟被称为中国古代三大著名石窟，皆以佛教造像著名。\n（1）敦煌莫高窟是我国最重要的一处石窟寺。至今尚存492个洞窟，保存着历代塑像2400余身，壁画约\n45000平方米。莫高窟集建筑、雕塑、绘画于一体，十六国至明清都有建造，是中国佛教美术的宝库。莫高算保存的千余年历代壁画和彩塑，全面系统地反映了中国佛教艺术从5世纪到14世纪的发展演变过程。\n（2）云冈石窟现存大小造像50000余驱，是由北魏皇室开端的第一所大型石窟。最早由沙门统昙曜主持开凿5所，就尾雕造佛像，即今天的云冈16～20篇，通称昙曜五篇。其雕像雄伟粗壮，面形方圆，鼻梁直挺，衣纹简洁流畅，反映出中亚造像的特色。\n（3）龙门石窟是北魏迁都洛阳后再次开凿的一处右篇。北魏时的代表洞窟有宾阳洞（又称宾阳三洞）、古阳洞等。其造像多为身材秀挺、面容瘦削的秀骨清像，服饰为宽服大袍、衣博带，表情显得温和而世俗化。艺术风格从云冈的浑厚粗转向优雅端庄，更具民族特点和中原风格，是形成中国式佛教艺术体系过程中的重要一环。\n龙门石窟在唐代再次成为大规模宗教活动的中心，其中最重要的石刻造像是奉先寺造像，巨大的规模和完美的造像均是石窟艺术中罕见的",
-   "explanation": "",
-   "chapter": "",
-   "section": "论述题",
-   "examRefs": [
-    "山东大学2007年研"
-   ],
-   "reviewStatus": "needs_proofread",
-   "correctionCount": 21,
-   "fillBlankLoss": false,
-   "fillRepairCodes": [],
-   "answerRepairCodes": [],
-   "answerKeyBlob": "",
-   "sourceRebuild": {},
-   "sourceDocId": "e7fdb836c0",
-   "sourcePage": 7,
-   "sourceLocator": "PDF p.7；OCR p0007",
-   "sourceRefs": [
-    {
-     "docId": "e7fdb836c0",
-     "page": 7
-    }
-   ],
-   "duplicateCount": 1
-  },
   {
    "id": "sq-ffbe603f08713ec2",
    "type": "essay",
@@ -95,12 +35,43 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-ab4ba80b6e23028c",
+   "type": "essay",
+   "subject": "china",
+   "question": "论敦煌石窟、云冈石窟和龙门石窟的艺术成就。清华大学2004年研",
+   "options": [],
+   "answerText": "敦煌莫高窟、山西大同云冈石窟和河南洛阳龙门石窟被称为中国古代三大著名石窟，皆以佛教造像著名。\n（1）敦煌莫高窟是我国最重要的一处石窟寺。至今尚存492个洞窟，保存着历代塑像2400余身，壁画约\n45000平方米。莫高窟集建筑、雕塑、绘画于一体，十六国至明清都有建造，是中国佛教美术的宝库。莫高算保存的千余年历代壁画和彩塑，全面系统地反映了中国佛教艺术从5世纪到14世纪的发展演变过程。\n（2）云冈石窟现存大小造像50000余驱，是由北魏皇室开端的第一所大型石窟。最早由沙门统昙曜主持开凿5所，就尾雕造佛像，即今天的云冈16～20篇，通称昙曜五篇。其雕像雄伟粗壮，面形方圆，鼻梁直挺，衣纹简洁流畅，反映出中亚造像的特色。\n（3）龙门石窟是北魏迁都洛阳后再次开凿的一处右篇。北魏时的代表洞窟有宾阳洞（又称宾阳三洞）、古阳洞等。其造像多为身材秀挺、面容瘦削的秀骨清像，服饰为宽服大袍、衣博带，表情显得温和而世俗化。艺术风格从云冈的浑厚粗转向优雅端庄，更具民族特点和中原风格，是形成中国式佛教艺术体系过程中的重要一环。\n龙门石窟在唐代再次成为大规模宗教活动的中心，其中最重要的石刻造像是奉先寺造像，巨大的规模和完美的造像均是石窟艺术中罕见的",
+   "explanation": "",
+   "chapter": "",
+   "section": "论述题",
+   "examRefs": [
+    "山东大学2007年研"
+   ],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 21,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 7,
+   "sourceLocator": "PDF p.7；OCR p0007",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 7
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-d909dd372daf1f6b",
    "type": "essay",
    "subject": "china",
    "question": "试论汉代画像石、画像砖的艺术特点。",
    "options": [],
-   "answerText": "（1）画像石\n①画像石的含义画像石是汉代地下墓室、墓地祠堂、墓阁和庙等建筑上雕刻画像的建筑构石，其所属建筑，绝大多数为丧葬礼制性建筑。因此，汉画像石在本质上是一种祭祀性丧葬艺术\n②画像石的内容汉画像石内容丰富，取材广泛，从各个不同的角度反映了汉代的社会状况、风王民情、典章制度、宗教信仰等。大致可以分为三类：\na.丰富多彩的现实生活。如迎来送往、车骑出行、迎宾拜竭、庵厨宴饮、乐舞杂技等，它广泛地反映出墓主生前拥有的各种财富资产情况，从山林田池到宅第高楼等，将这些内容都总汇起来便可构成一幅完整的庄园经济图。\nb.垂教后世的历史故事。汉代先民善于思想和崇拜，人们在接受君君臣臣、父父子子、忠君孝亲的伦理道德束缚，在对贤君明臣、武功爵勋、贞节烈女、殖国刺客顶礼膜拜的同时，对成神为仙也充满激情，对天地山川等自然之神也尊崇有加。\nc.雄奇瑰丽的神仙世界。为了死后能够得道升仙，充满想象力的先民把龙、虎、鹿等神奇动物作为升仙的骑乘工具。这些内容的画像，表达了墓主希望死后能升仙和享受仙境生活的强烈愿望。",
+   "answerText": "（1）画像石\n①画像石的含义画像石是汉代地下墓室、墓地祠堂、墓阁和庙等建筑上雕刻画像的建筑构石，其所属建筑，绝大多数为丧葬礼制性建筑。因此，汉画像石在本质上是一种祭祀性丧葬艺术\n②画像石的内容汉画像石内容丰富，取材广泛，从各个不同的角度反映了汉代的社会状况、风王民情、典章制度、宗教信仰等。大致可以分为三类：\na.丰富多彩的现实生活。如迎来送往、车骑出行、迎宾拜竭、庵厨宴饮、乐舞杂技等，它广泛地反映出墓主生前拥有的各种财富资产情况，从山林田池到宅第高楼等，将这些内容都总汇起来便可构成一幅完整的庄园经济图。\nb.垂教后世的历史故事。汉代先民善于思想和崇拜，人们在接受君君臣臣、父父子子、忠君孝亲的伦理道德束缚，在对贤君明臣、武功爵勋、贞节烈女、殖国刺客顶礼膜拜的同时，对成神为仙也充满激情，对天地山川等自然之神也尊崇有加。\nc.雄奇瑰丽的神仙世界。为了死后能够得道升仙，充满想象力的先民把龙、虎、鹿等神奇动物作为升仙的骑乘工具。这些内容的画像，表达了墓主希望死后能升仙和享受仙境生活的强烈愿望。\n3画像石的成就与地位田像石不仅是汉代以前中国古典美术艺术发展的巅峰，而且对汉代以后的美术艺术也产生了深远的影响，在中国美术史上占有承前启后的重要地位。在艺术形式上它上承战国绘画古朴之风，下开魏普风度艺术之先河，奠定了中国画的基本法规和规范，成为我国文化艺术中杰出的代表和文化艺术瑰宝\n（2）画像砖\n①画像砖的含义画像砖即用拍印和模印方法制成的图像砖，形状分为大型空心砖和实心的扁方砖两类，是秦汉时代的一种建筑装饰构件。秦汉至西汉初期，多用于装饰宫殿街舍的阶基：西汉中期以后，主要用于装饰墓室壁画：东汉则是画像砖艺术的鼎盛时期。\n②画像砖的内容a．反映汉代农业、副业、手工业和商业。如播种、收割、春米、酿酒、盐井、桑园、采莲、市井等为主题的画像砖。这类画像砖，内容最为丰富，颜具研究价值。\nb.表现墓主身份和经历。如车骑出巡图、挽剑起舞图等。画像砖的墓主多为当地的豪强显贵。\nc.表现当时社会生活和政治制度。诸如以市集、杂技、讲学授经、尊贤养老等为主题的画像砖。\nd.表现墓主享乐生活。诸如宴饮、庭院、盾厨、乐舞、白戏等画像砖。这也从一定的角度反映了汉代建筑、民俗风情等的实际情况。\ne.表现当时神话传说和迷信思想。诸如伏羲、女娲、日月、仙人六博等。\n（3）画像砖的成就与地位画像砖形制多样、图案精彩、主题丰富，深刻反映了汉代的社会风情和审美风格，是中国美术发展史上的一座里程碑。",
    "explanation": "",
    "chapter": "",
    "section": "论述题",
@@ -184,18 +155,47 @@
    "duplicateCount": 1
   },
   {
-   "id": "sq-f102dca713d8ac06",
+   "id": "sq-7c0e303b91c8aeb9",
    "type": "essay",
    "subject": "china",
-   "question": "试述汉代工艺美术的装饰风格和装饰图案手法。",
+   "question": "试述宋代各窑场的特点",
    "options": [],
-   "answerText": "（1）汉代的装饰风格可以用质、动、紧、味四个字来概括：\n①质：具有古拙、朴质的特点；但古拙而不某板，朴质而不简陋。",
+   "answerText": "（1）汝窑青瓷：汝窑烧制的青瓷，含铁量适当，烧制过程中火焰控制适度，釉色呈现出一种淡淡的天青色，它不以装饰为重，仅以釉色作为美化器体的手段。\n（2）哥窑青瓷：哥窑瓷器釉色有粉青、米色、灰青色等，以粉青色为正色，其特征是釉面布满龟裂的纹片，称“开片”\n（3）官窑青瓷：官窑釉色以粉青为主，色调淡雅含蓄，一般很少施加纹饰，除了有蟹爪纹开片，还有“紫口铁足”的特点。\n（4）钧窑青瓷：突出的釉色变化就是复色釉的烧制，即通常所说的“窑变”\n（5）龙泉窑青瓷：以粉青釉和梅子青作为独特的瓷器风格。\n（6）耀州窑青瓷：胎厚，花纹深刻，纹饰有坡度，具有浑厚、粗放的民间艺术特色。\n（7）定窑白瓷：瓷釉层薄，滑腻滋润，釉色白中透着微黄，定窑的刻印装饰纹样在白釉中掩映生辉，别具一格，定窑瓷器的装饰题材以花卉为主\n（8）磁州窑所烧白釉黑花瓶最有特色，磁州窑瓷器装饰手法多样，有刻画、剔花、剔刻填花、珍珠地、“铁釉画花”等。\n（9）建州黑瓷以兔毫釉为代表。吉州窑黑瓷，釉色上往往有黑、褐、黄等深浅变化，即所谓“玳瑁斑”“油滴斑”等。",
    "explanation": "",
    "chapter": "",
    "section": "论述题",
    "examRefs": [],
    "reviewStatus": "needs_proofread",
-   "correctionCount": 0,
+   "correctionCount": 2,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 47,
+   "sourceLocator": "PDF p.47；OCR p0047",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 47
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-f102dca713d8ac06",
+   "type": "essay",
+   "subject": "china",
+   "question": "试述汉代工艺美术的装饰风格和装饰图案手法。",
+   "options": [],
+   "answerText": "（1）汉代的装饰风格可以用质、动、紧、味四个字来概括：\n①质：具有古拙、朴质的特点；但古拙而不呆板，朴质而不简陋。\n②动：流动的云气纹，使装饰面产生多样的变化。生动的飞禽走兽，富有劲健的生命力。漆器、织锦、金银错的装饰，都使人产生一种动感。\n③紧：汉代的装饰是满而不乱，多而不散，是紧中求疏，疏中有密。紧凑而不繁，填充而不堆砌。\n④味：指装饰味，汉代的纹样具有独特的风格，即样式化的装饰美。这种装饰美富有韵味，耐人寻味。\n（2）汉代的装饰图案表现手法有四个特点：\n①变形的处理上应用了剪切法。汉代图案在刻画形象方面，多用剪影法的侧面处理，因此它侧重于观察物象的特征和性格，表现其典型的动态。\n②构图的处理上应用了分割法。装饰画法多用线作分割处理，有画像石的分割直线，尤漆器、织锦的云气纹曲线。即运用散点透视，达到连续展开的效果，又取得穿插组合的统一的效果。\n③装饰的处理上应用了填充法。汉代的装饰是空间填物，不流余白。画像石的人物之间，漆器、织锦的云气纹之间，大多填以各种动物，或填以文字。大小相宜，动静相间，交映成趣。\n④材料的处理上应用了减地法。减地法主要应用于石刻。画像石多用保留装饰的物象，而剔去纹样以外的空间，既省工省料，又取得了良好的艺术效果。",
+   "explanation": "",
+   "chapter": "",
+   "section": "论述题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 1,
    "fillBlankLoss": false,
    "fillRepairCodes": [],
    "answerRepairCodes": [],
@@ -239,6 +239,35 @@
     {
      "docId": "e7fdb836c0",
      "page": 5
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-7b729ea409243449",
+   "type": "short",
+   "subject": "china",
+   "question": "分析唐代工艺美术的若干特点",
+   "options": [],
+   "answerText": "（1）人的意识解放。唐代是我国封建社会高度发展的时期，生产的发展和经济的繁荣，成为当时世界上的最强国，人们充满自信，采取对外开放的策略，人的思想意识得到解放。\n（2）装饰的生活情趣化。唐代的装饰，改变了以前以动物纹占主导地位的传统特色，开始面向自然，面向生活，富有浓厚的生活情趣，摆脱了拘谨、冷静、神秘、威严的气氛，使人感到自由，舒展，活泼，亲切。不只反映了当时的生活风貌，更表现了艺术的写实手法。\n（3）多种装饰技法的应用。唐代工艺美术的制作技巧多种多样，丰富多彩。从造型上看唐代工艺美术的艺术制作多较大弧度的外向曲线。唐代的装饰纹样早期秀美工整，中期富丽丰满，晚期洗练简谱。卷草是唐代装饰纹样中应用最广的一种，血卷草以牡丹为主题。\n总之，唐代工艺美术的艺术风格，具有博大清新、华丽丰满的特点。",
+   "explanation": "",
+   "chapter": "",
+   "section": "简答题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 46,
+   "sourceLocator": "PDF p.46；OCR p0046",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 46
     }
    ],
    "duplicateCount": 1
@@ -307,7 +336,7 @@
    "subject": "china",
    "question": "原始艺术和原始人类的生活有什么关系",
    "options": [],
-   "answerText": "（1）原始艺术和原始人类的生活有密切的关系原始艺术是原始人类生活的直接表现或反映，对生活寄予的美好向往。在纹饰上，一般会选用和生活息息相关的人和事物作为原形，如动物纹、人面纹等，这是因为他们在渔猎生活中，对这些动物比较熟悉。在客观上有利于再现生活中的场景，在主观上体现了当时的人们对其中的一些动物有某种原始宗教性崇拜。\n（2）举例\n①庙底沟类型以河南陕县庙底沟的发现为代表。在半坡类型的基础上发展起来的，水平较高，影响也较大。从造型上看，庙底沟典型器型为“小底鼓腹”，有折唇和敛口两种。从纹饰上来看，一变半坡类型的直线纹为曲线纹，广泛使用曲线和圆点，形成活泼多边的装饰效果。出现蛇纹装饰。",
+   "answerText": "（1）原始艺术和原始人类的生活有密切的关系原始艺术是原始人类生活的直接表现或反映，对生活寄予的美好向往。在纹饰上，一般会选用和生活息息相关的人和事物作为原形，如动物纹、人面纹等，这是因为他们在渔猎生活中，对这些动物比较熟悉。在客观上有利于再现生活中的场景，在主观上体现了当时的人们对其中的一些动物有某种原始宗教性崇拜。\n（2）举例\n①庙底沟类型以河南陕县庙底沟的发现为代表。在半坡类型的基础上发展起来的，水平较高，影响也较大。从造型上看，庙底沟典型器型为“小底鼓腹”，有折唇和敛口两种。从纹饰上来看，一变半坡类型的直线纹为曲线纹，广泛使用曲线和圆点，形成活泼多边的装饰效果。出现蛇纹装饰。\n②马家窑文化受仰韶文化影响，主要出现在甘肃，青海地区。有马家窑型、半山型和马厂型三种类型。\na.马家窑型：马家窑型在庙底沟的基础上获得了更高的发展。从造型上，较前更为丰富多样。从纹饰上，将曲线纹发展到了极致。其中以旋涡纹最为典型。\nb.半山型：以甘肃宁定半山的发现为代表，其造型和装饰技术都到达了彩陶工艺的顶峰。造型短胖敦厚，纹饰根据不同装饰部位做不同的处理。\nc马厂型：首见于青海乐都马广。马厂类型的墓葬发现最多，随葬品以彩陶为主。马广早期陶器组合以彩陶双耳罐、小粗陶双耳罐为主，流行黑红两彩和锯齿纹，某些因素和半山陶器颜相类似。中期彩陶壶由肥变瘦，颈部逐渐加长，腹微内收。晚期彩陶壶更显瘦长，腹部内收明显，仅施淡淡一层红色陶衣，出现了素面敛口签等新的器物和折肩的作风。\n（3）发展趋势总的发展趋势是由中原发展到西北。半坡型具有浓厚的原始文化色彩，马家窑和半山型则是彩陶造型与纹饰装饰工艺的顶峰，马厂型为彩陶文化的终结。",
    "explanation": "",
    "chapter": "",
    "section": "简答题",
@@ -520,6 +549,35 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-72c1a3abae2bebf5",
+   "type": "short",
+   "subject": "china",
+   "question": "简述汉代工艺美术的装饰风格",
+   "options": [],
+   "answerText": "汉代工艺美术的装饰风格，可以用质、动、紧、味四个字来概括。质，有古拙质朴的特点，古拙而不呆板，质朴而不简陋；动，具有一种生命力的动感，云气纹饰飘动的，动物纹是飞翔奔跑的，一切都在运动中；紧，画面紧凑，满而不散、多而不乱，密中求疏、疏中有密，交映成趣：味，装饰味，即样式的装饰美耐人寻味，富有魅力。",
+   "explanation": "",
+   "chapter": "",
+   "section": "简答题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 49,
+   "sourceLocator": "PDF p.49；OCR p0049",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 49
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-78171013dec020f1",
    "type": "short",
    "subject": "china",
@@ -557,64 +615,6 @@
    "question": "简述隋唐时期工艺美术的特点。",
    "options": [],
    "answerText": "（1）竞技的高度发展，促成工艺美术的兴盛。工艺品种远比此前丰富，产品总量也相当多。\n（2）思想意识的解放，促成工艺美术的繁荣。技术上、艺术上、取材上、风格上、色彩上均取得较大的发展。\n（3）中外文化的交流，促成工艺美术风格的多样。不仅将中国的文化传播到世界，也将世界其他地域的优秀文化带入中国。\n（4）优秀的工艺传统，促成工艺美术的多姿多彩。陶瓷工艺、制造工艺、漆器工艺、金属工艺都在历史上取得了各自的成就。\n总之，唐代的工艺美术取得了多方面的成就，它的造型多样，色彩富丽，构图饱满，华丽而清新，是此前任可时代的工艺美术都难以相比的，可以用满、全、艳三个字来形容。它不仅在中国工艺史上占有重要一页，在世界工艺史上也称得上是光辉灿烂",
-   "explanation": "",
-   "chapter": "",
-   "section": "简答题",
-   "examRefs": [],
-   "reviewStatus": "needs_proofread",
-   "correctionCount": 0,
-   "fillBlankLoss": false,
-   "fillRepairCodes": [],
-   "answerRepairCodes": [],
-   "answerKeyBlob": "",
-   "sourceRebuild": {},
-   "sourceDocId": "e7fdb836c0",
-   "sourcePage": 49,
-   "sourceLocator": "PDF p.49；OCR p0049",
-   "sourceRefs": [
-    {
-     "docId": "e7fdb836c0",
-     "page": 49
-    }
-   ],
-   "duplicateCount": 1
-  },
-  {
-   "id": "sq-9a6658bfd688fbb5",
-   "type": "short",
-   "subject": "china",
-   "question": "雕刻技法主要有阴线刻、阳线刻、浅浮雕等。画像石最普遍的是减地平雕加阴线刻，即在平整的石面上易去形象轮廓之外的部分，使形象呈浅浮雕状，然后用阴线刻出轮廓内的细部。\n3.分析唐代工艺美术的若干特点",
-   "options": [],
-   "answerText": "（1）人的意识解放。唐代是我国封建社会高度发展的时期，生产的发展和经济的繁荣，成为当时世界上的最强国，人们充满自信，采取对外开放的策略，人的思想意识得到解放。\n（2）装饰的生活情趣化。唐代的装饰，改变了以前以动物纹占主导地位的传统特色，开始面向自然，面向生活，富有浓厚的生活情趣，摆脱了拘谨、冷静、神秘、威严的气氛，使人感到自由，舒展，活泼，亲切。不只反映了当时的生活风貌，更表现了艺术的写实手法。\n（3）多种装饰技法的应用。唐代工艺美术的制作技巧多种多样，丰富多彩。从造型上看唐代工艺美术的艺术制作多较大弧度的外向曲线。唐代的装饰纹样早期秀美工整，中期富丽丰满，晚期洗练简谱。卷草是唐代装饰纹样中应用最广的一种，血卷草以牡丹为主题。\n总之，唐代工艺美术的艺术风格，具有博大清新、华丽丰满的特点。",
-   "explanation": "",
-   "chapter": "",
-   "section": "简答题",
-   "examRefs": [],
-   "reviewStatus": "needs_proofread",
-   "correctionCount": 0,
-   "fillBlankLoss": false,
-   "fillRepairCodes": [],
-   "answerRepairCodes": [],
-   "answerKeyBlob": "",
-   "sourceRebuild": {},
-   "sourceDocId": "e7fdb836c0",
-   "sourcePage": 46,
-   "sourceLocator": "PDF p.46；OCR p0046",
-   "sourceRefs": [
-    {
-     "docId": "e7fdb836c0",
-     "page": 46
-    }
-   ],
-   "duplicateCount": 1
-  },
-  {
-   "id": "sq-dec5a0db543857b8",
-   "type": "short",
-   "subject": "china",
-   "question": "马家窑文化马家窑文化受仰韶文化影响，主要出现在甘肃，青海地区。有马家窑型、半山型和马厂型三种类型。\na.马家窑型：马家窑型在庙底沟的基础上获得了更高的发展。从造型上，较前更为丰富多样。从纹饰上，将曲线纹发展到了极致。其中以旋涡纹最为典型。\nb.半山型：以甘肃宁定半山的发现为代表，其造型和装饰技术都到达了彩陶工艺的顶峰。造型短胖敦厚，纹饰根据不同装饰部位做不同的处理。\nc马厂型：首见于青海乐都马广。马厂类型的墓葬发现最多，随葬品以彩陶为主。马广早期陶器组合以彩陶双耳罐、小粗陶双耳罐为主，流行黑红两彩和锯齿纹，某些因素和半山陶器颜相类似。中期彩陶壶由肥变瘦，颈部逐渐加长，腹微内收。晚期彩陶壶更显瘦长，腹部内收明显，仅施淡淡一层红色陶衣，出现了素面敛口签等新的器物和折肩的作风。\n（3）发展趋势总的发展趋势是由中原发展到西北。半坡型具有浓厚的原始文化色彩，马家窑和半山型则是彩陶造型与纹饰装饰工艺的顶峰，马厂型为彩陶文化的终结。\n2.简述汉代工艺美术的装饰风格",
-   "options": [],
-   "answerText": "汉代工艺美术的装饰风格，可以用质、动、紧、味四个字来概括。质，有古拙质朴的特点，古拙而不呆板，质朴而不简陋；动，具有一种生命力的动感，云气纹饰飘动的，动物纹是飞翔奔跑的，一切都在运动中；紧，画面紧凑，满而不散、多而不乱，密中求疏、疏中有密，交映成趣：味，装饰味，即样式的装饰美耐人寻味，富有魅力。",
    "explanation": "",
    "chapter": "",
    "section": "简答题",
@@ -864,15 +864,15 @@
    "id": "sq-a849c0ebe26f525e",
    "type": "term",
    "subject": "china",
-   "question": "团案纹",
+   "question": "团窠纹",
    "options": [],
-   "answerText": "团寞纹就是现在所称的团花，是唐代丝织中的一种新产品，它常以宝相花为团花主题，在四个团寞纹之间的空间，缀饰以忍冬纹，因为忍冬纹向四面伸展，所以被称为“四出忍冬”",
+   "answerText": "团窠纹就是现在所称的团花，是唐代丝织中的一种新产品，它常以宝相花为团花主题，在四个团窠纹之间的空间，缀饰以忍冬纹，因为忍冬纹向四面伸展，所以被称为“四出忍冬”",
    "explanation": "",
    "chapter": "",
    "section": "名词解释",
    "examRefs": [],
    "reviewStatus": "needs_proofread",
-   "correctionCount": 0,
+   "correctionCount": 3,
    "fillBlankLoss": false,
    "fillRepairCodes": [],
    "answerRepairCodes": [],
@@ -893,7 +893,7 @@
    "id": "sq-254d4932be82a9fb",
    "type": "term",
    "subject": "china",
-   "question": "天津“泥人张",
+   "question": "天津“泥人张”",
    "options": [],
    "answerText": "天津“泥人张”是北方流传的一派民间彩塑，创始于清代末年，创始人为张明山，他把传统的捏泥人提高到圆塑艺术的水平，又装饰以色彩、道具，形成了独特的风格。其作品取材广泛，塑造人物生动，塑与绘的结合使作品更具生命力，其艺术地位获得国际认可。泥人张经过几代人的传承，成为中国泥塑艺术的又一个高峰。",
    "explanation": "",
@@ -901,7 +901,7 @@
    "section": "名词解释",
    "examRefs": [],
    "reviewStatus": "needs_proofread",
-   "correctionCount": 0,
+   "correctionCount": 1,
    "fillBlankLoss": false,
    "fillRepairCodes": [],
    "answerRepairCodes": [],
@@ -943,6 +943,93 @@
     {
      "docId": "e7fdb836c0",
      "page": 48
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-1eaad6b590bd9a8a",
+   "type": "term",
+   "subject": "china",
+   "question": "带钩",
+   "options": [],
+   "answerText": "带钩是古人扣接腰带或随身佩挂小物品的器具，形如微曲的长条或琵琶等。因展示性强，往往制作考究、装饰华丽，材质虽以青铜居多，但也常见金银、玉石。出现于西周晚期，战国、秦、汉时期逐渐风摩。",
+   "explanation": "",
+   "chapter": "",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 48,
+   "sourceLocator": "PDF p.48；OCR p0048",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 48
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-22595d2e91cc6000",
+   "type": "term",
+   "subject": "china",
+   "question": "彩瓷",
+   "options": [],
+   "answerText": "彩瓷是指在唐代创造或发展的一些彩釉瓷，也包括釉下彩绘及绞釉绞胎等多种瓷器。彩瓷是在一种色釉上再洒上另一种色釉，如在黑釉上洒上蓝白釉，或在褐釉上洒上灰白釉，形成大小不同的斑纹，具有豪放明快的装饰效果。斑纹釉汁很厚，并呈乳浊现象。这种工艺，最早见于六朝时期的青瓷，但在唐时更为奔放自然。",
+   "explanation": "",
+   "chapter": "",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 48,
+   "sourceLocator": "PDF p.48；OCR p0048",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 48
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-2eed590c999c0b78",
+   "type": "term",
+   "subject": "china",
+   "question": "彩陶",
+   "options": [],
+   "answerText": "彩陶是新石器时代最重要的艺术形式，是指在打磨光滑的橙红色陶坏上，以天然的矿物质颜料进行描绘，用猪石和氧化锰作呈色元素，然后入窖烧制，在橙红色的陶胚上呈现出用猪红、黑、白诸种颜色绘制的几何图形、花卉、动物纹样等美丽图案，形成的纹样与器物造型高度统一，达到装饰美化效果的陶器。以仰韶文化（如“人面鱼纹彩陶盆”）与马家窑文化（如“舞蹈纹彩陶盆”）的彩陶艺术最为杰出。",
+   "explanation": "",
+   "chapter": "",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 45,
+   "sourceLocator": "PDF p.45；OCR p0045",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 45
     }
    ],
    "duplicateCount": 1
@@ -1034,6 +1121,35 @@
     {
      "docId": "e7fdb836c0",
      "page": 3
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-354aa3e146f67a64",
+   "type": "term",
+   "subject": "china",
+   "question": "瓦当",
+   "options": [],
+   "answerText": "瓦当是中国古代绘画形式之一，一般特指东汉和西汉时期用以装饰美化和蔽护建筑物糖头的建筑附件。\n瓦当上刻有文字、图案，也有用四方之神的“朱雀”“玄武”“青龙”“白虎”做图案的。屋檐最前端的一片瓦为瓦当，瓦面上带著有花纹垂挂圆型的挡片。瓦当的图案设计优美，字体行云流水，极富变化，有云头纹、几何形纹、饕餮纹、文字纹、动物纹等等，为精致的艺术品",
+   "explanation": "",
+   "chapter": "",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 1,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 45,
+   "sourceLocator": "PDF p.45；OCR p0045",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 45
     }
    ],
    "duplicateCount": 1
@@ -1192,37 +1308,6 @@
    "duplicateCount": 2
   },
   {
-   "id": "sq-a82ef0389959e2b9",
-   "type": "term",
-   "subject": "china",
-   "question": "雕漆",
-   "options": [],
-   "answerText": "雕漆是唐代创造的漆器新产品，它是先在漆胎上涂漆数十层，待一定厚度，再进行雕刻，这种做法现在通称剔红。",
-   "explanation": "",
-   "chapter": "",
-   "section": "名词解释",
-   "examRefs": [
-    "清华大学2004、2010年研"
-   ],
-   "reviewStatus": "needs_proofread",
-   "correctionCount": 0,
-   "fillBlankLoss": false,
-   "fillRepairCodes": [],
-   "answerRepairCodes": [],
-   "answerKeyBlob": "",
-   "sourceRebuild": {},
-   "sourceDocId": "e7fdb836c0",
-   "sourcePage": 3,
-   "sourceLocator": "PDF p.3；OCR p0003",
-   "sourceRefs": [
-    {
-     "docId": "e7fdb836c0",
-     "page": 3
-    }
-   ],
-   "duplicateCount": 1
-  },
-  {
    "id": "sq-e5c115349a38ca11",
    "type": "term",
    "subject": "china",
@@ -1268,37 +1353,6 @@
    ],
    "reviewStatus": "needs_proofread",
    "correctionCount": 0,
-   "fillBlankLoss": false,
-   "fillRepairCodes": [],
-   "answerRepairCodes": [],
-   "answerKeyBlob": "",
-   "sourceRebuild": {},
-   "sourceDocId": "e7fdb836c0",
-   "sourcePage": 2,
-   "sourceLocator": "PDF p.2；OCR p0002",
-   "sourceRefs": [
-    {
-     "docId": "e7fdb836c0",
-     "page": 2
-    }
-   ],
-   "duplicateCount": 1
-  },
-  {
-   "id": "sq-e9920eb8498b1ee6",
-   "type": "term",
-   "subject": "china",
-   "question": "鼎",
-   "options": [],
-   "answerText": "鼎是最重要的青铜器物品之一，是用以烹煮肉和盛购肉类的器具。鼎被视为传国重器、国家和权力的象征，在三代及秦汉的两千多年间一直是最常见和最神秘的礼器。它是我国青铜文化的代表，是文明的见证，也是文化的载体。根据禹铸九鼎的传说，我国远在4000多年前就有了青铜的冶炼和铸造技术：中国历史博物馆收藏的司母戊鼎就是商代晚期时青铜鼎，是现存最大的商代青铜器。鼎腹内有“司母戊”三字，是商王为祭祀他的母亲戊而铸造的。",
-   "explanation": "",
-   "chapter": "",
-   "section": "名词解释",
-   "examRefs": [
-    "厦门大学2004年研"
-   ],
-   "reviewStatus": "needs_proofread",
-   "correctionCount": 1,
    "fillBlankLoss": false,
    "fillRepairCodes": [],
    "answerRepairCodes": [],
@@ -1609,12 +1663,41 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-15481a45f8362468",
+   "type": "short",
+   "subject": "china",
+   "question": "以明式家具为例，试述明代工艺美术的基本风格，并谈谈你对它的看法",
+   "options": [],
+   "answerText": "我国明式家具造型简洁，以线为主：结构严谨、做工精细；装饰适度、繁简相宜。不蝶漆，体现木材本身的肌理和质感，注重实用性。总体上呈现出简、厚、精、雅的艺术特色。从它身上可以看出明代工艺美术的基本风格为“健”与“约”。所谓健，是充实而不浮艳；所谓约，是概括而不疣。无论造型还是纹饰，装饰性都很强，使人感到该工艺美的样式化。明代工匠既善于把握材料的自然属性，充分发挥它的自然美，又善于将精细的手工技术巧妙地融合在工艺品的构成中而不外露。质朴的工艺美学使得器具更具有一股庄重敦厚的意味。",
+   "explanation": "",
+   "chapter": "第10章 明代的工艺美术",
+   "section": "简答题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 38,
+   "sourceLocator": "PDF p.38；OCR p0038",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 38
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-b324095ba1861f82",
    "type": "short",
    "subject": "china",
    "question": "明式家具的艺术特色",
    "options": [],
-   "answerText": "中国古代的家具设计有着非常悠久的历史。历代家具各具特色，并自成体系，且具有强烈的民族风格。\n其中，最典型的是古雅精美的明式家具，明式家具以其造型美观、用材考究、制作精美的特色而著称于世明式家具的艺术特色主要表现在材质方面的色泽美、纹理美、气味美；造型艺术方面简洁优美的造型与合理功能相结合的特点：在装饰艺术方面的雕刻表现手法等。\n（1）材质的艺术性用材考究是明式家具的一个突出特点。明式家具多选用名贵的木材，这些材质对家具的造型结构和外观具有很大影响。\n①色泽美明式家具的颜色纯净透亮，经过打磨、烫蜡之后，呈现一种赏心悦目的琥珀似的暖色调。\n②纹理美明式家具的选材，不论是纵切纹和横切纹都很活泼、自然。形态千变万化，给人以一种自由、奔放的联想。\n③气味美在木材中一般都含有一些沁人心脾的树脂，给人一种愉快的气氛。\n④表面形态之美木材家具随着时间的推移，不断接受空气的氧化，人手的抚摩等因素而使家具的表面形态呈现一种全新的视觉感受效果。\n（2造型的艺术性\n①结构方面明式家具的设计更讲求严密的比例关系和适宜的尺度，精巧的制造工艺美给人以适用的喜悦。",
+   "answerText": "中国古代的家具设计有着非常悠久的历史。历代家具各具特色，并自成体系，且具有强烈的民族风格。\n其中，最典型的是古雅精美的明式家具，明式家具以其造型美观、用材考究、制作精美的特色而著称于世明式家具的艺术特色主要表现在材质方面的色泽美、纹理美、气味美；造型艺术方面简洁优美的造型与合理功能相结合的特点：在装饰艺术方面的雕刻表现手法等。\n（1）材质的艺术性用材考究是明式家具的一个突出特点。明式家具多选用名贵的木材，这些材质对家具的造型结构和外观具有很大影响。\n①色泽美明式家具的颜色纯净透亮，经过打磨、烫蜡之后，呈现一种赏心悦目的琥珀似的暖色调。\n②纹理美明式家具的选材，不论是纵切纹和横切纹都很活泼、自然。形态千变万化，给人以一种自由、奔放的联想。\n③气味美在木材中一般都含有一些沁人心脾的树脂，给人一种愉快的气氛。\n④表面形态之美木材家具随着时间的推移，不断接受空气的氧化，人手的抚摩等因素而使家具的表面形态呈现一种全新的视觉感受效果。\n（2造型的艺术性\n①结构方面明式家具的设计更讲求严密的比例关系和适宜的尺度，精巧的制造工艺美给人以适用的喜悦。\n②明式家具的造型美简练优美的造型与合理的功能是明式家具的重要特征。造型上特别注重线条的运用。\n③装饰的艺术性\n①结构部件装饰明式家具的每一部件对家具的整体作用都很科学、合理，既能使家具本身坚固持久，又可获得装饰和美化家具的艺术效果。\n②线脚装饰是对家具的某一部件进行的纯装饰手法，对家具的结构并无作用，但线脚在很大程度上增加了家具的优美、柔和之感。\n③雕刻装饰雕刻手法以浮雕最为常用。雕刻题材广泛，力法线条流畅，生动形象极富生气",
    "explanation": "",
    "chapter": "第10章 明代的工艺美术",
    "section": "简答题",
@@ -1732,12 +1815,12 @@
    "duplicateCount": 1
   },
   {
-   "id": "sq-2ab5c3b58b6d6a20",
+   "id": "sq-04ea919237214d93",
    "type": "short",
    "subject": "china",
-   "question": "装饰的艺术性\n1结构部件装饰明式家具的每一部件对家具的整体作用都很科学、合理，既能使家具本身坚固持久，又可获得装饰和美化家具的艺术效果。\n2线脚装饰线脚装饰是对家具的某一部件进行的纯装饰手法，对家具的结构并无作用，但线脚在很大程度上增加了家具的优美、柔和之感。\n③雕刻装饰雕刻手法以浮雕最为常用。雕刻题材广泛，力法线条流畅，生动形象极富生气\n2.以明式家具为例，试述明代工艺美术的基本风格，并谈谈你对它的看法",
+   "question": "简述明代工艺美术的风格特征",
    "options": [],
-   "answerText": "我国明式家具造型简洁，以线为主：结构严谨、做工精细；装饰适度、繁简相宜。不蝶漆，体现木材本身的肌理和质感，注重实用性。总体上呈现出简、厚、精、雅的艺术特色。从它身上可以看出明代工艺美术的基本风格为“健”与“约”。所谓健，是充实而不浮艳；所谓约，是概括而不疣。无论造型还是纹饰，装饰性都很强，使人感到该工艺美的样式化。明代工匠既善于把握材料的自然属性，充分发挥它的自然美，又善于将精细的手工技术巧妙地融合在工艺品的构成中而不外露。质朴的工艺美学使得器具更具有一股庄重敦厚的意味。\n3．简述明代工艺美术的风格特征从明代的工艺美术中,可以看出它已具备我国工艺美术民族风格的多种特点：完整、庄重、敦厚、大方、明快、宏健而又富于装饰美，这已是东方工艺美术的完备时期。同时，宫廷工艺和民间工艺的分化已明显形成两大体系，并表现出各不相同的创作特点和审美情趣。在装饰中，吉祥图案的广泛应用也成为此一时期的艺术特点。",
+   "answerText": "从明代的工艺美术中,可以看出它已具备我国工艺美术民族风格的多种特点：完整、庄重、敦厚、大方、明快、宏健而又富于装饰美，这已是东方工艺美术的完备时期。同时，宫廷工艺和民间工艺的分化已明显形成两大体系，并表现出各不相同的创作特点和审美情趣。在装饰中，吉祥图案的广泛应用也成为此一时期的艺术特点。",
    "explanation": "",
    "chapter": "第10章 明代的工艺美术",
    "section": "简答题",
@@ -1750,12 +1833,12 @@
    "answerKeyBlob": "",
    "sourceRebuild": {},
    "sourceDocId": "e7fdb836c0",
-   "sourcePage": 37,
-   "sourceLocator": "PDF p.37；OCR p0037",
+   "sourcePage": 38,
+   "sourceLocator": "PDF p.38；OCR p0038",
    "sourceRefs": [
     {
      "docId": "e7fdb836c0",
-     "page": 37
+     "page": 38
     }
    ],
    "duplicateCount": 1
@@ -1790,6 +1873,64 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-f73af9300ba835fe",
+   "type": "term",
+   "subject": "china",
+   "question": "五彩",
+   "options": [],
+   "answerText": "五彩是明清彩瓷中色彩效果最浓艳的一种。用多种颜料在釉上绘制花纹，用色浓重，红绿对比，墨线钩边，色彩效果具有很强的感染力。明万历年间制品为佳。",
+   "explanation": "",
+   "chapter": "第10章 明代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 36,
+   "sourceLocator": "PDF p.36；OCR p0036",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 36
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-f3af2352de5f4551",
+   "type": "term",
+   "subject": "china",
+   "question": "妆花",
+   "options": [],
+   "answerText": "妆花是一种多彩的丝织品，分段换色提花，配色考究，色彩异常丰富，花头大而醒目，有“走马看妆花”之说。",
+   "explanation": "",
+   "chapter": "第10章 明代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 36,
+   "sourceLocator": "PDF p.36；OCR p0036",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 36
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-e772951902de9271",
    "type": "term",
    "subject": "china",
@@ -1814,6 +1955,35 @@
     {
      "docId": "e7fdb836c0",
      "page": 37
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-4831f474903d9e0e",
+   "type": "term",
+   "subject": "china",
+   "question": "斗彩",
+   "options": [],
+   "answerText": "斗彩的工艺是在胎上先用“苏泥勃青”青花釉料画出部分花纹，又在釉上与之相适应的加以彩绘，使青花和彩绘形成变化统一的装饰效果。上下斗合，构成全体，称为“斗彩”",
+   "explanation": "",
+   "chapter": "第10章 明代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 36,
+   "sourceLocator": "PDF p.36；OCR p0036",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 36
     }
    ],
    "duplicateCount": 1
@@ -1878,6 +2048,64 @@
     {
      "docId": "e7fdb836c0",
      "page": 36
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-5e8803dab875530c",
+   "type": "term",
+   "subject": "china",
+   "question": "缠枝",
+   "options": [],
+   "answerText": "缠枝是明代甚为流行的一种图案组织，具有时代特色。它以连续的波状为骨架，相间排列各种花朵、花枝饰以勾卷状的叶片。",
+   "explanation": "",
+   "chapter": "第10章 明代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 37,
+   "sourceLocator": "PDF p.37；OCR p0037",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 37
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-070d8f3f03595c8c",
+   "type": "term",
+   "subject": "china",
+   "question": "顾绣",
+   "options": [],
+   "answerText": "顾绣是明清的一种著名刺绣。明后期，住在上海露香园的顾氏女卷多擅长刺绣，其绣称“顾绣”或“露香园绣”。绣针、绣线极其纤细，配色自然，绣稿多取自绘画，作品以欣赏品为主。韩希孟是顾绣的代表人物。",
+   "explanation": "",
+   "chapter": "第10章 明代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 37,
+   "sourceLocator": "PDF p.37；OCR p0037",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 37
     }
    ],
    "duplicateCount": 1
@@ -2222,6 +2450,35 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-3eaeeeebdae105cd",
+   "type": "term",
+   "subject": "china",
+   "question": "古彩",
+   "options": [],
+   "answerText": "古彩，又称硬彩，是康熙时期的重要品种。它是继承明代五彩的传统技法而发展的彩绘。笔力健劲，多用单线平涂，色彩浓艳。与明代五彩相比，有深浅层次之分。",
+   "explanation": "",
+   "chapter": "第11章 清代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 39,
+   "sourceLocator": "PDF p.39；OCR p0039",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 39
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-ddf64e211ba7d427",
    "type": "term",
    "subject": "china",
@@ -2309,6 +2566,151 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-948d9cffe93eb97d",
+   "type": "term",
+   "subject": "china",
+   "question": "珐琅彩",
+   "options": [],
+   "answerText": "珐琅彩是清康熙时创始的彩绘瓷品种。基本为御用器，一般先在景德镇烧成白瓷，运到北京后，由宫廷画师以琅料绘制图案，再入窑第二次焙烧。作品精细华艳，富有宫廷艺术气息。雍正、乾隆时的水平最高。",
+   "explanation": "",
+   "chapter": "第11章 清代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 2,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 39,
+   "sourceLocator": "PDF p.39；OCR p0039",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 39
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-f17d689c31378ded",
+   "type": "term",
+   "subject": "china",
+   "question": "画琅",
+   "options": [],
+   "answerText": "画琅又称铜胎画琅，是和明代的铜胎掐丝珐琅相比较而言的。画琅是先涂以琅，再在上面绘制花纹。实际上是由铜胎掐丝珐琅演变而来的。",
+   "explanation": "",
+   "chapter": "第11章 清代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 2,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 39,
+   "sourceLocator": "PDF p.39；OCR p0039",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 39
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-51e36ab70aa91452",
+   "type": "term",
+   "subject": "china",
+   "question": "粉彩",
+   "options": [],
+   "answerText": "粉彩是在明代五彩的基础上发展而来的彩瓷。因为色料中加入了铅粉，烧后图案略有凸起，色度也因涂了粉底而变浅。色调柔和，题材多以近乎写实的人物、花鸟为主，笔工极细，风格淡雅，所以又称“软彩”",
+   "explanation": "",
+   "chapter": "第11章 清代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 39,
+   "sourceLocator": "PDF p.39；OCR p0039",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 39
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-07c642dd975aba07",
+   "type": "term",
+   "subject": "china",
+   "question": "翻簧",
+   "options": [],
+   "answerText": "翻簧是乾隆后期流行的一个品种。它是将竹去掉青皮，经热水煮后压平，制成器皿如盒、瓶等，在其加工后的竹簧上进行细雕。由于簧色温润，有象牙的质感。",
+   "explanation": "",
+   "chapter": "第11章 清代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 1,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 40,
+   "sourceLocator": "PDF p.40；OCR p0040",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 40
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-50ed59d5bc72db0f",
+   "type": "term",
+   "subject": "china",
+   "question": "铁画",
+   "options": [],
+   "answerText": "铁画是以低碳钢为材料，依据画稿制成的一种装饰画。铁画要用铁片经过剪花、锻打、焊接、退火、烘漆等多种制作流程。它的特点是苍劲有力，古朴大方。铁画作为装饰画，衬托在白色的墙面上，黑白分明，虚实相生，它既是画，又具有立体感，是一种独特风格的工艺美术品",
+   "explanation": "",
+   "chapter": "第11章 清代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 40,
+   "sourceLocator": "PDF p.40；OCR p0040",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 40
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-4348c8248bb69add",
    "type": "term",
    "subject": "china",
@@ -2338,7 +2740,7 @@
    "duplicateCount": 1
   },
   {
-   "id": "sq-d1e015ffd23e5a1f-fill-rebuilt-p42-q6",
+   "id": "sq-529ef24b77ca2a91",
    "type": "fill",
    "subject": "china",
    "question": "______年，延安创建了第一个玻璃厂，生产制作出第一批玻璃器，有各种杯、瓶、灯罩等日用器皿",
@@ -2348,7 +2750,7 @@
    "chapter": "第12章 近代的工艺美术",
    "section": "填空题",
    "examRefs": [],
-   "reviewStatus": "source_rebuilt",
+   "reviewStatus": "needs_proofread",
    "correctionCount": 1,
    "fillBlankLoss": true,
    "fillRepairCodes": [
@@ -2356,12 +2758,7 @@
    ],
    "answerRepairCodes": [],
    "answerKeyBlob": "",
-   "sourceRebuild": {
-    "from": "ocr-pdf-fill-block",
-    "docId": "e7fdb836c0",
-    "parentId": "sq-d1e015ffd23e5a1f",
-    "page": 42
-   },
+   "sourceRebuild": {},
    "sourceDocId": "e7fdb836c0",
    "sourcePage": 42,
    "sourceLocator": "PDF p.42；OCR p0042",
@@ -2374,7 +2771,7 @@
    "duplicateCount": 1
   },
   {
-   "id": "sq-d1e015ffd23e5a1f-fill-rebuilt-p42-q3",
+   "id": "sq-7ce859f1b912360e",
    "type": "fill",
    "subject": "china",
    "question": "太平天国提出了______的工艺观，在创作上，要求“以有用之物为宝”，“精奇利便”，“以坚固轻便捷巧为妙”；对于服饰，要求“中国有中国之形象，中国有中国之衣冠”等。",
@@ -2384,7 +2781,7 @@
    "chapter": "第12章 近代的工艺美术",
    "section": "填空题",
    "examRefs": [],
-   "reviewStatus": "source_rebuilt",
+   "reviewStatus": "needs_proofread",
    "correctionCount": 0,
    "fillBlankLoss": true,
    "fillRepairCodes": [
@@ -2392,12 +2789,7 @@
    ],
    "answerRepairCodes": [],
    "answerKeyBlob": "",
-   "sourceRebuild": {
-    "from": "ocr-pdf-fill-block",
-    "docId": "e7fdb836c0",
-    "parentId": "sq-d1e015ffd23e5a1f",
-    "page": 42
-   },
+   "sourceRebuild": {},
    "sourceDocId": "e7fdb836c0",
    "sourcePage": 42,
    "sourceLocator": "PDF p.42；OCR p0042",
@@ -2410,7 +2802,7 @@
    "duplicateCount": 1
   },
   {
-   "id": "sq-d1e015ffd23e5a1f-fill-rebuilt-p42-q2",
+   "id": "sq-d1e015ffd23e5a1f",
    "type": "fill",
    "subject": "china",
    "question": "太平天国设立了从事专业生产的“______”，按军制编组。有土营（建筑）、木营（木工艺）、金匠营（金银工艺）、织营（染织工艺）、绣锦营（刺绣工艺）、携刻营（雕刻工艺）等。",
@@ -2420,7 +2812,7 @@
    "chapter": "第12章 近代的工艺美术",
    "section": "填空题",
    "examRefs": [],
-   "reviewStatus": "source_rebuilt",
+   "reviewStatus": "needs_proofread",
    "correctionCount": 0,
    "fillBlankLoss": true,
    "fillRepairCodes": [
@@ -2428,12 +2820,7 @@
    ],
    "answerRepairCodes": [],
    "answerKeyBlob": "",
-   "sourceRebuild": {
-    "from": "ocr-pdf-fill-block",
-    "docId": "e7fdb836c0",
-    "parentId": "sq-d1e015ffd23e5a1f",
-    "page": 42
-   },
+   "sourceRebuild": {},
    "sourceDocId": "e7fdb836c0",
    "sourcePage": 42,
    "sourceLocator": "PDF p.42；OCR p0042",
@@ -2446,7 +2833,7 @@
    "duplicateCount": 1
   },
   {
-   "id": "sq-d1e015ffd23e5a1f-fill-rebuilt-p42-q4",
+   "id": "sq-0b4b1fd3fb26335f",
    "type": "fill",
    "subject": "china",
    "question": "抗战时期，解放区的棉、毛、丝、麻等各种纺织品，都得到发展。特别是______工艺，更取得丰硕的成果",
@@ -2456,7 +2843,7 @@
    "chapter": "第12章 近代的工艺美术",
    "section": "填空题",
    "examRefs": [],
-   "reviewStatus": "source_rebuilt",
+   "reviewStatus": "needs_proofread",
    "correctionCount": 0,
    "fillBlankLoss": true,
    "fillRepairCodes": [
@@ -2464,12 +2851,7 @@
    ],
    "answerRepairCodes": [],
    "answerKeyBlob": "",
-   "sourceRebuild": {
-    "from": "ocr-pdf-fill-block",
-    "docId": "e7fdb836c0",
-    "parentId": "sq-d1e015ffd23e5a1f",
-    "page": 42
-   },
+   "sourceRebuild": {},
    "sourceDocId": "e7fdb836c0",
    "sourcePage": 42,
    "sourceLocator": "PDF p.42；OCR p0042",
@@ -2513,17 +2895,17 @@
    "duplicateCount": 1
   },
   {
-   "id": "sq-d1e015ffd23e5a1f-fill-rebuilt-p42-q7",
+   "id": "sq-cb28a6c05d01e21c",
    "type": "fill",
    "subject": "china",
-   "question": "民国初期，蔡元培倡导新文化运动，提出了”，美学观念的变化，使中国的工艺美术发展产生了6积极的变化。",
+   "question": "民国初期，蔡元培倡导新文化运动，提出了”，美学观念的变化，使中国的工艺美术发展产生了积极的变化。",
    "options": [],
-   "answerText": "以美育代宗教",
+   "answerText": "以美育代宗教二、",
    "explanation": "",
    "chapter": "第12章 近代的工艺美术",
    "section": "填空题",
    "examRefs": [],
-   "reviewStatus": "source_rebuilt",
+   "reviewStatus": "needs_proofread",
    "correctionCount": 0,
    "fillBlankLoss": true,
    "fillRepairCodes": [
@@ -2531,12 +2913,7 @@
    ],
    "answerRepairCodes": [],
    "answerKeyBlob": "",
-   "sourceRebuild": {
-    "from": "ocr-pdf-fill-block",
-    "docId": "e7fdb836c0",
-    "parentId": "sq-d1e015ffd23e5a1f",
-    "page": 42
-   },
+   "sourceRebuild": {},
    "sourceDocId": "e7fdb836c0",
    "sourcePage": 42,
    "sourceLocator": "PDF p.42；OCR p0042",
@@ -2549,7 +2926,7 @@
    "duplicateCount": 1
   },
   {
-   "id": "sq-d1e015ffd23e5a1f-fill-rebuilt-p42-q5",
+   "id": "sq-a94b0990b4ddefc0",
    "type": "fill",
    "subject": "china",
    "question": "解放区纺织工艺以陕西的______最著名，合称“三边”，毛皮是这里的传统产品",
@@ -2559,7 +2936,7 @@
    "chapter": "第12章 近代的工艺美术",
    "section": "填空题",
    "examRefs": [],
-   "reviewStatus": "source_rebuilt",
+   "reviewStatus": "needs_proofread",
    "correctionCount": 0,
    "fillBlankLoss": true,
    "fillRepairCodes": [
@@ -2567,12 +2944,36 @@
    ],
    "answerRepairCodes": [],
    "answerKeyBlob": "",
-   "sourceRebuild": {
-    "from": "ocr-pdf-fill-block",
-    "docId": "e7fdb836c0",
-    "parentId": "sq-d1e015ffd23e5a1f",
-    "page": 42
-   },
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 42,
+   "sourceLocator": "PDF p.42；OCR p0042",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 42
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-799ba0113949ffc9",
+   "type": "short",
+   "subject": "china",
+   "question": "简述解放区的工艺美术的历史意义",
+   "options": [],
+   "answerText": "（1）工艺美术适应人民生活的需要。它的发展，使解放区军民战胜了困难，有力地支持了抗日战争的胜利。它反映了解放区战斗的现实生活和劳动人民新的审美要求和精神面貌。\n（2）工艺美术成为劳动人民的艺术财富，使劳动人民能享用优美工艺品，开创我国工艺美术发展史的新纪元。\n（3）解放区工艺美术的发展，反映了解放区人民经历的光荣而艰难的历程，体现了自力更生、艰苦奋斗的革命精神，谱写了一曲奋发图强的战斗凯歌",
+   "explanation": "",
+   "chapter": "第12章 近代的工艺美术",
+   "section": "简答题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
    "sourceDocId": "e7fdb836c0",
    "sourcePage": 42,
    "sourceLocator": "PDF p.42；OCR p0042",
@@ -2895,12 +3296,99 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-5a91388f7dc0e3bf",
+   "type": "term",
+   "subject": "china",
+   "question": "搪瓷",
+   "options": [],
+   "answerText": "搪瓷器是用铅、锡、硼砂、石英等制成的玻璃质瓷釉，匀涂在钢坏制成的器体上，经烧制而成。具有轻巧、耐用、美观的特点。",
+   "explanation": "",
+   "chapter": "第13章 新中国的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 2,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 43,
+   "sourceLocator": "PDF p.43；OCR p0043",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 43
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-9becb61c23a1c0e5",
+   "type": "term",
+   "subject": "china",
+   "question": "施釉",
+   "options": [],
+   "answerText": "施釉是玻璃工艺最普遍的一种装饰方法，它是在玻璃上施以各种低熔点的色釉，烧制而成。常用的方法有印花、贴花、喷花等多种。近年来，还创造了感光印花、喷漆薄膜印花以及电子喷花等新技术，以及腐蚀、拉丝等多种加工方法。",
+   "explanation": "",
+   "chapter": "第13章 新中国的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 43,
+   "sourceLocator": "PDF p.43；OCR p0043",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 43
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-034512fe111983e2",
    "type": "term",
    "subject": "china",
    "question": "现代工艺",
    "options": [],
    "answerText": "现代工艺是指运用现代新材料、新技术所生产的各种美术设计品。现代工艺是相对于传统工艺而言的，它的范围很广，而且在各个工艺品种的发展中，也产生了新的变化，相互交错。",
+   "explanation": "",
+   "chapter": "第13章 新中国的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 43,
+   "sourceLocator": "PDF p.43；OCR p0043",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 43
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-1414e61776d49287",
+   "type": "term",
+   "subject": "china",
+   "question": "花丝",
+   "options": [],
+   "answerText": "花丝是指用金或银制成细丝所制作的各种工艺品。实际上，战国青铜器的金银错，唐代的平脱，已是它的前身。花丝的产地，主要有北京、上海和成都。",
    "explanation": "",
    "chapter": "第13章 新中国的工艺美术",
    "section": "名词解释",
@@ -3861,6 +4349,35 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-5bf92f52cd1c5545",
+   "type": "term",
+   "subject": "china",
+   "question": "黑陶",
+   "options": [],
+   "answerText": "黑陶，诞生于中国新石器时代，是古老的中国制陶技艺，有黑如漆，声如馨，薄如纸，亮如镜，硬如瓷的美誉。1928年，中国著名考古学者吴金鼎，在山东省章丘县（现章丘市）龙山镇的考古发掘中，首次发现了这一史前遗存，故被命名为“龙山文化”。因以黑色陶器为主要特征，又称为“黑陶文化”。黑陶按质地可分为三种：泥质黑陶、夹砂黑陶、细泥黑陶。黑陶与彩陶相比，采用轮制等技术，造型更复杂精致，表现出挺拔的阳冈之美。典型器型有高足杯。",
+   "explanation": "",
+   "chapter": "第1章 原始社会的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 9,
+   "sourceLocator": "PDF p.9；OCR p0009",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 9
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-0bd4c28922f39ef3",
    "type": "fill",
    "subject": "china",
@@ -4225,6 +4742,302 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-8bf1aead55df9d32",
+   "type": "term",
+   "subject": "china",
+   "question": "回纹",
+   "options": [],
+   "answerText": "回纹是商代青铜器的装饰。多采用主纹和地纹相结合的方法，构成单独纹样，装饰在器物的主要部位通常是以饕餮纹作为主纹，以回纹作为地纹。",
+   "explanation": "",
+   "chapter": "第2章 商代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 1,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 13,
+   "sourceLocator": "PDF p.13；OCR p0013",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 13
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-3411a248d090d04e",
+   "type": "term",
+   "subject": "china",
+   "question": "氟",
+   "options": [],
+   "answerText": "触是饮酒器。触的形状细长，底宽，腰细，侈口成喇叭花状，造型十分优美。触形在商代早期是矮而粗，商代晚期变为高而细",
+   "explanation": "",
+   "chapter": "第2章 商代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 14,
+   "sourceLocator": "PDF p.14；OCR p0014",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 14
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-2eb6f8c71a95645b",
+   "type": "term",
+   "subject": "china",
+   "question": "爵",
+   "options": [],
+   "answerText": "爵是饮酒和温酒的器皿。它圆腹，口部前有流，后有尾。左侧有一，便于提取。口缘有两柱，是为了便于取用。",
+   "explanation": "",
+   "chapter": "第2章 商代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 1,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 14,
+   "sourceLocator": "PDF p.14；OCR p0014",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 14
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-57f52b38384efd4f",
+   "type": "term",
+   "subject": "china",
+   "question": "白陶",
+   "options": [],
+   "answerText": "白陶是商代制陶工艺中一种特殊的产品。它是用高岭土制成。器形有壶、墨、解、卤、篇等。雕刻有饕餮纹、蔓纹、回纹等。装饰上基本和青铜器相似。",
+   "explanation": "",
+   "chapter": "第2章 商代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 1,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 13,
+   "sourceLocator": "PDF p.13；OCR p0013",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 13
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-559da9b9a01287ee",
+   "type": "term",
+   "subject": "china",
+   "question": "翠",
+   "options": [],
+   "answerText": "娶是温酒器。其形状和爵相似，有柱而无流无尾，不便饮用，容量比爵大。翠的应用多在商代，至周已少见。",
+   "explanation": "",
+   "chapter": "第2章 商代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 14,
+   "sourceLocator": "PDF p.14；OCR p0014",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 14
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-439187b380f98a55",
+   "type": "term",
+   "subject": "china",
+   "question": "蔓纹",
+   "options": [],
+   "answerText": "蔓纹是一种近似龙纹的怪兽纹，常见于商代铜器纹饰中。或以两蔓相对，组成一个饕餮纹；或仅作饕餮纹的附饰。",
+   "explanation": "",
+   "chapter": "第2章 商代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 2,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 13,
+   "sourceLocator": "PDF p.13；OCR p0013",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 13
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-e25ae1a86440a2cc",
+   "type": "term",
+   "subject": "china",
+   "question": "處瓦",
+   "options": [],
+   "answerText": "赢是一种烹饪器物。全器分两个组成部分，上部为瓶，是用以盛食物的；下部如画，是用以煮水的。如妇好三联魔，是在商代妇好墓发现的一件大型复合炊煮器。",
+   "explanation": "",
+   "chapter": "第2章 商代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 14,
+   "sourceLocator": "PDF p.14；OCR p0014",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 14
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-305e08b3a9ebff6a",
+   "type": "term",
+   "subject": "china",
+   "question": "解",
+   "options": [],
+   "answerText": "解是古代饮酒器，形似尊而小，或有盖，是中国古代传统礼器中的一种，作盛酒用。流行于商朝晚期和西周早期。圆腹，散口，圈足，像一种小瓶。青铜器中匀称的触有两类，一类是扁体的，一类是圆体的，此两类器商代晚期和西周早期皆有，后者且沿用至东周。",
+   "explanation": "",
+   "chapter": "第2章 商代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 13,
+   "sourceLocator": "PDF p.13；OCR p0013",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 13
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-e9920eb8498b1ee6",
+   "type": "term",
+   "subject": "china",
+   "question": "鼎",
+   "options": [],
+   "answerText": "鼎是最重要的青铜器物品之一，是用以烹煮肉和盛购肉类的器具。鼎被视为传国重器、国家和权力的象征，在三代及秦汉的两千多年间一直是最常见和最神秘的礼器。它是我国青铜文化的代表，是文明的见证，也是文化的载体。根据禹铸九鼎的传说，我国远在4000多年前就有了青铜的冶炼和铸造技术：中国历史博物馆收藏的司母戊鼎就是商代晚期时青铜鼎，是现存最大的商代青铜器。鼎腹内有“司母戊”三字，是商王为祭祀他的母亲戊而铸造的。",
+   "explanation": "",
+   "chapter": "第2章 商代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [
+    "厦门大学2004年研"
+   ],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 1,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 2,
+   "sourceLocator": "PDF p.2；OCR p0002",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 2
+    },
+    {
+     "docId": "e7fdb836c0",
+     "page": 13
+    }
+   ],
+   "duplicateCount": 2
+  },
+  {
+   "id": "sq-2ce78d8e702ea269",
+   "type": "term",
+   "subject": "china",
+   "question": "．副",
+   "options": [],
+   "answerText": "高是煮粥的器物。高的造型中的空足是为了扩大器体接触火的面积，便于加热，以提高实用效能。它的器型的演变，大体最早呈纵深式，以后向横宽式发展。",
+   "explanation": "",
+   "chapter": "第2章 商代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 13,
+   "sourceLocator": "PDF p.13；OCR p0013",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 13
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-bee1905a8462b590",
    "type": "fill",
    "subject": "china",
@@ -4413,6 +5226,35 @@
    "duplicateCount": 2
   },
   {
+   "id": "sq-8c174acf9a9ebbcf",
+   "type": "term",
+   "subject": "china",
+   "question": "璋",
+   "options": [],
+   "answerText": "璋是古代的一种玉器，形状像半个圭，是天子巡將的时候用来祭祀山川的。分大璋、中璋、小境三种。\n大璋，祭祀大山川用，有纹饰；中璋，祭祀中山川用，没有纹饰；小境，祭祀小山川用，只有一部分纹饰。",
+   "explanation": "",
+   "chapter": "第3章 周代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 16,
+   "sourceLocator": "PDF p.16；OCR p0016",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 16
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-f831c05589907327",
    "type": "term",
    "subject": "china",
@@ -4519,6 +5361,39 @@
     "ocr-geometry-slots"
    ],
    "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 18,
+   "sourceLocator": "PDF p.18；OCR p0018",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 18
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-cd0efc208adfd8a7",
+   "type": "fill",
+   "subject": "china",
+   "question": "战国的织锦花纹以______为代表。",
+   "options": [],
+   "answerText": "菱形纹；几何纹",
+   "explanation": "",
+   "chapter": "第4章 春秋战国的工艺美术",
+   "section": "填空题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": true,
+   "fillRepairCodes": [
+    "ocr-geometry-slots"
+   ],
+   "answerRepairCodes": [
+    "colon-separator-to-semicolon"
+   ],
    "answerKeyBlob": "",
    "sourceRebuild": {},
    "sourceDocId": "e7fdb836c0",
@@ -4862,6 +5737,35 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-a6f56489d6c7842f",
+   "type": "term",
+   "subject": "china",
+   "question": "夹纻",
+   "options": [],
+   "answerText": "夹绝，又称夹绿、扶绝，是中国古代制作漆塑像的传统方法，先用泥塑成胎，后用漆把麻布贴在泥胎外面；待漆干后，反复再涂多次，最后把泥胎取空，因此又有“脱空像”之称。用这种方法塑像不但柔和逼真，而且质地很轻，因此又称“行像”。最晚在公元四世纪时其制作技术就已经成熟。其兴起与六朝以来佛教造像有着极密切的关系，多用于制作塑像。",
+   "explanation": "",
+   "chapter": "第4章 春秋战国的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 1,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 19,
+   "sourceLocator": "PDF p.19；OCR p0019",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 19
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-ce15fea6bf251243",
    "type": "term",
    "subject": "china",
@@ -4918,6 +5822,97 @@
     }
    ],
    "duplicateCount": 1
+  },
+  {
+   "id": "sq-89777401552d00b7",
+   "type": "term",
+   "subject": "china",
+   "question": "鎏金",
+   "options": [],
+   "answerText": "添金是将金和水银合成金汞剂，涂在铜器表面，然后加热使水银蒸发，使金附着在器面不脱的一种工艺添金是自先秦时代即产生的传统金属装饰工艺，在东周和汉代以后均颜为流行，这种工艺程序是先将黄金锻成金箔，剪成碎片，放入坩埚内加热至400℃左右，然后倒入汞，以搅动使金完全溶解于汞中，然后倒入冷水中使之冷却，逐渐成为银白色泥膏状的金汞合剂，这种液体俗称为金泥，此一工艺过程通称“煞（杀）金”。再用磨炭打磨掉铜饰件器表面铜锈后，用“涂金棍”（铜制，将其一端打扁用酸梅汤涂抹后浸入汞内，反复多次，使沾上一层汞，晾干即成）沾金泥与盐、矾的混合液均匀地抹在被器物表面，边抹边推压，以保证金属组织致密，与器物粘附牢固。此一工艺过程通称“抹金”。然后以适当的温度经炭火温烤，使水银蒸发，黄金则固着于铜器上，其色亦由白色转为金黄色，此一工艺过程通称为“开金”。最后用毛刷沾酸梅水刷洗，并用玛瑙或玉石制成的“压子”沿着器物表面进行磨压。使镀金层致密，与被铸器结合牢固，直到表面出现发亮的金层。此一工艺过程通称“压光”。经过清洗压光等工序，一件精美烫金件的便诞生了",
+   "explanation": "",
+   "chapter": "第4章 春秋战国的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 18,
+   "sourceLocator": "PDF p.18；OCR p0018",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 18
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-1cb20d4f5224a30b",
+   "type": "term",
+   "subject": "china",
+   "question": "铜剑",
+   "options": [],
+   "answerText": "铜剑在春秋战国的青铜制品中是具有时代特色的一种特殊品种。它既是一种武器，也是一种佩饰品。铜剑的造形优美，剑身和剑柄的比例、圆首、双箍都处理得十分恰当。剑格的设计符合使用的要求，刺杀时既可防手前滑，也可遮挡敌方的杀伤，起到护手的作用。铜剑在工艺上已掌握了较高的科学技术，金属表面镀铬，以免青铜受氧化而腐蚀。",
+   "explanation": "",
+   "chapter": "第4章 春秋战国的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 19,
+   "sourceLocator": "PDF p.19；OCR p0019",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 19
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-c430ea940b60b3ae",
+   "type": "term",
+   "subject": "china",
+   "question": "铜镜",
+   "options": [],
+   "answerText": "铜镜是一种生活日用品，用以梳妆照面。后因崇尚迷信，借以照妖辟邪。铜镜的正面平滑光泽，背面一般都铸有花纹或字铭。铜镜一般为圆形（包括圆形的变体葵花形和菱花形），方形（包括方形的变体“亚”字形）\n较少。装饰以各种题材、各种组织的图案花纹，格式繁多，丰富多彩。",
+   "explanation": "",
+   "chapter": "第4章 春秋战国的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 19,
+   "sourceLocator": "PDF p.19；OCR p0019",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 19
+    },
+    {
+     "docId": "e7fdb836c0",
+     "page": 28
+    }
+   ],
+   "duplicateCount": 2
   },
   {
    "id": "sq-146b5cbd455cacfb",
@@ -5317,6 +6312,64 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-2a7611ffec504189",
+   "type": "term",
+   "subject": "china",
+   "question": "圆雕",
+   "options": [],
+   "answerText": "圆雕是指具有三度空间的立体雕刻。利用石头的自然形状，枣枣数笔，略加刻饰，既表现出物象的性格特征，又具有质朴古拙的装饰效果。陕西兴平县霍去病墓神道两侧安置马踏匈奴、卧马、跃马、石人、伏虎、卧象、卧牛、人抱熊、怪兽吞羊、野猪、鱼等大型石刻，是汉代圆雕中的珍品。",
+   "explanation": "",
+   "chapter": "第5章 秦汉的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 21,
+   "sourceLocator": "PDF p.21；OCR p0021",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 21
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-74d8159d3777d251",
+   "type": "term",
+   "subject": "china",
+   "question": "平雕",
+   "options": [],
+   "answerText": "平雕即平面浅雕，一种是在平面上阴刻出线条，用线表现物象动态，以孝堂山石刻为代表。另一种是保留物象的线或面，而将空余的地方刻去，以武氏祠石刻为代表。",
+   "explanation": "",
+   "chapter": "第5章 秦汉的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 21,
+   "sourceLocator": "PDF p.21；OCR p0021",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 21
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-799a3c30198a1327",
    "type": "term",
    "subject": "china",
@@ -5382,6 +6435,35 @@
    "duplicateCount": 2
   },
   {
+   "id": "sq-45125381a88d8282",
+   "type": "term",
+   "subject": "china",
+   "question": "蜜",
+   "options": [],
+   "answerText": "整是一种锅，扁圆腹，圆底，敛颈而口沿外张，流畅的曲线轮廓，造型优美。整的肩腹交接处附有环耳，有的对称，有的一大一小，有的则仅有一耳，变化多样。耳上常饰以叶脉纹。",
+   "explanation": "",
+   "chapter": "第5章 秦汉的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 22,
+   "sourceLocator": "PDF p.22；OCR p0022",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 22
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-4e1179393f7f68f8",
    "type": "term",
    "subject": "china",
@@ -5406,6 +6488,35 @@
     {
      "docId": "e7fdb836c0",
      "page": 22
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-0d55ed3a3c2ea830",
+   "type": "term",
+   "subject": "china",
+   "question": "釉陶",
+   "options": [],
+   "answerText": "釉陶是指低温烧制的铅釉陶器，胎质较坚硬，胎作灰白色，表面有一层灰白或青黄色的透明釉，火候最高可达千度左右，命之有金石声，不易吸水，接近瓷器，因此也称原始瓷器。东汉是釉陶最发达的时期，釉陶器的种类有壶、樽、罐、洗、博山炉、瓶等，还有坞壁建筑模型和桶人、猴、鸭、狗、鸡等陶塑：此外，新出现了黑色釉。",
+   "explanation": "",
+   "chapter": "第5章 秦汉的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 21,
+   "sourceLocator": "PDF p.21；OCR p0021",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 21
     }
    ],
    "duplicateCount": 1
@@ -5444,6 +6555,35 @@
     }
    ],
    "duplicateCount": 2
+  },
+  {
+   "id": "sq-b7623018d4585818",
+   "type": "essay",
+   "subject": "china",
+   "question": "论敦煌石窟、云冈石窟和龙门石窟的艺术成就",
+   "options": [],
+   "answerText": "敦煌莫高窟、山西大同云冈石窟和河南洛阳龙门石窟被称为中国古代三大著名石窟，皆以佛教造像著名。\n（1）敦焊莫高窟是我国最重要的一处石窟寺。至今尚存492个洞算，保存着历代塑像2400余身，壁画约\n45000平方米。莫高窟集建筑、雕塑、绘画于一体，十六国至明清都有建造，是中国佛教美术的宝库。莫高窟保存的千余年历代壁画和彩塑，全面系统地反映了中国佛教艺术从5世纪到14世纪的发展演变过程。\n（2）云冈石窟现存大小造像50000余驱，是由北魏皇室开凿的第一所大型石窟。最早由沙门统昙曜主持开凿5所，就崖雕造佛像，即今天的云冈16～20篇，通称昙曜五篇。其雕像雄伟粗壮，面形方圆，鼻梁直挺，衣纹简洁流畅，反映出中亚造像的特色。\n（3）龙门石算是北魏迁都洛阳后再次开凿的一处右篇。北魏时的代表洞算有宾阳洞（又称宾阳三洞）、古阳洞等。其造像多为身材秀挺、面容瘦削的秀骨清像，服饰为宽服大袍、衣博带，表情显得温和而世俗化。艺术风格从云冈的浑厚粗转向优雅端庄，更具民族特点和中原风格，是形成中国式佛教艺术体系过程中的重要一环龙门石窟在唐代再次成为大规模宗教活动的中心，其中最重要的石刻造像是奉先寺造像，巨大的规模和完美的造像均是石算艺术中罕见的。",
+   "explanation": "",
+   "chapter": "第6章 三国两晋南北朝的工艺美术",
+   "section": "论述题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 18,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 27,
+   "sourceLocator": "PDF p.27；OCR p0027",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 27
+    }
+   ],
+   "duplicateCount": 1
   },
   {
    "id": "sq-3f7f17f60e28d267",
@@ -5607,6 +6747,39 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-b0d39114aa995f1f",
+   "type": "fill",
+   "subject": "china",
+   "question": "我国陶瓷在______时，才正式有了“瓷”，这时的瓷器以______瓷为主。",
+   "options": [],
+   "answerText": "三国；青",
+   "explanation": "",
+   "chapter": "第6章 三国两晋南北朝的工艺美术",
+   "section": "填空题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": true,
+   "fillRepairCodes": [
+    "ocr-geometry-slots"
+   ],
+   "answerRepairCodes": [
+    "colon-separator-to-semicolon"
+   ],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 26,
+   "sourceLocator": "PDF p.26；OCR p0026",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 26
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-0594e164b6945893",
    "type": "fill",
    "subject": "china",
@@ -5674,7 +6847,7 @@
    "subject": "china",
    "question": "简述陶和瓷的主要区别和关系",
    "options": [],
-   "answerText": "（1）区别\n①原料不同。陶器用粘土：瓷器用瓷土。\n②烧窑火候温度不同。陶器较低，约800度左右：瓷器较高，约1200度左右。",
+   "answerText": "（1）区别\n①原料不同。陶器用粘土：瓷器用瓷土。\n②烧窑火候温度不同。陶器较低，约800度左右：瓷器较高，约1200度左右。\n③物理特性不同。陶器质地松脆，有微孔：瓷器质地致密、坚实、不漏水，敲击有金属声。\n（2）关系淘和瓷是一种工艺的两个不同发展阶段。瓷是陶的生产的高级阶段，是由陶的发展演变而来。虽然出现了瓷，仍然保留着陶，形成了陶和瓷的各自发展的两个支流。",
    "explanation": "",
    "chapter": "第6章 三国两晋南北朝的工艺美术",
    "section": "简答题",
@@ -5693,6 +6866,35 @@
     {
      "docId": "e7fdb836c0",
      "page": 26
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-23cda9e2d93d3d2d",
+   "type": "short",
+   "subject": "china",
+   "question": "简述青瓷的装饰方法",
+   "options": [],
+   "answerText": "（1）压印：是用刻花的印模在瓷坏未于时印压出各种装饰花纹，如同盖图章一样。\n（2）刻花：是用一种较硬的工具在瓷坏上刻画出各种装饰线纹。\n（3）堆贴：是用瓷泥捏塑成各种物象，贴饰在瓷坏上，使形成浮雕的效果。\n（4）塑饰：是用瓷泥捏塑成各种物象，装饰在瓷坏上，具有立体效果。\n（5）雕镂：多运用在各种瓷炉上，在瓷坏上雕成透空的圆孔、三角孔等。\n（6）釉彩：是用不同的色釉在瓷上加彩，这是瓷上彩釉装饰的先声。",
+   "explanation": "",
+   "chapter": "第6章 三国两晋南北朝的工艺美术",
+   "section": "简答题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 27,
+   "sourceLocator": "PDF p.27；OCR p0027",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 27
     }
    ],
    "duplicateCount": 1
@@ -6072,6 +7274,35 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-f43384853d068d50",
+   "type": "short",
+   "subject": "china",
+   "question": "简述唐代工艺美术高度繁荣的原因",
+   "options": [],
+   "answerText": "（1）经济的高度发展。\n（2）自信和开放的政策。\n（3）中外工艺美术生产的交流。\n（4）之前的朝代为唐代工艺美术打下良好的基础。",
+   "explanation": "",
+   "chapter": "第7章 隋唐的工艺美术",
+   "section": "简答题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 30,
+   "sourceLocator": "PDF p.30；OCR p0030",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 30
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-5e6cbc782869a451",
    "type": "short",
    "subject": "china",
@@ -6164,7 +7395,7 @@
    "subject": "china",
    "question": "简述唐镜的装饰题材",
    "options": [],
-   "answerText": "（1）唐镜装饰题材的改变在图案格式上已有极大的突破。汉魏六朝以来的镜式主要是格律体，而唐镜则多采用自由体，显得生动活泼，富有变化。多为相似对称，但在规则中又有变化\n（2）唐镜装饰题材的种类\n①海兽葡萄纹是具有外来图案意匠的一种新纹样，流行于武周时期，至盛唐成为一个重要品种。它具有显著的时代特色。海兽葡萄纹是在镜背饰以繁密的葡萄图案，花纹空间点缀以海兽。它的装饰特点是满花。内区有一圆卷纹，串枝葡萄有交错跨过此圆圈纹的，称为“过梁葡萄”，为当时所珍重。葡萄纹饰多浮雕形式，镜体厚重，制作精巧。这种铜镜以陕西、河南出土为多，尤以洛阳为最，而南方发现较少\n②双弯街缓纹镜面有对称的双弯，作舞蹈状，鸟嘴街有飘动的授带。缓与寿同音，有祝寿吉祥的意义。这种铜镜在盛唐时期甚为流行，可能与“千秋节”有关。\n③花卉纹常见有牡丹、莲花、宝相花等，或作花枝环绕状，或作散点团花格式。团花一般布置六朵，称为“族六”\n④花鸟纹以花枝和鸟鹅相间构成为主。鸟类有鸟雀、鸳鸯、孔雀、鹦鹉等，并点缀以蝴蝶、蜜蜂、蜻蜓等昆虫，富于自然情趣。鸟雀有站立在花朵上的，称为“双韵踏花”。这一类铜镜还有饰连理枝、并蒂莲、交欢草、同心结等图案的，比喻夫妇爱情，幸福美好之意。\n⑤走兽纹有云龙、龙虎、俊貌、嘉禾、瑞兽等。龙纹常作单体蟠曲状，十分劲健有力。",
+   "answerText": "（1）唐镜装饰题材的改变在图案格式上已有极大的突破。汉魏六朝以来的镜式主要是格律体，而唐镜则多采用自由体，显得生动活泼，富有变化。多为相似对称，但在规则中又有变化\n（2）唐镜装饰题材的种类\n①海兽葡萄纹是具有外来图案意匠的一种新纹样，流行于武周时期，至盛唐成为一个重要品种。它具有显著的时代特色。海兽葡萄纹是在镜背饰以繁密的葡萄图案，花纹空间点缀以海兽。它的装饰特点是满花。内区有一圆卷纹，串枝葡萄有交错跨过此圆圈纹的，称为“过梁葡萄”，为当时所珍重。葡萄纹饰多浮雕形式，镜体厚重，制作精巧。这种铜镜以陕西、河南出土为多，尤以洛阳为最，而南方发现较少\n②双弯街缓纹镜面有对称的双弯，作舞蹈状，鸟嘴街有飘动的授带。缓与寿同音，有祝寿吉祥的意义。这种铜镜在盛唐时期甚为流行，可能与“千秋节”有关。\n③花卉纹常见有牡丹、莲花、宝相花等，或作花枝环绕状，或作散点团花格式。团花一般布置六朵，称为“族六”\n④花鸟纹以花枝和鸟鹅相间构成为主。鸟类有鸟雀、鸳鸯、孔雀、鹦鹉等，并点缀以蝴蝶、蜜蜂、蜻蜓等昆虫，富于自然情趣。鸟雀有站立在花朵上的，称为“双韵踏花”。这一类铜镜还有饰连理枝、并蒂莲、交欢草、同心结等图案的，比喻夫妇爱情，幸福美好之意。\n⑤走兽纹有云龙、龙虎、俊貌、嘉禾、瑞兽等。龙纹常作单体蟠曲状，十分劲健有力。\n⑥人物故事和神话传说纹以人物活动为装饰题材的有马球、猜猎等。表现古代传说或神话故事的有伯牙弹琴、孔子问荣启期、王子普吹笙引凤、真子飞霜、嫁娥奔月等。\n⑦表号纹有四神，即青龙、白虎、朱雀、玄武，是汉代极为盛行而流传下来的传统图案。还有八卦、十二生肖等。唐代崇尚道教，所以在装饰内容上，往往反映具有道教色彩的题材",
    "explanation": "",
    "chapter": "第7章 隋唐的工艺美术",
    "section": "简答题",
@@ -6183,35 +7414,6 @@
     {
      "docId": "e7fdb836c0",
      "page": 29
-    }
-   ],
-   "duplicateCount": 1
-  },
-  {
-   "id": "sq-c7389012e00f9841",
-   "type": "short",
-   "subject": "china",
-   "question": "表号纹有四神，即青龙、白虎、朱雀、玄武，是汉代极为盛行而流传下来的传统图案。还有八卦、十二生肖等。唐代崇尚道教，所以在装饰内容上，往往反映具有道教色彩的题材\n6.简述唐代工艺美术高度繁荣的原因",
-   "options": [],
-   "answerText": "（1）经济的高度发展。\n（2）自信和开放的政策。\n（3）中外工艺美术生产的交流。\n（4）之前的朝代为唐代工艺美术打下良好的基础。",
-   "explanation": "",
-   "chapter": "第7章 隋唐的工艺美术",
-   "section": "简答题",
-   "examRefs": [],
-   "reviewStatus": "needs_proofread",
-   "correctionCount": 0,
-   "fillBlankLoss": false,
-   "fillRepairCodes": [],
-   "answerRepairCodes": [],
-   "answerKeyBlob": "",
-   "sourceRebuild": {},
-   "sourceDocId": "e7fdb836c0",
-   "sourcePage": 30,
-   "sourceLocator": "PDF p.30；OCR p0030",
-   "sourceRefs": [
-    {
-     "docId": "e7fdb836c0",
-     "page": 30
     }
    ],
    "duplicateCount": 1
@@ -6246,6 +7448,64 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-6312776a745cf138",
+   "type": "term",
+   "subject": "china",
+   "question": "剔红",
+   "options": [],
+   "answerText": "剔红是雕漆品种之一，唐代创造的新产品，先是在漆胎上涂漆数十层，待一定厚度，再进行雕刻。剔红成熟于宋元时期。",
+   "explanation": "",
+   "chapter": "第7章 隋唐的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 28,
+   "sourceLocator": "PDF p.28；OCR p0028",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 28
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-98a279a502ee7665",
+   "type": "term",
+   "subject": "china",
+   "question": "夹缬",
+   "options": [],
+   "answerText": "夹缬是从唐代开始流行的一种丝绸等织物的印染方法。做法是以两块图案相同的镂空花版，将按幅宽对折的织物夹住，从两面施染，花纹对称。有的作品因多次施染，能形成多种彩色的图案。",
+   "explanation": "",
+   "chapter": "第7章 隋唐的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 2,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 29,
+   "sourceLocator": "PDF p.29；OCR p0029",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 29
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-949d86313551ab38",
    "type": "term",
    "subject": "china",
@@ -6270,6 +7530,111 @@
     {
      "docId": "e7fdb836c0",
      "page": 28
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-113182f035a10c46",
+   "type": "term",
+   "subject": "china",
+   "question": "越窑",
+   "options": [],
+   "answerText": "越窑是中国古代南方著名的青瓷窑，汉族传统制瓷工艺的珍品之一。窑所在地主要在今浙江省上虞、余姚、慈溪、宁波等地。生产年代自东汉至宋。唐朝是越窑工艺最精湛时期，居全国之冠。越窑之名，最早见于唐代，越窑瓷青瓷与唐代的饮茶风尚关系十分密切，其瓷质造型，釉色之美，深受饮茶者的喜爱。饮茶风尚又影响了越窑青瓷的形制。",
+   "explanation": "",
+   "chapter": "第7章 隋唐的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 28,
+   "sourceLocator": "PDF p.28；OCR p0028",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 28
+    },
+    {
+     "docId": "e7fdb836c0",
+     "page": 31
+    }
+   ],
+   "duplicateCount": 2
+  },
+  {
+   "id": "sq-79a003b411c5934b",
+   "type": "term",
+   "subject": "china",
+   "question": "雕漆",
+   "options": [],
+   "answerText": "雕漆是相传始于唐的漆器品类。做法是在器胎上涂以几十道、以至上百道大漆，再于漆地上雕刻图案。\n分剔红、剔黑、剔犀、剔彩等多种。元以后，以剔红为典型的雕漆成为中国漆器的代表。",
+   "explanation": "",
+   "chapter": "第7章 隋唐的工艺美术",
+   "section": "名词解释",
+   "examRefs": [
+    "清华大学2004、2010年研"
+   ],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 3,
+   "sourceLocator": "PDF p.3；OCR p0003",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 3
+    },
+    {
+     "docId": "e7fdb836c0",
+     "page": 29
+    },
+    {
+     "docId": "e7fdb836c0",
+     "page": 31
+    },
+    {
+     "docId": "e7fdb836c0",
+     "page": 34
+    }
+   ],
+   "duplicateCount": 4
+  },
+  {
+   "id": "sq-4684a360852fe9a8",
+   "type": "essay",
+   "subject": "china",
+   "question": "试述宋元时期织绣工艺的成就。",
+   "options": [],
+   "answerText": "（1）宋代丝织品种类繁多，有锦、绩、琦、罗、纱、捐、绸等。宋代盛产锦，尤以蜀锦为天下第一。政府在四川设有锦院，招募织造技工。江南也是丝织品中心，在江宁、杭州、常州、扬州等地都设有机构组织生产\n（2）宋代锦缘装饰花纹种类繁多，丰富多彩。锦的花纹有红霞云弯、青天落花、倒仙牡丹、缓带、瑞草、水藻戏鱼等数十种。\n（3）宋代丝织品装饰花纹，除动物纹饰外，还有大量的植物纹和几何纹。织物用途主要是作为服饰、室内装饰、书画装裱等。\n（4）元代的丝织品中，以织金锦最为有名，称之为“纳石失”。它包括两大类，一类是用片金法织成，类是以金法织成。织金锦的装饰纹样非常丰富，有牡丹、莲花、菊花、玫瑰、梅花，其他还有祥云、龙凤等。",
+   "explanation": "",
+   "chapter": "第8章 宋代的工艺美术",
+   "section": "论述题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 33,
+   "sourceLocator": "PDF p.33；OCR p0033",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 33
     }
    ],
    "duplicateCount": 1
@@ -6496,6 +7861,37 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-22570998ebe9fc46",
+   "type": "fill",
+   "subject": "china",
+   "question": "龙泉窑瓷器与哥窑瓷器相比最大的特点是______",
+   "options": [],
+   "answerText": "无开片、用浮雕效果装饰",
+   "explanation": "",
+   "chapter": "第8章 宋代的工艺美术",
+   "section": "填空题",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": true,
+   "fillRepairCodes": [
+    "terminal-slot"
+   ],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 31,
+   "sourceLocator": "PDF p.31；OCR p0031",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 31
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-c2e1d95dbaefc9ac",
    "type": "short",
    "subject": "china",
@@ -6646,7 +8042,7 @@
    "subject": "china",
    "question": "简述宋代陶瓷的艺术成就。",
    "options": [],
-   "answerText": "宋代的陶瓷，在艺术上取得了很高的成就，故称宋代是“瓷的时代”。宋代瓷窑遍布全国各地，各窑场在工艺、釉色、造型和装饰诸方面各有所长，形成了各具地区特色的瓷窑体系，不同的窑系之间相互竞争，促使名瓷的出现。定窑、汝窑、官窑、哥窑、钓窑被称为宋代五大名窑。\n诸窑具有各自不同的特色：定窑之清秀，汝窑、耀州窑、龙泉窑之浑厚，官窑、哥窑之典雅，钓窑之绚丽，磁州窑、吉州窑之浑厚的民间特色。\n从总体上看，宋瓷的造型简洁、优美，为我们创造了卓越的美的工艺形象。器皿的恰当的比例和尺度达到了十分完美的地步。这是宋瓷受人喜爱的主要原因之一。此外，宋瓷装饰手法多样，釉色丰富，整体呈现清新典雅的艺术特色。",
+   "answerText": "宋代的陶瓷，在艺术上取得了很高的成就，故称宋代是“瓷的时代”。宋代瓷窑遍布全国各地，各窑场在工艺、釉色、造型和装饰诸方面各有所长，形成了各具地区特色的瓷窑体系，不同的窑系之间相互竞争，促使名瓷的出现。定窑、汝窑、官窑、哥窑、钧窑被称为宋代五大名窑。\n诸窑具有各自不同的特色：定窑之清秀，汝窑、耀州窑、龙泉窑之浑厚，官窑、哥窑之典雅，钧窑之绚丽，磁州窑、吉州窑之浑厚的民间特色。\n从总体上看，宋瓷的造型简洁、优美，为我们创造了卓越的美的工艺形象。器皿的恰当的比例和尺度达到了十分完美的地步。这是宋瓷受人喜爱的主要原因之一。此外，宋瓷装饰手法多样，釉色丰富，整体呈现清新典雅的艺术特色。",
    "explanation": "",
    "chapter": "第8章 宋代的工艺美术",
    "section": "简答题",
@@ -6654,7 +8050,7 @@
     "清华大学2005、2006年研"
    ],
    "reviewStatus": "needs_proofread",
-   "correctionCount": 1,
+   "correctionCount": 3,
    "fillBlankLoss": false,
    "fillRepairCodes": [],
    "answerRepairCodes": [],
@@ -6676,12 +8072,70 @@
    "duplicateCount": 2
   },
   {
+   "id": "sq-e4b9d8688130e2fd",
+   "type": "term",
+   "subject": "china",
+   "question": "丝",
+   "options": [],
+   "answerText": "丝，又叫“克丝”或“刻丝”，制作方法是“通经断纬”，先挂好经线，然后将许多不同颜色的纬线根据图样用小梭子缀织上去，交接处留空，似有雕镂的痕迹，花纹两面相同，极其精巧，但费工费时",
+   "explanation": "",
+   "chapter": "第8章 宋代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 31,
+   "sourceLocator": "PDF p.31；OCR p0031",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 31
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-2e01ee2b443759a5",
    "type": "term",
    "subject": "china",
    "question": "宋代家具",
    "options": [],
    "answerText": "宋代进入高型家具时代，改变了中华民族自商周以来的跪地而坐的习惯，进入垂足而坐时期。宋代家具受建筑影响，改变以往的“箱形壶门”结构，大多采用洗练单纯的梁柱式框架结构，方方正正，比例优美，装饰简洁。",
+   "explanation": "",
+   "chapter": "第8章 宋代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 32,
+   "sourceLocator": "PDF p.32；OCR p0032",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 32
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-6a94b24bb6ebef94",
+   "type": "term",
+   "subject": "china",
+   "question": "官窑",
+   "options": [],
+   "answerText": "官窑是在汝窑影响下产生的，在大观、政和年间建于注京，但窑址讫今未发现。宋室南渡后，在杭州凤凰山下设立官窑，又称修内司窑或内窑，在郊坛下设的新窑，称为郊坛下官窑。宋代官窑的釉色以粉青为代表，紫口铁足，往往有蟹爪纹等开片",
    "explanation": "",
    "chapter": "第8章 宋代的工艺美术",
    "section": "名词解释",
@@ -6734,6 +8188,35 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-b4992050164802d1",
+   "type": "term",
+   "subject": "china",
+   "question": "影青",
+   "options": [],
+   "answerText": "影青，宋元称“青白瓷”，釉色白中泛青。器物多带刻花、划花、印花等装饰，大量烧造于宋元时南方，景德镇的产品最具代表性。",
+   "explanation": "",
+   "chapter": "第8章 宋代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 32,
+   "sourceLocator": "PDF p.32；OCR p0032",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 32
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-5023ae4139f1e2db",
    "type": "term",
    "subject": "china",
@@ -6763,12 +8246,99 @@
    "duplicateCount": 1
   },
   {
+   "id": "sq-71febc664c1695d9",
+   "type": "term",
+   "subject": "china",
+   "question": "犀皮",
+   "options": [],
+   "answerText": "犀皮是一种斑纹漆。先用稠厚的色漆在漆胎上涂出凹凸不平的漆层，待于后，再用各种对比鲜亮的色漆分层涂漆，形成多层多色的漆层，最后用磨炭打磨。",
+   "explanation": "",
+   "chapter": "第8章 宋代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 31,
+   "sourceLocator": "PDF p.31；OCR p0031",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 31
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
    "id": "sq-fbf8b2e497b8e4e1",
    "type": "term",
    "subject": "china",
    "question": "磁州窑",
    "options": [],
    "answerText": "磁州窑的窑址在河北邯郸一带，是典型的民间窑场，宋金时代最为繁荣。装饰手法丰富，以白地黑花最为典型，图案往往简洁潇酒，在中原影响很大。",
+   "explanation": "",
+   "chapter": "第8章 宋代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 32,
+   "sourceLocator": "PDF p.32；OCR p0032",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 32
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-a17af80e73b1c3fa",
+   "type": "term",
+   "subject": "china",
+   "question": "窑变",
+   "options": [],
+   "answerText": "窑变属原始青瓷系统，由于原料中含有铜元素，经还原焰烧制而呈现绿或紫红斑，使之在青瓷上打破一色釉的单调，形成了无比妍丽的艺术风格，这是古代制瓷工人对中国瓷器发展的一大贡献。",
+   "explanation": "",
+   "chapter": "第8章 宋代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 0,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 31,
+   "sourceLocator": "PDF p.31；OCR p0031",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 31
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-cf6288fd9eea37f6",
+   "type": "term",
+   "subject": "china",
+   "question": "金漆",
+   "options": [],
+   "answerText": "金漆是中国古老的工艺品业，运用操漆、描金、镶嵌等技法，用金粉作为装饰，用于古代家具以及家居装饰中。主要有战金和描金。俄金是宋代的一种新的工艺，先用特制的工具再漆面上刻花，再在刻纹中上漆，最后填以金粉。描金是用金粉在漆器上绘画花纹，又称“泥金”",
    "explanation": "",
    "chapter": "第8章 宋代的工艺美术",
    "section": "名词解释",
@@ -7134,7 +8704,36 @@
    "subject": "china",
    "question": "釉里红",
    "options": [],
-   "answerText": "釉里红瓷器是元代景德镇工匠们继青花瓷之后，运用铜金属在釉下进行彩绘的新工艺成就。它是在宋代钓窑窑变红釉（氧化铜）的基础上进一步发展而来的。元代釉里红瓷色泽纯正鲜明，釉色凝重华丽，表现手法丰富多样。",
+   "answerText": "釉里红瓷器是元代景德镇工匠们继青花瓷之后，运用铜金属在釉下进行彩绘的新工艺成就。它是在宋代钧窑窑变红釉（氧化铜）的基础上进一步发展而来的。元代釉里红瓷色泽纯正鲜明，釉色凝重华丽，表现手法丰富多样。",
+   "explanation": "",
+   "chapter": "第9章 元代的工艺美术",
+   "section": "名词解释",
+   "examRefs": [],
+   "reviewStatus": "needs_proofread",
+   "correctionCount": 1,
+   "fillBlankLoss": false,
+   "fillRepairCodes": [],
+   "answerRepairCodes": [],
+   "answerKeyBlob": "",
+   "sourceRebuild": {},
+   "sourceDocId": "e7fdb836c0",
+   "sourcePage": 34,
+   "sourceLocator": "PDF p.34；OCR p0034",
+   "sourceRefs": [
+    {
+     "docId": "e7fdb836c0",
+     "page": 34
+    }
+   ],
+   "duplicateCount": 1
+  },
+  {
+   "id": "sq-03f77512bd60cf68",
+   "type": "term",
+   "subject": "china",
+   "question": "青花",
+   "options": [],
+   "answerText": "青花是釉下彩瓷，在白色瓷器上用钻盐类金属元素在釉下绘制青色花纹，然后上透明釉，经高温烧制而成的一种瓷器，显出一种清雅、幽静，蓝色图案永不褪色。它是自元代以后在陶瓷工艺中形成的一个主要品种。",
    "explanation": "",
    "chapter": "第9章 元代的工艺美术",
    "section": "名词解释",

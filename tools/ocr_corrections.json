@@ -431,6 +431,41 @@
       "confidence": "medium",
       "reason": "OCR 产生的异常标点组合。",
       "sources": []
+    },
+    {
+      "pattern": "钓窑",
+      "replacement": "钧窑",
+      "confidence": "high",
+      "reason": "扫描版 OCR 将「钧窑」误识为「钓窑」（钧窑青瓷、五大名窑、钧窑窑变三处均已对照原书影印页核实）。",
+      "sources": []
+    },
+    {
+      "pattern": "斑增斑",
+      "replacement": "玳瑁斑",
+      "confidence": "high",
+      "reason": "原书 p.47 建州/吉州黑瓷釉色为「玳瑁斑」「油滴斑」，OCR 将「玳瑁」误识为「斑增」。",
+      "sources": []
+    },
+    {
+      "pattern": "团[案寞]纹",
+      "replacement": "团窠纹",
+      "confidence": "high",
+      "reason": "原书 p.48 名词解释为「团窠纹」，OCR 误识为团案纹/团寞纹。",
+      "sources": []
+    },
+    {
+      "pattern": "天津“泥人张(?!”)",
+      "replacement": "天津“泥人张”",
+      "confidence": "high",
+      "reason": "原书 p.48 题干为「天津“泥人张”」，OCR 题干漏右引号（答案行已有右引号故不重复补）。",
+      "sources": []
+    },
+    {
+      "pattern": "古拙而不某板",
+      "replacement": "古拙而不呆板",
+      "confidence": "high",
+      "reason": "原书 p.47 质之风格为「古拙而不呆板」，OCR 将「呆」误识为「某」。",
+      "sources": []
     }
   ]
 }

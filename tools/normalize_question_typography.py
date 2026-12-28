@@ -342,8 +342,9 @@ def main() -> int:
     report_lines = [json.dumps(summary, ensure_ascii=False, indent=2), ""]
     for kind, label, old, new in changes:
         report_lines.append(f"[{kind}] {label}\n  - {old}\n  + {new}\n")
-    target = next(q for q in new_questions if q["id"] == "sq-84143f9694dbe08e")
-    report_lines += ["=== TARGET sq-84143f9694dbe08e AFTER ===", target.get("answerText", "")]
+    target = next((q for q in new_questions if q["id"] == "sq-f102dca713d8ac06"), None)
+    if target is not None:
+        report_lines += ["=== TARGET sq-f102dca713d8ac06 AFTER ===", target.get("answerText", "")]
 
     if args.report:
         Path(args.report).write_text("\n".join(report_lines) + "\n", encoding="utf-8")
