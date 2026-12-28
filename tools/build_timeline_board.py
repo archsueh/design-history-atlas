@@ -46,6 +46,13 @@ def render_period(period: dict, index: int, total: int, source_title: str) -> st
     events = period.get("events", [])
     lanes = period.get("lanes", [])
     design_items = "".join(f"<li>{esc(x)}</li>" for x in period.get("designContext", []))
+    lens_items = "".join(
+        f'<div class="lens-note"><span class="lens-badge">宏观解释视角 · 非年表结论</span>'
+        f'<strong>{esc(item.get("title", ""))}</strong>'
+        f'<p>{esc(item.get("text", ""))}</p>'
+        f'<small>{esc(item.get("sourceNote", ""))}</small></div>'
+        for item in period.get("lensNotes", [])
+    )
     lane_html = "".join(render_lane(x) for x in lanes)
     event_html = "".join(render_event(x, i) for i, x in enumerate(events))
     lane_names = "、".join(esc(x.get("name", "")) for x in lanes)
@@ -85,6 +92,7 @@ def render_period(period: dict, index: int, total: int, source_title: str) -> st
       <article class="lane design-lane">
         <h3>设计史连接</h3>
         <ul>{design_items}</ul>
+        {lens_items}
       </article>
     </div>
 
@@ -260,6 +268,18 @@ def build(data: dict) -> str:
       background: #F8FBFF; border-color: #D4DEF0;
     }}
     .design-lane li::before {{ background: var(--ink); }}
+    .lens-note {{
+      margin-top: 10px; padding: 9px 12px;
+      background: #FFF8EC; border: 1px solid #EAD9B5;
+      border-radius: 4px; font-size: 12px; line-height: 1.48; color: #2B2B28;
+    }}
+    .lens-note strong {{ display: block; margin: 5px 0 3px; font-size: 12.5px; }}
+    .lens-note p {{ margin: 0 0 4px; }}
+    .lens-note small {{ color: #6B5B3E; font-size: 10.5px; }}
+    .lens-badge {{
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      background: #8A5A00; color: #fff; font-size: 10px; font-weight: 600;
+    }}
     .page-foot {{
       position: absolute; left: 44px; right: 44px; bottom: 12px;
       display: flex; justify-content: space-between; gap: 24px;

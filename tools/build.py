@@ -188,6 +188,7 @@ def validate(data: dict) -> None:
     require(driver_note.get("title") and driver_note.get("text"), "styleAxis.driverNote needs title/text")
     require(len(driver_note.get("points") or []) >= 2, "styleAxis.driverNote needs at least 2 points")
     require(driver_note.get("caveat"), "styleAxis.driverNote needs caveat (non-exam perspective note)")
+    require(driver_note.get("lens") == "macro-interpretation" and driver_note.get("sourceNote"), "styleAxis.driverNote needs structured lens and sourceNote")
     style_ids = [x.get("id") for x in style_items]
     require(len(set(style_ids)) == len(style_ids), "styleAxis item ids must be unique")
     world_units_len = next((len(s.get("units", [])) for s in framework["subjects"] if s.get("id") == "world"), 0)
@@ -288,6 +289,85 @@ def validate(data: dict) -> None:
             require(work.get(key), f"academic work {work.get('id')} missing {key}")
     unknown_theory_sources = theory_source_ids - set(academic_ids)
     require(not unknown_theory_sources, f"theory sourceIds not found: {sorted(unknown_theory_sources)}")
+
+    validate_p1_extensions(data)
+
+
+def validate_p1_extensions(data: dict) -> None:
+    """P1 gates: fact/interpretation separation, unitIds sync, slug & exchangeLinks rules."""
+    framework = data["framework"]
+    unit_map = {}
+    for subject in framework["subjects"]:
+        for unit in subject["units"]:
+            uid = unit.get("id")
+            require(isinstance(uid, str) and uid and unit.get("shortTitle"), "every framework unit needs id and shortTitle")
+            require(uid not in unit_map, f"duplicate framework unit id {uid}")
+            unit_map[uid] = unit
+
+    def check_lens_items(items, where):
+        require(isinstance(items, list), f"{where} lensNotes must be a list")
+        for it in items:
+            require(isinstance(it, dict) and it.get("lens") and it.get("title") and it.get("text") and it.get("sourceNote"), f"{where} invalid lens item")
+
+    for p in data["worldHistory"]["periods"]:
+        for s in p.get("designContext", []):
+            require("赫拉利" not in s and "〔宏观解释" not in s, f"interpretation string mixed into period {p['id']} designContext: {s[:40]}")
+        if p.get("lensNotes") is not None:
+            check_lens_items(p["lensNotes"], f"period {p['id']}")
+
+    def walk_theory_nodes(nodes, group_id):
+        for node in nodes:
+            children = node.get("children") or []
+            for child in children:
+                if isinstance(child, str):
+                    require("〔宏观解释视角" not in child, f"handwritten lens prefix still in {group_id}/{node.get('title')}")
+                elif isinstance(child, dict):
+                    walk_theory_nodes([child], group_id)
+            if "lensNotes" in node:
+                check_lens_items(node["lensNotes"], f"{group_id}/{node.get('title')}")
+
+    for group in data["artTheory"]["groups"]:
+        walk_theory_nodes(group.get("nodes", []), group.get("id", "group"))
+
+    # unitIds must match audited mapping table exactly, and never overwrite chapter
+    from apply_chapter_unit_map import apply_unit_ids, load_mapping, load_unit_index
+    mapping = load_mapping()
+    unit_index = load_unit_index()
+    expected_bank = apply_unit_ids(data["bankQuestions"], mapping, unit_index)
+    for q, eq in zip(data["bankQuestions"], expected_bank):
+        require(isinstance(q.get("unitIds"), list), f"question {q.get('id')} missing unitIds list")
+        require(len(q["unitIds"]) == len(set(q["unitIds"])) and all(u in unit_map for u in q["unitIds"]), f"question {q.get('id')} invalid unitIds")
+        require(q["unitIds"] == eq["unitIds"], f"question {q.get('id')} unitIds out of sync with chapter_unit_map.json")
+
+    # Exact-slug cross-link verification (12 exact slug overlaps; movement primary keys unchanged)
+    style_items = framework["styleAxis"]["items"]
+    style_ids = {s["id"] for s in style_items}
+    movement_ids = {m["id"] for m in data["movementTimeline"]["movements"]}
+    overlap = style_ids & movement_ids
+    require(len(overlap) == 12, f"expected 12 exact slug overlaps between styleAxis and movements, got {len(overlap)}")
+
+    # Q3 exchangeLinks four gates (including verifiable anchor quotes)
+    allowed_channels = {"贸易往来", "技术传播", "人物往来与迁徙", "使节与外交", "展览与出版传播", "战争与接触"}
+    exchanges = data["atlas"].get("exchangeLinks", [])
+    require(len(exchanges) >= 5, "atlas.exchangeLinks pilot needs at least 5 curated cards")
+    ex_ids = [c.get("id") for c in exchanges]
+    require(len(ex_ids) == len(set(ex_ids)), "exchangeLinks ids must be unique")
+    wh_by_id = {p["id"]: p for p in data["worldHistory"]["periods"]}
+    ah_by_id = {p["id"]: p for p in data["artHistory"]["periods"]}
+    for card in exchanges:
+        cid = card.get("id")
+        require(isinstance(card.get("startYear"), int) and isinstance(card.get("endYear"), int) and card["startYear"] < card["endYear"], f"{cid} invalid period range")
+        require(card.get("channels") and set(card["channels"]) <= allowed_channels, f"{cid} channels must be traceable exchange channels, not parallel coexistence")
+        require(card.get("facts") and isinstance(card["facts"], list), f"{cid} needs facts list")
+        require(card.get("chinaAnchors") and card.get("worldAnchors"), f"{cid} needs anchors on BOTH sides")
+        check_lens_items(card.get("interpretation", []), f"{cid} interpretation")
+        require(card.get("sides", {}).get("china") and card.get("sides", {}).get("world"), f"{cid} needs both side labels")
+        for side_key in ("chinaAnchors", "worldAnchors"):
+            for ref in card[side_key]:
+                rt, rid = ref.get("refType"), ref.get("refId")
+                target = unit_map.get(rid) if rt == "unit" else (wh_by_id.get(rid) if rt == "worldPeriod" else (ah_by_id.get(rid) if rt == "artPeriod" else None))
+                require(target is not None, f"{cid} anchor target missing: {rt}:{rid}")
+                require(isinstance(ref.get("quote"), str) and ref["quote"] and ref["quote"] in json.dumps(target, ensure_ascii=False), f"{cid} anchor quote not found verbatim in {rt}:{rid}: {ref.get('quote')!r}")
 
 
 def main() -> int:

@@ -99,6 +99,7 @@
     compareYear: D.atlas.compareYears[0]?.year,
     compareLoaded: false,
     examType: 'all',
+    examUnitFilter: 'all',
     examMode: 'list',
     examTab: 'quiz',
     examQuery: '',
@@ -326,12 +327,151 @@
       </div>`;
   }
 
+  const UNIT_LIST = [];
+  const UNIT_INDEX_MAP = new Map();
+  (D.framework.subjects || []).forEach(sub => {
+    (sub.units || []).forEach((u, idx) => {
+      if (!u.id) return;
+      const info = { id: u.id, shortTitle: u.shortTitle || u.title, title: u.title, subject: sub.id, index: idx };
+      UNIT_LIST.push(info);
+      UNIT_INDEX_MAP.set(u.id, info);
+    });
+  });
+  const STYLE_IDS_SET = new Set((D.framework.styleAxis?.items || []).map(s => s.id));
+  // 12 项精确同 slug 自动互认；另 1 项双语名核定的显式别名：
+  // movement 'simplicity'（新简约与扁平化设计） ↔ styleAxis 'minimalism'（极简主义与新简约 Minimalism / New Simplicity）。
+  // 主键结构一律不改，也不强行把晚现代、迷幻艺术等语义相近但非一一对应的 slug 混并。
+  const STYLE_SLUG_ALIASES = { simplicity: 'minimalism' };
+
+  function styleIdForMovement(movement) {
+    if (!movement) return '';
+    if (STYLE_IDS_SET.has(movement.id)) return movement.id;
+    const alias = STYLE_SLUG_ALIASES[movement.id];
+    return alias && STYLE_IDS_SET.has(alias) ? alias : '';
+  }
+
+  function movementForStyle(styleId) {
+    const list = (MOVEMENT_TIMELINE.movements || []).filter(m => styleIdForMovement(m) === styleId);
+    return list[0] || null;
+  }
+
+  const LENS_BADGE_LABEL = {
+    'macro-interpretation': '宏观解释视角 · 非考点',
+    'exchange-interpretation': '影响解读 · 非考点定论'
+  };
+
+  function renderLensCards(items, options = {}) {
+    const list = (items || []).filter(Boolean);
+    if (!list.length) return '';
+    return `
+      <section class="lens-block${options.compact ? ' compact' : ''}" data-lens-block="${esc(options.blockId || 'interpretation')}">
+        <div class="lens-block-head">
+          <h4>${esc(options.title || '解释视角（非考点结论）')}</h4>
+          <span>删掉本区块后，上方事实陈述仍独立成立</span>
+        </div>
+        <div class="lens-grid">
+          ${list.map(item => `
+            <article class="lens-card" data-lens="${esc(item.lens || '')}">
+              <span class="lens-tag">${esc(LENS_BADGE_LABEL[item.lens] || '解释视角 · 非考点')}</span>
+              <h5 class="lens-card-title">${esc(item.title || '')}</h5>
+              <p class="lens-card-text">${esc(item.text || '')}</p>
+              ${item.sourceNote ? `<p class="lens-card-source">${esc(item.sourceNote)}</p>` : ''}
+            </article>`).join('')}
+        </div>
+      </section>`;
+  }
+
+  function anchorTargetLabel(ref) {
+    if (ref.refType === 'unit') {
+      const u = UNIT_INDEX_MAP.get(ref.refId);
+      return u ? `设计史框架 · ${u.shortTitle}` : ref.refId;
+    }
+    if (ref.refType === 'worldPeriod') {
+      const p = (D.worldHistory.periods || []).find(x => x.id === ref.refId);
+      return p ? `世界史坐标 · ${p.title}（${p.range}）` : ref.refId;
+    }
+    const p = (D.artHistory.periods || []).find(x => x.id === ref.refId);
+    return p ? `艺术史框架 · ${p.title}（${p.range}）` : ref.refId;
+  }
+
+  function renderAnchors(anchors, sideTitle) {
+    return `
+      <div class="ex-side-col">
+        <h4>${esc(sideTitle)}</h4>
+        <ul class="ex-anchor-list">
+          ${(anchors || []).map(ref => {
+            const actionAttr = ref.refType === 'unit'
+              ? `data-goto-unit="${esc(ref.refId)}"`
+              : ref.refType === 'worldPeriod' ? `data-goto-world-period="${esc(ref.refId)}"` : `data-goto-art-period="${esc(ref.refId)}"`;
+            return `
+              <li class="ex-anchor-item">
+                <div class="ex-anchor-meta">${esc(anchorTargetLabel(ref))}</div>
+                <blockquote class="ex-anchor-quote">“${esc(ref.quote)}”</blockquote>
+                <button type="button" class="btn ex-anchor-btn no-print" ${actionAttr}>打开对应事实条目</button>
+              </li>`;
+          }).join('')}
+        </ul>
+      </div>`;
+  }
+
+  function exchangeLinksView() {
+    const cards = D.atlas.exchangeLinks || [];
+    return `
+      <div class="page-head">
+        <h1>中外联动卡（真实交汇试点）</h1>
+        <p>与「中外同年对照」「专题地图背景卡」分开：那两类是平行年代或时代背景参照；这里只收有可溯源交流机制的真实交汇试点。仅年代相近、平行现象或后人附会类比不收录。</p>
+        ${mapToolTabs('exchange')}
+      </div>
+      <div class="ex-gate-strip no-print" aria-label="收录门槛说明">
+        <div><strong>门槛① 时段重叠</strong><span>标注明确年份与重叠区间（跨代器物另注明流通期）</span></div>
+        <div><strong>门槛② 交流渠道</strong><span>贸易、技术、迁徙/人物、使节、展览出版等具体机制</span></div>
+        <div><strong>门槛③ 双向事实锚点</strong><span>两侧均引库内原文短句并附原文跳转，可脚本核验</span></div>
+        <div><strong>门槛④ 解释分层</strong><span>事实对照在前，因果/影响解读放最后并打解释层徽标</span></div>
+      </div>
+      ${cards.length ? `
+        <div class="ex-index no-print" aria-label="联动卡快速定位">
+          ${cards.map((c, i) => `<button type="button" class="btn" data-exchange-jump="${esc(c.id)}">${String(i + 1).padStart(2, '0')} · ${esc(c.title.split('：')[0])}</button>`).join('')}
+        </div>
+        <div class="ex-card-stack">
+          ${cards.map(c => `
+            <article class="card exchange-card" id="exchange-card-${esc(c.id)}" data-exchange-id="${esc(c.id)}">
+              <header class="ex-head">
+                <div>
+                  <span class="pill world">${esc(c.yearLabel)}</span>
+                  <h2>${esc(c.title)}</h2>
+                </div>
+                <div class="ex-channels" aria-label="门槛② 交流渠道">
+                  <span class="ex-gate-label">门槛② 交流渠道</span>
+                  ${(c.channels || []).map(ch => `<span class="ex-channel-tag">${esc(ch)}</span>`).join('')}
+                </div>
+              </header>
+              <div class="ex-overlap">
+                <strong>门槛① 时段重叠核对</strong>
+                <p>${esc(c.periodOverlapNote)}</p>
+              </div>
+              <div class="ex-sides">
+                ${renderAnchors(c.chinaAnchors, c.sides?.china || '中国侧事实锚点')}
+                ${renderAnchors(c.worldAnchors, c.sides?.world || '世界/外部侧事实锚点')}
+              </div>
+              <p class="ex-gate-caption">门槛③ 双向事实锚点：两侧均非空，引号内文字为该库内对象原文子串（由 tools/build.py 构建门禁强制校验）。</p>
+              <section class="ex-facts">
+                <h4>事实对照（考点事实层）</h4>
+                <ul>${(c.facts || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+              </section>
+              ${renderLensCards(c.interpretation, { title: '门槛④ 影响与因果解读（解释层 · 非考点定论）', blockId: c.id })}
+              <p class="ex-sources">依据与书目口径：${(c.sources || []).map(esc).join('；')}</p>
+            </article>`).join('')}
+        </div>` : '<div class="notice">尚未配置中外联动试点卡。</div>'}
+    `;
+  }
+
   function mapToolTabs(active) {
     return `
       <div class="actions no-print" style="margin-bottom:14px">
         <div class="segmented" role="tablist" aria-label="历史地图视图">
           <button type="button" class="${active === 'compare' ? 'active' : ''}" data-go="compare">中外同年对照</button>
           <button type="button" class="${active === 'atlas' ? 'active' : ''}" data-go="atlas">专题历史地图</button>
+          <button type="button" class="${active === 'exchange' ? 'active' : ''}" data-go="exchange">中外联动卡</button>
         </div>
       </div>`;
   }
@@ -383,6 +523,7 @@
             <strong>与设计史的连接</strong>
             <ul>${period.designContext.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
           </div>
+          ${renderLensCards(period.lensNotes, { compact: true, title: '宏观解释视角（解释层 · 非年表结论）' })}
           <h3>关键时间点</h3>
           <div>${period.events.map(e => `
             <div class="timeline-event"><span class="year">${esc(e.year)}</span>${esc(e.label)}</div>
@@ -444,6 +585,7 @@
           <article class="wb-lane wb-design">
             <h3>设计史连接</h3>
             <ul>${(period.designContext || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+            ${renderLensCards(period.lensNotes, { compact: true, title: '宏观解释视角' })}
           </article>
         </div>
 
@@ -1116,6 +1258,7 @@
     const W = leftPad + (items.length - 1) * slotGap + rightPad;
 
     let selected = items.find(it => it.id === state.designStyleSelected) || items[5] || items[0];
+    const linkedMovement = movementForStyle(selected.id);
 
     const bands = [
       { from: 0, to: 5, label: '01 现代设计酝酿与先锋' },
@@ -1202,6 +1345,7 @@
             </div>
             <div class="actions no-print">
               <button type="button" class="btn" data-style-jump-unit="${selected.unitIndex}">跳到对应框架单元</button>
+              ${linkedMovement ? `<button type="button" class="btn" data-style-jump-movement="${esc(linkedMovement.id)}" title="${selected.id === linkedMovement.id ? `同 slug 互认（${esc(selected.id)}）` : `slug 别名互认（${esc(linkedMovement.id)} ↔ ${esc(selected.id)}）`}">运动年表对应条目：${esc(linkedMovement.name)}</button>` : ''}
               <button type="button" class="btn" data-framework-mode="panorama">查看全景长图</button>
             </div>
           </div>
@@ -1227,11 +1371,13 @@
         </section>
 
         ${cfg.driverNote ? `
-        <section class="card ds-driver-note">
+        <section class="card ds-driver-note" data-lens="${esc(cfg.driverNote.lens || '')}">
+          <span class="lens-tag">${esc(LENS_BADGE_LABEL[cfg.driverNote.lens] || '解释视角 · 非考点')}</span>
           <h3>${esc(cfg.driverNote.title)}</h3>
           <p class="ds-driver-text">${esc(cfg.driverNote.text)}</p>
           <ul class="ds-driver-points">${(cfg.driverNote.points || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
           ${cfg.driverNote.caveat ? `<p class="ds-driver-caveat">${esc(cfg.driverNote.caveat)}</p>` : ''}
+          ${cfg.driverNote.sourceNote ? `<p class="lens-driver-source">${esc(cfg.driverNote.sourceNote)}</p>` : ''}
         </section>` : ''}
 
         <section class="ds-grid-section">
@@ -1588,6 +1734,9 @@
     const markFilter = state.examMarkFilter || 'all';
     let list = QUESTIONS.filter(q => {
       if (state.examType !== 'all' && q.type !== state.examType) return false;
+      const unitFilter = state.examUnitFilter || 'all';
+      if (unitFilter === '__unmapped__' && (q.unitIds || []).length) return false;
+      if (unitFilter !== 'all' && unitFilter !== '__unmapped__' && !(q.unitIds || []).includes(unitFilter)) return false;
       const mark = progress.marks[q.id] || '';
       if (markFilter === 'wrong' && mark !== 'wrong') return false;
       if (markFilter === 'mastered' && mark !== 'mastered') return false;
@@ -1754,7 +1903,12 @@
           <div class="qb-detail-inner">
             <div class="qb-detail-meta">
               ${meta.map(m => `<span class="qb-meta-chip">${esc(m)}</span>`).join('')}
+              ${(q.unitIds || []).map(uid => {
+                const u = UNIT_INDEX_MAP.get(uid);
+                return u ? `<button type="button" class="qb-unit-chip" data-goto-unit="${esc(uid)}" title="跳转至设计史框架对应单元（按底本完整章名人工核定，原 chapter 未改）">${esc(u.shortTitle)}</button>` : '';
+              }).join('')}
               ${sourceLabel(q) ? `<span class="qb-detail-source">${esc(sourceLabel(q))}</span>` : ''}
+              <span class="qb-detail-precision" title="页码定位到 PDF 物理起始页，非题级唯一锚点">溯源到页</span>
             </div>
             <div class="qb-detail-stem">${questionHtml(q)}</div>
             ${q.options?.length ? `<ul class="qb-detail-options">${q.options.map((o, i) => `<li class="${q.type === 'choice' && q.answerIndex === i ? 'is-right' : ''}"><strong>${'ABCD'[i] || i + 1}.</strong> ${esc(o)}</li>`).join('')}</ul>` : ''}
@@ -1785,6 +1939,7 @@
           <strong>共 ${filtered.length} 题</strong>
           ${filtered.length !== QUESTIONS.length ? `<span class="qb-filtered-hint">（已从 ${QUESTIONS.length} 题中筛选）</span>` : ''}
           ${state.examQuery ? `<span class="qb-query-chip">关键词：${esc(state.examQuery)}</span>` : ''}
+          ${state.examUnitFilter && state.examUnitFilter !== 'all' ? `<span class="qb-query-chip">${esc(state.examUnitFilter === '__unmapped__' ? '框架单元：未硬绑（留空）' : `框架单元：${UNIT_INDEX_MAP.get(state.examUnitFilter)?.shortTitle || state.examUnitFilter}`)}</span>` : ''}
         </div>
         <div class="qb-summary-right">
           <label class="qb-pagesize-label">每页
@@ -1847,6 +2002,78 @@
         </div>`}`;
   }
 
+  function unitFilterSelectHtml() {
+    const unitCounts = new Map();
+    UNIT_LIST.forEach(u => unitCounts.set(u.id, 0));
+    QUESTIONS.forEach(q => (q.unitIds || []).forEach(uid => {
+      if (unitCounts.has(uid)) unitCounts.set(uid, unitCounts.get(uid) + 1);
+    }));
+    const unmappedCount = QUESTIONS.filter(q => !(q.unitIds || []).length).length;
+    const uf = state.examUnitFilter || 'all';
+    const groupHtml = (subId, label) => `
+      <optgroup label="${esc(label)}">
+        ${UNIT_LIST.filter(u => u.subject === subId).map(u => `<option value="${esc(u.id)}" ${uf === u.id ? 'selected' : ''}>${esc(u.shortTitle)}（${unitCounts.get(u.id)} 题）</option>`).join('')}
+      </optgroup>`;
+    return `
+      <label class="qb-field qb-unit-field">
+        <span class="qb-field-label">框架单元</span>
+        <select class="qb-select" data-qb-unit-filter aria-label="按框架单元筛选">
+          <option value="all" ${uf === 'all' ? 'selected' : ''}>全部框架单元（${QUESTIONS.length}）</option>
+          ${groupHtml('china', '中国工艺美术史 · 11 单元')}
+          ${groupHtml('world', '世界现代设计史 · 11 单元')}
+          <option value="__unmapped__" ${uf === '__unmapped__' ? 'selected' : ''}>未硬绑单元（总论/跨期/无原章 ${unmappedCount} 题）</option>
+        </select>
+      </label>`;
+  }
+
+  function qbTracePanelHtml() {
+    const total = QUESTIONS.length || 1;
+    const withDoc = QUESTIONS.filter(q => q.sourceDocId).length;
+    const withPage = QUESTIONS.filter(q => q.sourceDocId && q.sourcePage).length;
+    const pageGroups = new Map();
+    QUESTIONS.forEach(q => {
+      if (!q.sourceDocId || !q.sourcePage) return;
+      const key = `${q.sourceDocId}#${q.sourcePage}`;
+      pageGroups.set(key, (pageGroups.get(key) || 0) + 1);
+    });
+    const sharedPageQuestions = QUESTIONS.filter(q => q.sourceDocId && q.sourcePage && pageGroups.get(`${q.sourceDocId}#${q.sourcePage}`) > 1).length;
+    const soloPageQuestions = (QUESTIONS.length - sharedPageQuestions);
+    const pct = n => (n / total * 100).toFixed(1);
+    const proofCount = QUESTIONS.filter(q => q.reviewStatus === 'needs_proofread').length;
+    const rebuiltCount = QUESTIONS.filter(q => q.reviewStatus === 'source_rebuilt').length;
+    const mappedCount = QUESTIONS.filter(q => (q.unitIds || []).length).length;
+    const multiUnitCount = QUESTIONS.filter(q => (q.unitIds || []).length > 1).length;
+    const emptyChapterCount = QUESTIONS.filter(q => !String(q.chapter || '').trim()).length;
+    const unmappedCount = QUESTIONS.length - mappedCount;
+    return `
+      <details class="card qb-trace-card" id="qbTraceCard" open>
+        <summary>溯源精度与校对进度（两套独立口径）：底本可回溯 ${withDoc} ｜ 题级到页溯源 ${withPage} ｜ 题级锚点 0 ｜ 解析待校对 ${proofCount}</summary>
+        <div class="qb-trace-body">
+          <div class="qb-trace-grid">
+            <div class="qb-trace-cell">
+              <span class="qb-trace-kicker">第 1 级 · 底本可回溯</span>
+              <strong>${withDoc} / ${total} 题</strong>
+              <p>全部题都登记了底本 docId 与来源简称，能回到具体复习资料底本。</p>
+            </div>
+            <div class="qb-trace-cell">
+              <span class="qb-trace-kicker">第 2 级 · 页码可定位（题级到页溯源）</span>
+              <strong>${withPage} / ${total} 题</strong>
+              <p>有 PDF 物理页码（如 PDF p.6 / OCR p0006）。实测 ${withPage} 题仅落在 <b>${pageGroups.size}</b> 个起始页上：<b>${sharedPageQuestions} 题（${pct(sharedPageQuestions)}%）所在起始页另有他题</b>，仅 ${total - sharedPageQuestions} 题独占起始页——因此只能定位到「页」，不能唯一定位到「题」。详情页统一标注「溯源到页」。</p>
+            </div>
+            <div class="qb-trace-cell">
+              <span class="qb-trace-kicker">第 3 级 · 题级锚点（暂缺）</span>
+              <strong>0 题</strong>
+              <p>页内尚无经核验的题号/段落锚点（OCR 底本题号常有漏排或重排），不宣称「逐题唯一定位」。后续若补锚点需与校对进度一起验收。</p>
+            </div>
+          </div>
+          <div class="qb-proof-row">
+            <div><strong>校对进度（独立口径，不等于溯源层级）：</strong>解析待校对 <b>${proofCount}</b> 题（${pct(proofCount)}%） · 其余已重建/清洗题 <b>${rebuiltCount}</b> 题（${pct(rebuiltCount)}%）。来源定位只表示「去哪一页核对」，不代表该题文字已经校对完成。</div>
+            <div><strong>框架单元归组（独立 unitIds）：</strong>已归单元 <b>${mappedCount}</b> 题（含跨双单元 ${multiUnitCount} 题） · 留空 <b>${unmappedCount}</b> 题（其中底本无原章 ${emptyChapterCount} 题，其余 ${unmappedCount - emptyChapterCount} 题为总论或跨期国别章，经人工核定不强绑）。</div>
+          </div>
+        </div>
+      </details>`;
+  }
+
   function compactListExamView(counts, filterTypes) {
     const wrongCount = Object.values(progress.marks).filter(v => v === 'wrong').length;
     const masteredCount = Object.values(progress.marks).filter(v => v === 'mastered').length;
@@ -1871,6 +2098,7 @@
         </div>
       </div>
       <div id="qbNoticeSlot">${qbBannerHtml()}</div>
+      ${qbTracePanelHtml()}
       <section class="qb-panel no-print" aria-label="题库紧凑列表">
         <div class="qb-controls">
           <div class="qb-search-row">
@@ -1891,6 +2119,7 @@
                 <option value="unpracticed" ${state.examMarkFilter === 'unpracticed' ? 'selected' : ''}>未练习 (${unpracticedCount})</option>
               </select>
             </label>
+            ${unitFilterSelectHtml()}
             <label class="qb-field">
               <span class="qb-field-label">排序</span>
               <select class="qb-select" data-qb-sort>
@@ -2131,12 +2360,16 @@
 
   function theoryView(kind) {
     const module = THEORY_MODULES[kind] || THEORY_MODULES.design;
+    const lensItems = (module.groups || []).flatMap(g =>
+      (g.nodes || []).flatMap(n => (n.lensNotes || []).map(item => ({ ...item })))
+    );
     return `
       <div class="page-head">
         <h1>${esc(module.name)}</h1>
         <p>${esc(module.summary)}</p>
       </div>
-      ${renderMindTree(theoryMindTree(module), { compact: true })}`;
+      ${renderMindTree(theoryMindTree(module), { compact: true })}
+      ${renderLensCards(lensItems, { title: '宏观解释视角（解释层 · 非考点结论，独立区块呈现）' })}`;
   }
 
   function designTheoryView() {
@@ -2245,6 +2478,8 @@
         <h3>${esc(title)}</h3>
         <ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       </section>` : '';
+    const linkedStyleId = selected ? styleIdForMovement(selected) : '';
+    const linkedStyleItem = linkedStyleId ? (D.framework.styleAxis?.items || []).find(s => s.id === linkedStyleId) : null;
 
     return `
       <section class="card art-scale-intro">
@@ -2317,6 +2552,11 @@
               ${phaseMap[selected.phaseId] ? `<span class="pill">${esc(phaseMap[selected.phaseId].label)}</span>` : ''}
             </div>
           </header>
+          ${linkedStyleItem ? `
+            <div class="actions no-print tl-detail-links">
+              <button type="button" class="btn" data-movement-jump-style="${esc(linkedStyleItem.id)}" data-style-slug-kind="${selected.id === linkedStyleItem.id ? 'same' : 'alias'}">去风格主轴对照：${esc(linkedStyleItem.shortName)}</button>
+              <span class="tl-link-note">${selected.id === linkedStyleItem.id ? `同 slug 互认（${esc(selected.id)}）` : `slug 别名对应（${esc(selected.id)} ↔ ${esc(linkedStyleItem.id)}）`} · 主键未改，仅做交叉跳转</span>
+            </div>` : ''}
           <div class="grid cols-3">
             ${detailList('代表人物', selected.people)}
             ${detailList('代表作品 / 事件', selected.works)}
@@ -2518,16 +2758,27 @@
       </div>`;
   }
 
+  const DOC_SHORT_TAG = {
+    e7fdb836c0: '中国工艺题库',
+    '05cd3028c3': '现代设计题库·混编版',
+    '7987a04e5b': '现代设计题库·真题版',
+    '89042e46ee': '现代设计题库·第2版'
+  };
+
   function mindmapChapterPriority(subject, limit = 5) {
     const counts = new Map();
     QUESTIONS.forEach(q => {
       if (q.subject !== subject || !q.chapter) return;
       const chapter = String(q.chapter).trim();
-      counts.set(chapter, (counts.get(chapter) || 0) + 1);
+      const docTag = DOC_SHORT_TAG[q.sourceDocId] || sourceRefsOf(q)[0]?.shortTitle || q.sourceDocId || '未知底本';
+      const key = `${q.sourceDocId}||${chapter}`;
+      if (!counts.has(key)) counts.set(key, { label: `${docTag}｜${chapter}`, count: 0 });
+      counts.get(key).count += 1;
     });
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN'))
-      .slice(0, limit);
+    return [...counts.values()]
+      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'zh-Hans-CN'))
+      .slice(0, limit)
+      .map(item => [item.label, item.count]);
   }
 
   function mindmapPriorityView() {
@@ -2546,7 +2797,7 @@
         <div class="map-section-head">
           <div>
             <h2>结构化优先级</h2>
-            <p>按当前题库各章节的题目数量排序，辅助判断复习优先级；章节命名仍需按指定教材版本归并。</p>
+            <p>按「底本｜完整章名」分开统计题量：4 套底本的同号/同名章节不合并计数（避免跨书与版次混淆）；未标原章的题目不计入此榜。如需跨底本按主题归并刷题，请用题库页「框架单元」筛选。</p>
           </div>
         </div>
         <div class="grid cols-2">
@@ -2659,6 +2910,7 @@
     art: artView,
     compare: compareView,
     atlas: atlasView,
+    exchange: exchangeLinksView,
     framework: frameworkView,
     theory: designTheoryView,
     'art-theory': artTheoryView,
@@ -2674,7 +2926,7 @@
 
   function updateChrome() {
     let activeNav = null;
-    const activeRouteMap = { 'world-board': 'history', atlas: 'compare' };
+    const activeRouteMap = { 'world-board': 'history', atlas: 'compare', exchange: 'compare' };
     const activeRoute = activeRouteMap[state.route] || state.route;
     document.querySelectorAll('.sidebar [data-route]').forEach(btn => {
       const active = btn.dataset.route === activeRoute;
@@ -3062,6 +3314,69 @@
       return;
     }
 
+    const styleJumpMovementBtn = event.target.closest('[data-style-jump-movement]');
+    if (styleJumpMovementBtn) {
+      state.subject = 'world';
+      state.frameworkMode = 'movements';
+      state.timelineChapter = 'all';
+      state.timelineRegion = 'all';
+      state.timelineSelected = styleJumpMovementBtn.dataset.styleJumpMovement;
+      state.frameworkHighlightIndex = null;
+      if (state.route !== 'framework') go('framework'); else render();
+      requestAnimationFrame(() => {
+        document.querySelector('.tl-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return;
+    }
+
+    const movementJumpStyleBtn = event.target.closest('[data-movement-jump-style]');
+    if (movementJumpStyleBtn) {
+      state.subject = 'world';
+      state.frameworkMode = 'styles';
+      state.designStyleSelected = movementJumpStyleBtn.dataset.movementJumpStyle;
+      state.frameworkHighlightIndex = null;
+      if (state.route !== 'framework') go('framework'); else render();
+      requestAnimationFrame(() => {
+        document.querySelector('.ds-axis-board')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return;
+    }
+
+    const gotoUnitBtn = event.target.closest('[data-goto-unit]');
+    if (gotoUnitBtn) {
+      const info = UNIT_INDEX_MAP.get(gotoUnitBtn.dataset.gotoUnit);
+      if (info) {
+        state.subject = info.subject;
+        state.frameworkMode = 'list';
+        state.frameworkHighlightIndex = info.index;
+        if (state.route !== 'framework') go('framework'); else render();
+        requestAnimationFrame(() => {
+          document.getElementById(`fw-list-unit-${info.index}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+      return;
+    }
+
+    const gotoWorldPeriodBtn = event.target.closest('[data-goto-world-period]');
+    if (gotoWorldPeriodBtn) {
+      state.periodId = gotoWorldPeriodBtn.dataset.gotoWorldPeriod;
+      go('history');
+      return;
+    }
+
+    const gotoArtPeriodBtn = event.target.closest('[data-goto-art-period]');
+    if (gotoArtPeriodBtn) {
+      state.artPeriodId = gotoArtPeriodBtn.dataset.gotoArtPeriod;
+      go('art');
+      return;
+    }
+
+    const exchangeJumpBtn = event.target.closest('[data-exchange-jump]');
+    if (exchangeJumpBtn) {
+      document.getElementById(`exchange-card-${exchangeJumpBtn.dataset.exchangeJump}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
     const listStyleBtn = event.target.closest('[data-list-style]');
     if (listStyleBtn) {
       state.subject = 'world';
@@ -3252,6 +3567,12 @@
     }
     if (el.matches('[data-qb-mark-filter]')) {
       state.examMarkFilter = el.value;
+      state.examPage = 1;
+      refreshCompactResults();
+      return;
+    }
+    if (el.matches('[data-qb-unit-filter]')) {
+      state.examUnitFilter = el.value;
       state.examPage = 1;
       refreshCompactResults();
       return;

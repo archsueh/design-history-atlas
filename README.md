@@ -30,6 +30,10 @@
 | --- | --- |
 | ![世界现代设计史风格时间轴](docs/screenshots/11-design-style-axis.png) | ![风格节点详情与色卡](docs/screenshots/12-design-style-selected.png) |
 
+| 中外联动卡（真实交汇四门槛试点） | 题库三级溯源分档与框架单元筛选 |
+| --- | --- |
+| ![中外联动卡](docs/screenshots/17-exchange-links.png) | ![题库三级溯源分档](docs/screenshots/18-exam-trace.png) |
+
 ## 当前模块
 
 全站固定 **9 个一级入口**（三组骨架；派生视图收在父页面内页签，旧书签 hash 自动兼容重定向）：
@@ -59,13 +63,13 @@ data/
   art-history.json          # 中外艺术史六时期骨架
   art-theory.json           # 艺术学概论专题导图、文献依据与来源关联
   art-timeline.json         # 中外艺术史时间线条目、分期颜色和资料来源
-  design-framework.json     # 中外设计史章节框架与题型骨架
+  design-framework.json     # 中外设计史 22 个单元（含稳定 id / shortTitle）与 styleAxis（driverNote 带 lens）
   design-theory.json        # 设计学概论专题导图、文献依据与来源关联
   mindmaps.json             # 导图集合、章节顺序、结构化状态和页数索引
-  question-bank.json        # 903 道去重题库（含答案解析与底本页码 locator）
+  question-bank.json        # 903 道去重题库（含答案解析、底本页码 locator 与独立人工归组 unitIds）
   mindmap-trees.json        # 外部资料思维导图结构树
   design-movements.json     # 32 条世界现代设计运动年表（清洗版）
-  atlas.json                # 中国/世界地图与中外对照年份
+  atlas.json                # 中国/世界地图、中外对照年份与 exchangeLinks 真实交汇联动卡（7 张试点）
   sources.json              # 资料来源、题库底本书目和版权说明
   academic-sources.json     # 学术中译本、版本核验与论文工具边界
 src/
@@ -81,6 +85,8 @@ tools/
   ocr_corrections.json      # 可追溯的构建层 OCR 校正规则与资料来源
   source_catalog.json       # 不含本机路径的底本书目、资料形态和公开核验链接
   provenance.py             # 题目到底本书目、PDF/OCR 页码的映射
+  chapter_unit_map.json     # 人工核定的「(底本 sourceDocId, 完整 chapter 字符串) -> 框架 unitIds」对照表（含留空理由与抽审 notes）
+  apply_chapter_unit_map.py # 由对照表幂等写入独立 unitIds（不改 chapter，--check 只校验不写盘，导出 CSV 审计到 private-data/）
   source_block_repair.py    # 构建层重建答案键粘连的选择题块
   fill_repair.py            # 构建层补示填空空位并规整短答案分隔符
   ocr_blank_repair.py       # 按扫描 OCR 片段坐标间隙定位丢失的填空横线
@@ -114,6 +120,9 @@ python3 tools/extract_pdf_text.py /path/to/exam.pdf
 python3 tools/parse_shengcai_bank.py <world-extracted.txt...> --subject world
 python3 tools/parse_shengcai_bank.py <china-extracted.txt...> --subject china
 # 仅当 extracted/ 内全部文本属于同一科目时，才可使用 --all-extracted
+
+# 修改 chapter_unit_map.json 或 question-bank.json 后，写回/校验 unitIds 一致性（--check 只校验不写盘）
+python3 tools/apply_chapter_unit_map.py --check
 
 # 重建世界史时间轴展板（修改 world-history.json 后需同步重跑，供世界史页「打印 / PDF 版」链接使用）
 python3 tools/build_timeline_board.py
@@ -174,6 +183,15 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 
 题目来源分三层展示：题内 `examRefs` 是原书收录的院校/年份真题来源；`source_catalog.json` 记录题库底本书目、扫描影印或文本 PDF 形态；`pageStart` 映射为 PDF 物理页，扫描件同时给出 OCR 页编号。「资料导图」页显示外部资料名称、章节顺序和结构化状态，导图树存于 `data/mindmap-trees.json` 并注入为 `BANK_DATA.mindmapTrees`，不注入 PDF/截图位图。设计运动年表由原始稿清洗（人名中英对应、代表作具体化、按起始年份排序、修正流派年代）后存于 `data/design-movements.json`，注入为 `BANK_DATA.movementTimeline`，作为「运动年表」页签数据源。构建产物和审计 CSV 不展示 `/Users/...` 本机绝对路径；原始资料路径只保留在被 Git 忽略的解析 manifest 中。运行 `python3 tools/audit_ocr_quality.py` 可生成带底本书名和页码的 `private-data/ocr-quality-audit.csv`。
 
+
+## 溯源分档、人工章节归组与事实/解释分层
+
+- **三级溯源分档（不与校对进度混算）**：① **底本可回溯**：903/903 题有 `sourceDocId`；② **页码可定位（题级到页溯源）**：903/903 题有 PDF 物理页与 OCR 页号，但全部 903 题只落在 **271 个不同起始页**上，其中 **820 题（90.8%）所在起始页另有他题**，仅 83 题独占起始页，因此统一口径为「题级到页溯源 / 溯源到页」，不宣称「逐题唯一定位」；③ **题级锚点**：暂为 0（OCR 底本题号常有漏排/重排，未核验不挂锚点）。校对进度独立统计：「解析待校对」732 题（81.1%），已重建/清洗 171 题（18.9%）。题库页 `#qbTraceCard` 面板所有数字均由前端对 `BANK_DATA.bankQuestions` 实时计算。
+- **人工核定章节归组（`unitIds`）**：22 个框架单元有稳定 `id` 与 `shortTitle`（数组下标与 `unitIndex` 关联不变）。映射键为 `(sourceDocId, 完整 chapter 原字符串)`，不用裸章号或正则自动强绑——既避免 4 套底本「第 N 章」跨书重号/同名误并，也避开 `05cd3028c3` 底本内混编的第 1 版与第 2 版两套章名（如 `第5章 现代主义设计的萌起` 与 `第5章 现代主义设计运动的萌起`）。逐章抽审题干后的映射存于 `tools/chapter_unit_map.json`，可一题多单元或留空。当前 653 题归单元（111 题跨双单元）、250 题留空（132 题底本无原章 + 118 题总论/跨期章不强绑，书面理由见 `unmappedReasons`）。`chapter` 原字段永不覆盖，`export_bank_data.py` 重导出自动套用，`build.py` 校验逐题一致性与科目匹配。题库新增「框架单元」下拉筛选（22 单元 + 全部 + 未硬绑）与详情单元 chip 跳框架；「章节题量」按 `(sourceDocId, chapter)` 分组并带底本短标签，不再跨底本合并出虚高题量。
+- **事实层 / 解释层分离**：判据是「删掉这条解释后，考点事实陈述是否仍然独立成立」。赫拉利《人类简史》（林俊宏译，中信 2014）视角条目已从 `world-history.json` 的 `designContext` 列表和 `art-theory.json` 的导图 `children` 中移出，改存独立的 `lensNotes`（`lens: "macro-interpretation"` + `sourceNote`）；风格主轴驱动卡 `driverNote` 加 `lens` 字段。前端统一用 `renderLensCards` 渲染带「宏观解释视角 · 非考点」胶囊徽标的独立暖色区块（无贴边竖线），打印展板 `world-timeline.html` 同步渲染 `.lens-note`。`build.py` 门禁禁止 `designContext` 与导图 `children` 混入解释层条目或手写 `〔宏观解释视角` 前缀。
+- **风格轴 ↔ 运动年表 slug 互跳（不改主键）**：`styleAxis.items` 与 `design-movements.json` 保持各自 slug 主键。精确同名交集 **12 组**（`crafts`、`artnouveau`、`constructivism`、`destijl`、`bauhaus`、`artdeco`、`streamline`、`swiss`、`postmodern`、`memphis`、`digital`、`decon`）直接双向跳转；另加 1 组人工核验的显式别名 `minimalism`（极简主义与新简约）↔ `simplicity`（新简约与扁平化设计），界面标明「双语名称互认」。无严格对应关系的条目（如 `midcentury`）不强扭、不显示互跳按钮。
+- **中外真实交汇联动卡（`exchangeLinks`）**：「历史地图」下新增第三枚父级页签 `#/exchange`（侧边栏仍高亮「历史地图」），与原有平行参照 `links`（8 条中外同年对照）和 `worldLinks`（6 条专题地图背景）明确分开。每张卡须同时满足四门槛：① 时段重叠（跨代器物原型另注明原型期与交汇流通期）；② 可溯源交流渠道（贸易往来、技术传播、人物往来与迁徙、使节与外交、展览与出版传播、战争与接触）；③ 双向在事实层有锚点；④ 因果/影响标为解释层并排在事实之后。锚点结构为 `{refType: "unit"|"worldPeriod"|"artPeriod", refId, quote}`，`build.py` 强制校验 `quote` 是目标库内对象 JSON 序列化文本的逐字子串（可脚本核验、点击跳对应单元/时期）。首批 7 张试点覆盖丝路联珠纹与纬锦、何家村与波斯—粟特金银器、青花瓷「苏麻离青」与海贸、外销瓷/「中国风」与迈森试制、明式圈椅与丹麦「中国椅」、工业博览会与晚清参展、留法装饰艺术与央美工艺美院奠基。机制借鉴外部多变量交汇建模思路，数据与锚点全部来自本库。
+
 ## 地图与版权边界
 
 - 地图通过在线 iframe 和深度链接接入 [江山时序](https://github.com/DeanChensj/jiangshan-map) 及其世界视图分支 [Geeprox/jiangshan-map](https://github.com/Geeprox/jiangshan-map)。
@@ -183,6 +201,8 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 - 本项目采用分层许可：自写代码适用 MIT License，自撰原创框架与年表数据适用 CC BY-NC 4.0；第三方题库原文、外部导图原文、原典中译本引文与外链上游数据不适用上述许可，具体归属、豁免与外链边界以根目录 [`LICENSE`](LICENSE) 和 [`NOTICE.md`](NOTICE.md) 为准。
 
 ## 版本记录
+
+- `0.9.22`：P1 评审五项全部落地：① 解释层/事实层结构化分离（`lensNotes` + `renderLensCards` 独立胶囊区块，赫拉利条目退出事实列表与导图 children，驱动卡加 `lens`/`sourceNote`）；② 题库三级溯源分档面板（底本可回溯 / 题级到页溯源 / 题级锚点暂缺），公开 271 个起始页、820 题（90.8%）同页有他题的实测证据，与校对进度分开统计；③ `styleAxis` ↔ `design-movements` 打通 12 组精确 slug + 1 组显式别名（`minimalism` ↔ `simplicity`）双向跳转，不改主键；④ 新增 `exchangeLinks` 7 张真实交汇联动卡与 `#/exchange` 第三枚页签，四门槛准入 + 双向原文 `quote` 子串机器核验，保留原平行参照卡；⑤ 人工核定章节映射表 `tools/chapter_unit_map.json` 生成独立 `unitIds`（653 题归组 / 250 题留空，不覆盖 `chapter`、不按章号正则强绑），新增框架单元筛选与跨底本章节消歧。`tools/build.py` 新增全部 P1 数据门禁；CDP 交互断言 41/41 通过（0 运行时异常）、12 个路由与试卷模式/独立打印展板冒烟通过、390px 移动端无横向溢出。
 
 - `0.9.21`：公开数据与文档口径清理 + 分层许可定稿：① 从公开 `data/design-movements.json` 移除全部 32 条内部编辑备注 `editorNote` 字段，在 `tools/export_bank_data.py` 导出端统一剥离该字段防止重导出复活，并删除 `src/app.js` 运动详情中对应的渲染分支（公开 `note` 学习笔记不受影响）；② 试卷详情校对标签 `文字待校对` 与全站主用口径统一为「解析待校对」，修正 README 目录注释残留的「内置 848 题库」为 903（题目哈希 ID 与 1848 年史实中的数字串不动），`export_bank_data.py` 阈值报错文案改为不绑死题数；③ 新增根目录 `LICENSE`（第 1 层自写代码 MIT、第 2 层项目自撰原创框架与年表数据 CC BY-NC 4.0，内嵌两份官方许可全文；第 3 层第三方题库原文、外部导图原文、中译原典与教材引文明确豁免）与 `NOTICE.md`（4 种题库底本与 24 条学术书目/原典译本归属、`private-data/` 私有目录边界、地图上游 GPL-3.0/CHGIS/Cliopatria CC BY 4.0 纯外链零复制与四要素署名、作品图像零打包与零外部字体/库捆绑、CC BY-NC 非商业定义与署名模板、权利异议下架机制），`README.md` 与「资料来源」页 `copyright` 说明同步指向许可文件；Release ZIP 内含 `index.html`、`LICENSE` 与 `NOTICE.md`。
 - `0.9.20`：修复中国工艺美术史扫描底本（田自秉配套题库 OCR）的跨题串接与吞题问题：① 解析器新题切分收紧为显式题号分隔符并前向校验答案标记，兼容 OCR 把 `【答案】` 识作 `答案】`、题号与题干断行、原书漏印 `答：`/漏印题号等情形，并剔除跨页页眉书名混入答案；② 修复原 `len(question)<3` 规则误丢 1–2 字名词解释（带钩、鼎、爵、彩瓷等）的问题，中国史底本原始切题从 240 条恢复到 306 条；③ 重切后题库由 848 道增至 903 道去重题，全库 6 处跨题粘连题干全部清零，`流动的云气纹`、`满而不乱` 等被吞答案段落恢复，汉代工艺装饰论述与宋代窑场论述各自独立完整；④ 对照原书影印页修正 OCR 硬错字（钧窑、玳瑁斑、团窠纹、呆板及泥人张漏引号），新增生僻字拼音提示（窠、瑁）。

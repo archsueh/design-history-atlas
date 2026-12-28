@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "principle": "按 sourceDocId + 完整章节原字符串精确匹配（绝不按裸章号或章节数字映射，同一 docId 内可能混有第1版与第2版同号异名章节）。只写独立 unitIds 字段，绝不修改原 chapter。允许一题多单元，允许留空；跨期国别简史、企业制度专题与设计总论绪论不强绑单一历史单元，一律在 unmappedReasons 写明理由。",
+  "orderNote": "映射顺序按人工核定主题先后排列，非题号顺序。",
+  "docs": {
+    "e7fdb836c0": {
+      "label": "中国工艺美术史配套题库（田自秉底本）",
+      "chapters": {
+        "第1章 原始社会的工艺美术": [
+          "china-prehistoric"
+        ],
+        "第2章 商代的工艺美术": [
+          "china-shang-zhou"
+        ],
+        "第3章 周代的工艺美术": [
+          "china-shang-zhou"
+        ],
+        "第4章 春秋战国的工艺美术": [
+          "china-spring-autumn-warring"
+        ],
+        "第5章 秦汉的工艺美术": [
+          "china-qin-han"
+        ],
+        "第6章 三国两晋南北朝的工艺美术": [
+          "china-wei-jin-north-south"
+        ],
+        "第7章 隋唐的工艺美术": [
+          "china-sui-tang-five"
+        ],
+        "第8章 宋代的工艺美术": [
+          "china-song-liao-jin"
+        ],
+        "第9章 元代的工艺美术": [
+          "china-yuan"
+        ],
+        "第10章 明代的工艺美术": [
+          "china-ming-qing"
+        ],
+        "第11章 清代的工艺美术": [
+          "china-ming-qing"
+        ],
+        "第12章 近代的工艺美术": [
+          "china-modern"
+        ],
+        "第13章 新中国的工艺美术": [
+          "china-contemporary"
+        ]
+      },
+      "unmappedReasons": {},
+      "notes": {
+        "第3章 周代的工艺美术": "周代以西周为主体，框架 C1（夏商周，period 前2070—前771年）period 截止前771年精确覆盖西周，春秋自前770年起归 C2。"
+      }
+    },
+    "05cd3028c3": {
+      "label": "世界现代设计史配套题库（名校真题版，含第1版与第2版混排章名）",
+      "chapters": {
+        "第2章 工业革命前的设计": [
+          "world-preindustrial-neoclassical"
+        ],
+        "第2章 现代设计的萌芽与“工艺美术”运动": [
+          "world-industrial-revolution",
+          "world-arts-crafts"
+        ],
+        "第3章 “新艺术”运动": [
+          "world-art-nouveau"
+        ],
+        "第3章 现代设计的前奏：“工艺美术”与“新艺术”运动": [
+          "world-arts-crafts",
+          "world-art-nouveau"
+        ],
+        "第4章 “装饰艺术”运动": [
+          "world-art-deco"
+        ],
+        "第4章 带装饰的现代设计：“装饰艺术”运动": [
+          "world-art-deco"
+        ],
+        "第5章 现代主义设计的萌起": [
+          "world-modernism"
+        ],
+        "第5章 现代主义设计运动的萌起": [
+          "world-modernism"
+        ],
+        "第6章 包豪斯": [
+          "world-bauhaus"
+        ],
+        "第6章 工业设计的兴起": [
+          "world-us-industrial"
+        ],
+        "第7章 工业设计的兴起": [
+          "world-us-industrial",
+          "world-postwar"
+        ],
+        "第7章 消费时代的设计": [
+          "world-postwar"
+        ],
+        "第8章 后现代主义设计运动": [
+          "world-pop-postmodern"
+        ],
+        "第9章 丰裕社会与国际主义风格": [
+          "world-postwar"
+        ],
+        "第10章 世界现代设计（一）": [
+          "world-postwar"
+        ],
+        "第11章 世界现代设计（二）": [
+          "world-modernism",
+          "world-postwar"
+        ],
+        "第12章 现代主义之后的设计": [
+          "world-pop-postmodern"
+        ]
+      },
+      "unmappedReasons": {
+        "第1章 现代设计概述": "设计定义、设计科学、科技与艺术关系等总论绪论题，跨多个框架单元，不硬归单一历史单元。",
+        "第1章 现代设计和现代设计教育": "现代设计概述与设计教育史综合绪论，跨工业革命至当代多个单元，不强绑。",
+        "第8章 现代设计的职业化和制度化": "抽题含意大利奥利维蒂、荷兰飞利浦、法国现代设计及设计师/工程师关系，属跨国跨期企业制度专题，不强绑单一单元。",
+        "第10章 各国设计简史（之一）": "国别跨期章（抽题含1937纳吉芝加哥办学、战后德国系统设计、1972慕尼黑标志、英国当代设计等1930年代至当代内容），跨期强绑易误判，留空。",
+        "第11章 各国设计简史（之二）": "国别跨期章（抽题含日本设计各阶段、斯堪的纳维亚整体风格形成、意大利理性主义至当代发展），跨期强绑易误判，留空。"
+      },
+      "notes": {
+        "第7章 消费时代的设计": "抽题前6道均为战后重建欧美产品、布劳恩、乌尔姆设计学院、美国战后工业设计，故归 world-postwar 而非波普。",
+        "第10章 世界现代设计（一）": "抽题均为芬兰、瑞典、丹麦 PH 灯、米兰三年展等北欧与意大利战后设计，归 world-postwar。",
+        "第11章 世界现代设计（二）": "抽题横跨现代主义三大支柱（荷兰风格派、俄国构成主义、包豪斯）与德国战后系统设计/布劳恩，故挂双单元。"
+      }
+    },
+    "7987a04e5b": {
+      "label": "世界现代设计史配套题库（考研真题版）",
+      "chapters": {
+        "第2章 工业革命前的设计": [
+          "world-preindustrial-neoclassical"
+        ],
+        "第3章 现代设计的前奏：“工艺美术”与“新艺术”运动": [
+          "world-arts-crafts",
+          "world-art-nouveau"
+        ],
+        "第4章 带装饰的现代设计：“装饰艺术”运动": [
+          "world-art-deco"
+        ],
+        "第5章 现代主义设计运动的萌起": [
+          "world-modernism"
+        ],
+        "第6章 工业设计的兴起": [
+          "world-us-industrial"
+        ],
+        "第7章 消费时代的设计": [
+          "world-postwar"
+        ],
+        "第8章 后现代主义设计运动": [
+          "world-pop-postmodern"
+        ],
+        "第9章 当代汽车设计": [
+          "world-postwar",
+          "world-us-industrial"
+        ]
+      },
+      "unmappedReasons": {
+        "第1章 现代设计概述": "设计总论绪论，跨期跨主题，不强绑单一历史单元。",
+        "第10章 各国设计简史（之一）": "国别跨期章，不按单一历史时期硬绑。",
+        "第11章 各国设计简史（之二）": "国别跨期章（抽题含日本战后恢复里程碑、丹麦中国椅、吉奥·庞蒂1928创刊、斯堪的纳维亚五国等），跨期强绑易误判，留空。"
+      },
+      "notes": {
+        "第9章 当代汽车设计": "抽题含战后意大利/日本汽车成就、灰狗汽车企业形象、甲壳虫等，主跨战后设计与美欧工业产品设计，挂 world-postwar + world-us-industrial。"
+      }
+    },
+    "89042e46ee": {
+      "label": "王受之《世界现代设计史》（第2版）配套题库",
+      "chapters": {
+        "第3章 现代设计的前奏：“工艺美术”与“新艺术”运动": [
+          "world-arts-crafts",
+          "world-art-nouveau"
+        ],
+        "第4章 带装饰的现代设计：“装饰艺术”运动": [
+          "world-art-deco"
+        ],
+        "第5章 现代主义设计运动的萌起": [
+          "world-modernism"
+        ],
+        "第6章 工业设计的兴起": [
+          "world-us-industrial"
+        ],
+        "第7章 消费时代的设计": [
+          "world-postwar"
+        ],
+        "第8章 后现代主义设计运动": [
+          "world-pop-postmodern"
+        ],
+        "第9章 当代汽车设计": [
+          "world-postwar",
+          "world-us-industrial"
+        ]
+      },
+      "unmappedReasons": {
+        "第11章 各国设计简史（之二）": "国别跨期章，不按单一历史时期硬绑，留空。"
+      },
+      "notes": {}
+    }
+  }
+}
