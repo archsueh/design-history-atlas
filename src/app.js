@@ -61,28 +61,40 @@
     const rawLines = String(text || '').split(/\r?\n/);
     const blocks = [];
     let listItems = [];
+    let subheadLevel = 0;
     const flushList = () => {
       if (listItems.length) {
         blocks.push(`<div class="ans-list">${listItems.join('')}</div>`);
         listItems = [];
       }
+      subheadLevel = 0;
     };
     rawLines.forEach(line => {
       const s = line.trim();
       if (!s) { flushList(); return; }
       const l1 = s.match(/^（(\d+)）([\s\S]*)$/);
       const l2 = s.match(/^([①-⑳])[\s、.]?([\s\S]*)$/);
-      const isCredit = !l1 && !l2 && s.length <= 60 && (
+      const l3 = s.match(/^([a-z])[．.、]\s*([\s\S]*)$/);
+      const isCredit = !l1 && !l2 && !l3 && s.length <= 60 && (
         /《[^》]+》.*(?:配套|模拟试题|详解)/.test(s) || /^(?:来源|出处|整理自)[:：]/.test(s)
       );
       if (l1) {
-        const subCls = isShortHeading(l1[2]) ? ' is-subhead' : '';
-        listItems.push(`<div class="ans-item l1${subCls}"><span class="ans-marker">（${l1[1]}）</span><span class="ans-body">${formatAnswerItemBody(l1[2])}</span></div>`);
+        const sub = isShortHeading(l1[2]);
+        subheadLevel = sub ? 1 : 0;
+        listItems.push(`<div class="ans-item l1${sub ? ' is-subhead' : ''}"><span class="ans-marker">（${l1[1]}）</span><span class="ans-body">${formatAnswerItemBody(l1[2])}</span></div>`);
       } else if (l2) {
-        listItems.push(`<div class="ans-item l2"><span class="ans-marker">${l2[1]}</span><span class="ans-body">${formatAnswerItemBody(l2[2])}</span></div>`);
+        const sub = isShortHeading(l2[2]);
+        subheadLevel = sub ? 2 : 0;
+        listItems.push(`<div class="ans-item l2${sub ? ' is-subhead' : ''}"><span class="ans-marker">${l2[1]}</span><span class="ans-body">${formatAnswerItemBody(l2[2])}</span></div>`);
+      } else if (l3) {
+        const sub = isShortHeading(l3[2]);
+        subheadLevel = sub ? 3 : 0;
+        listItems.push(`<div class="ans-item l3${sub ? ' is-subhead' : ''}"><span class="ans-marker">${l3[1]}．</span><span class="ans-body">${formatAnswerItemBody(l3[2])}</span></div>`);
       } else if (isCredit) {
         flushList();
         blocks.push(`<div class="ans-credit">${annotatePronunciation(esc(s))}</div>`);
+      } else if (subheadLevel > 0 && listItems.length) {
+        listItems.push(`<div class="ans-para pl${subheadLevel}">${formatAnswerInline(s)}</div>`);
       } else {
         flushList();
         blocks.push(`<p class="ans-p">${annotatePronunciation(esc(s))}</p>`);
