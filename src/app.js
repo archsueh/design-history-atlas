@@ -426,7 +426,7 @@
     return `
       <div class="page-head">
         <h1>艺术史框架</h1>
-        <p>一条主干时间轴看清中外艺术先后：上排金色牵引线为世界/外国艺术，下排朱红牵引线为中国艺术（切到单地区时上下交错）。点击节点查看人物与作品，或切换「时期明细」对照各门类。</p>
+        <p>一条主干时间轴看清中外艺术先后：纯黑底上以纯白牵引线标世界/外国艺术、高纯朱红牵引线标中国艺术（切到单地区时上下交错）。点击节点查看人物与作品，或切换「时期明细」对照各门类。</p>
         <div class="actions no-print">
           <button class="btn primary" data-go="art-timeline">打开艺术时间线</button>
         </div>
@@ -536,7 +536,7 @@
     const nodeSvg = node => {
       const isSel = selected && node.movement.id === selected.id;
       const isTop = node.side === 'top';
-      const stemColor = isTop ? '#b9a86c' : '#b46048';
+      const stemColor = isTop ? '#FFFFFF' : '#FF3B1F';
       const x = node.x;
       const yStart = isTop ? layout.axisY - 6 : layout.axisY + 76;
       const yEnd = isTop ? 76 : layout.axisY + 14;
@@ -544,15 +544,16 @@
       const baseY = isTop ? 79 : layout.axisY + 18;
       const yearY = isTop ? 56 : layout.axisY + 96;
       const labelY = isTop ? 38 : layout.axisY + 118;
-      const labelColor = isSel ? '#ffb7a3' : '#f2efe9';
+      const yearColor = isSel ? '#FFFFFF' : (isTop ? '#A1A1AA' : '#FF6B52');
+      const labelColor = isSel ? '#FF3B1F' : (isTop ? '#FFFFFF' : '#F4F4F5');
       return `
         <g class="art-axis-node${isSel ? ' selected' : ''}" data-art-node="${esc(node.movement.id)}" role="button" tabindex="0" aria-label="${esc(node.movement.name)}">
           <rect x="${x - 40}" y="${isTop ? 18 : layout.axisY + 4}" width="80" height="${isTop ? layout.axisY - 16 : 130}" fill="transparent"></rect>
           <title>${esc(node.movement.fullTitle || node.movement.name)}</title>
           <line x1="${x}" y1="${yStart}" x2="${x}" y2="${yEnd}" stroke="${stemColor}" stroke-width="${isSel ? 2.4 : 1.7}" stroke-linecap="round"></line>
           <polygon points="${x},${tipY} ${x - 4.5},${baseY} ${x + 4.5},${baseY}" fill="${stemColor}"></polygon>
-          <circle cx="${x}" cy="${layout.axisY}" r="${isSel ? 0 : 2.8}" fill="${stemColor}"></circle>
-          <text x="${x}" y="${yearY}" text-anchor="middle" font-size="11.5" fill="${isTop ? '#c4b47c' : '#cf826b'}" font-weight="500">${esc(node.movement.yearLabel)}</text>
+          ${isSel ? `<rect x="${x - 4}" y="${layout.axisY - 4}" width="8" height="8" fill="#FF3B1F" stroke="#111111" stroke-width="1.5"></rect>` : `<circle cx="${x}" cy="${layout.axisY}" r="2.4" fill="${stemColor}"></circle>`}
+          <text x="${x}" y="${yearY}" text-anchor="middle" font-size="11.5" fill="${yearColor}" font-weight="500">${esc(node.movement.yearLabel)}</text>
           <text x="${x}" y="${labelY}" text-anchor="middle" font-size="16" font-weight="${isSel ? '700' : '600'}" fill="${labelColor}">${esc(node.shortName)}</text>
         </g>`;
     };
@@ -584,28 +585,22 @@
           <div class="art-axis-scroll${fit ? ' fit' : ''}">
             <svg class="art-axis-svg" viewBox="0 0 ${layout.W} ${layout.H}" ${fit ? '' : `width="${layout.W}" height="${layout.H}"`} style="${fit ? '' : `min-width:${layout.W}px`}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="艺术史主干交错时间轴">
               <defs>
-                <radialGradient id="artGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#ff7b5c" stop-opacity="0.85"></stop>
-                  <stop offset="45%" stop-color="#f25c40" stop-opacity="0.35"></stop>
-                  <stop offset="100%" stop-color="#f25c40" stop-opacity="0"></stop>
-                </radialGradient>
-                <marker id="artAxisArrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#eef2f8"></path>
+                <marker id="artAxisArrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#FFFFFF"></path>
                 </marker>
               </defs>
               ${layout.boundaries.map((b, idx) => `
                 <g>
-                  ${idx > 0 ? `<line x1="${b.startX}" y1="18" x2="${b.startX}" y2="${layout.H - 14}" stroke="rgba(255,255,255,0.09)" stroke-width="1" stroke-dasharray="4 6"></line>` : ''}
-                  <text x="${b.startX + 10}" y="${layout.axisY - 16}" font-size="11" fill="#7d8798" font-weight="600">${String(idx + 1).padStart(2, '0')}</text>
+                  ${idx > 0 ? `<line x1="${b.startX}" y1="16" x2="${b.startX}" y2="${layout.H - 14}" stroke="#262626" stroke-width="1"></line>` : ''}
+                  <text x="${b.startX + 10}" y="${layout.axisY - 14}" font-size="11" fill="#71717A" font-weight="600">${String(idx + 1).padStart(2, '0')}</text>
                 </g>`).join('')}
-              <line x1="${axisStartX}" y1="${layout.axisY}" x2="${axisEndX}" y2="${layout.axisY}" stroke="#eef2f8" stroke-width="3.2" stroke-linecap="round" marker-end="url(#artAxisArrowHead)"></line>
-              <text x="${axisStartX + 2}" y="${layout.axisY + 32}" font-size="14" fill="#d8dee9" font-weight="600" letter-spacing="1">艺术史</text>
+              <line x1="${axisStartX}" y1="${layout.axisY}" x2="${axisEndX}" y2="${layout.axisY}" stroke="#FFFFFF" stroke-width="2.4" marker-end="url(#artAxisArrowHead)"></line>
+              <text x="${axisStartX + 2}" y="${layout.axisY + 32}" font-size="13" fill="#A1A1AA" font-weight="500" letter-spacing="2">艺术史</text>
               ${layout.nodes.map(nodeSvg).join('')}
               ${selectedNode ? `
                 <g class="art-axis-anchor">
-                  <circle cx="${selectedNode.x}" cy="${layout.axisY}" r="18" fill="url(#artGlow)"></circle>
-                  <circle cx="${selectedNode.x}" cy="${layout.axisY}" r="6.5" fill="#f26b4f" fill-opacity="0.55"></circle>
-                  <circle cx="${selectedNode.x}" cy="${layout.axisY}" r="4.3" fill="#ffa58c" stroke="#0f1218" stroke-width="1.2"></circle>
+                  <circle cx="${selectedNode.x}" cy="${layout.axisY}" r="11" fill="#111111" stroke="#FF3B1F" stroke-width="2.5"></circle>
+                  <circle cx="${selectedNode.x}" cy="${layout.axisY}" r="4" fill="#FF3B1F"></circle>
                 </g>` : ''}
             </svg>
           </div>
