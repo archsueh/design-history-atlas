@@ -8,6 +8,8 @@ import re
 import sys
 from pathlib import Path
 
+from normalize_question_typography import normalize_questions
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 SRC_DIR = ROOT / "src"
@@ -297,7 +299,7 @@ def main() -> int:
         "framework": load_json("design-framework.json"),
         "designTheory": load_json("design-theory.json"),
         "artTheory": load_json("art-theory.json"),
-        "bankQuestions": load_json("question-bank.json")["questions"],
+        "bankQuestions": normalize_questions(load_json("question-bank.json")["questions"]),
         "mindmapTrees": load_json("mindmap-trees.json"),
         "movementTimeline": load_json("design-movements.json"),
         "sourceCatalog": json.loads((ROOT / "tools" / "source_catalog.json").read_text(encoding="utf-8")),

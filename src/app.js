@@ -23,6 +23,47 @@
     .replace(/_{3,}/g, '<span class="fill-slot" aria-label="填空位"></span>')
     .replace(/（\s*）|\(\s*\)/g, '<span class="fill-slot" aria-label="填空位"></span>');
 
+  function formatAnswerInline(text) {
+    const safe = annotatePronunciation(esc(text));
+    const m = safe.match(/^([^：。，；！？（）]{1,16})：([\s\S]*)$/);
+    if (m) return `<strong class="ans-label">${m[1]}：</strong>${m[2]}`;
+    return safe;
+  }
+
+  function formatAnswerHtml(text) {
+    const rawLines = String(text || '').split(/\r?\n/);
+    const blocks = [];
+    let listItems = [];
+    const flushList = () => {
+      if (listItems.length) {
+        blocks.push(`<div class="ans-list">${listItems.join('')}</div>`);
+        listItems = [];
+      }
+    };
+    rawLines.forEach(line => {
+      const s = line.trim();
+      if (!s) { flushList(); return; }
+      const l1 = s.match(/^（(\d+)）([\s\S]*)$/);
+      const l2 = s.match(/^([①-⑳])[\s、.]?([\s\S]*)$/);
+      const isCredit = !l1 && !l2 && s.length <= 60 && (
+        /《[^》]+》.*(?:配套|模拟试题|详解)/.test(s) || /^(?:来源|出处|整理自)[:：]/.test(s)
+      );
+      if (l1) {
+        listItems.push(`<div class="ans-item l1"><span class="ans-marker">（${l1[1]}）</span><span class="ans-body">${formatAnswerInline(l1[2])}</span></div>`);
+      } else if (l2) {
+        listItems.push(`<div class="ans-item l2"><span class="ans-marker">${l2[1]}</span><span class="ans-body">${formatAnswerInline(l2[2])}</span></div>`);
+      } else if (isCredit) {
+        flushList();
+        blocks.push(`<div class="ans-credit">${annotatePronunciation(esc(s))}</div>`);
+      } else {
+        flushList();
+        blocks.push(`<p class="ans-p">${annotatePronunciation(esc(s))}</p>`);
+      }
+    });
+    flushList();
+    return blocks.join('');
+  }
+
   const loadProgress = () => {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"responses":{}}');
@@ -33,6 +74,7 @@
 
   const progress = loadProgress();
   progress.responses ||= {};
+  progress.marks ||= {};
   const saveProgress = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
 
   const state = {
@@ -55,8 +97,17 @@
     compareYear: D.atlas.compareYears[0]?.year,
     compareLoaded: false,
     examType: 'all',
-    examMode: 'paper',
+    examMode: 'list',
     examTab: 'quiz',
+    examQuery: '',
+    examMarkFilter: 'all',
+    examSort: 'default',
+    examPage: 1,
+    examPageSize: 40,
+    examSelected: {},
+    examExpanded: {},
+    examRandomIds: null,
+    examNotice: null,
     examAnswers: false,
     mapCollection: null,
     timelineChapter: 'all',
@@ -83,6 +134,8 @@
   const ART_TIMELINE = D.artTimeline || { movements: [] };
   const questionSource = D.bankQuestions || [];
   const QUESTIONS = questionSource.map(normalizeQuestion);
+  const QUESTION_BY_ID = new Map(QUESTIONS.map(q => [q.id, q]));
+  const QB_HAYSTACK = new Map();
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
 
@@ -1255,10 +1308,10 @@
       </div>
       ${r.revealed ? `
         <div class="answer">
-          ${freeAnswer ? `<div>${longText(freeAnswer)}</div>` : ''}
+          ${freeAnswer ? `<div class="ans-rich">${formatAnswerHtml(freeAnswer)}</div>` : ''}
           ${a.points ? `<h4>得分点</h4><ul>${a.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
           ${a.examples ? `<h4>案例/作品</h4><div class="pill-row">${a.examples.map(x => `<span class="pill exam">${esc(x)}</span>`).join('')}</div>` : ''}
-          ${q.explanation ? `<h4>解析</h4><div>${longText(q.explanation)}</div>` : ''}
+          ${q.explanation ? `<h4>解析</h4><div class="ans-rich">${formatAnswerHtml(q.explanation)}</div>` : ''}
         </div>` : ''}
       <div class="rate-row">
         ${[['0', '没记住'], ['1', '有印象'], ['2', '能列要点'], ['3', '可完整作答']].map(([v, label]) => `
@@ -1276,9 +1329,12 @@
     Object.keys(counts).forEach(id => {
       if (!filterTypes.includes(id)) filterTypes.push(id);
     });
-    const visibleQuestions = state.examType === 'all'
-      ? QUESTIONS
-      : QUESTIONS.filter(q => q.type === state.examType);
+    const randomPool = Array.isArray(state.examRandomIds)
+      ? state.examRandomIds.map(id => QUESTION_BY_ID.get(id)).filter(Boolean)
+      : null;
+    const visibleQuestions = randomPool
+      ? randomPool
+      : (state.examType === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.type === state.examType));
 
     const pill = (text, cls = '') => text
       ? `<span class="pill ${cls}">${esc(text)}</span>`
@@ -1293,12 +1349,17 @@
         ${examModeSwitch()}
         ${examResourceButtons()}
       </div>
-      <div class="segmented exam-filters">
-        ${filterTypes.map(id => `
-          <button class="${state.examType === id ? 'active' : ''}" data-qtype="${esc(id)}">
-            ${id === 'all' ? `全部 ${QUESTIONS.length}` : `${typeName(id)} ${counts[id] || 0}`}
-          </button>`).join('')}
-      </div>
+      ${randomPool ? `
+        <div class="f-banner ok qb-random-banner">
+          <span>随机抽题练习 · 本次抽取 ${visibleQuestions.length} 题，作答与评分照常保存到本机进度。</span>
+          <button type="button" class="btn qb-banner-btn" data-qb-exit-random>退出随机，返回紧凑列表</button>
+        </div>` : `
+        <div class="segmented exam-filters">
+          ${filterTypes.map(id => `
+            <button class="${state.examType === id ? 'active' : ''}" data-qtype="${esc(id)}">
+              ${id === 'all' ? `全部 ${QUESTIONS.length}` : `${typeName(id)} ${counts[id] || 0}`}
+            </button>`).join('')}
+        </div>`}
       ${visibleQuestions.map(q => {
         const r = responseOf(q.id);
         const subjectName = q.subject === 'china'
@@ -1388,7 +1449,7 @@
       <div class="paper-answer">
         <div class="paper-answer-head">参考答案</div>
         ${choiceAnswer ? `<p class="paper-choice-key"><strong>${choiceAnswer}</strong></p>` : ''}
-        ${body ? `<div class="paper-answer-text">${longText(body)}</div>` : ''}
+        ${body ? `<div class="paper-answer-text ans-rich">${formatAnswerHtml(body)}</div>` : ''}
         ${structuralBlocked ? `<p class="paper-warning">这条记录的原始解析粘连了后续题目，构建层未强行拆分；当前不展示粘连正文，需回底本页码校对。</p>` : ''}
         ${q.answerKeyBlob && !structuralBlocked ? `<p class="paper-warning">原始答案键：${esc(q.answerKeyBlob)}。该记录疑似把多题答案/解析粘连在一起，需回原卷拆分。</p>` : ''}
       </div>`;
@@ -1435,9 +1496,10 @@
 
   function examModeSwitch() {
     return `
-      <div class="segmented">
-        <button class="${state.examMode === 'paper' ? 'active' : ''}" data-exam-mode="paper">试卷模式</button>
-        <button class="${state.examMode === 'practice' ? 'active' : ''}" data-exam-mode="practice">自测卡片</button>
+      <div class="segmented" role="tablist" aria-label="题库模式">
+        <button type="button" class="${state.examMode === 'list' ? 'active' : ''}" data-exam-mode="list">紧凑列表</button>
+        <button type="button" class="${state.examMode === 'practice' ? 'active' : ''}" data-exam-mode="practice">自测卡片</button>
+        <button type="button" class="${state.examMode === 'paper' ? 'active' : ''}" data-exam-mode="paper">试卷模式</button>
       </div>`;
   }
 
@@ -1503,6 +1565,468 @@
       </section>`;
   }
 
+  const SUBJECT_NAMES = { china: '中国工艺美术史', theory: '设计概论', world: '世界现代设计史' };
+
+  function qbSearchHaystack(q) {
+    let h = QB_HAYSTACK.get(q.id);
+    if (!h) {
+      const a = q.answer || {};
+      h = [
+        q.question, q.answerText || '', a.summary || '', q.explanation || '',
+        q.chapter || '', SUBJECT_NAMES[q.subject] || '', typeName(q.type),
+        (q.examRefs || []).join(' '), (q.tags || []).join(' '), sourceLabel(q)
+      ].join(' ').toLowerCase();
+      QB_HAYSTACK.set(q.id, h);
+    }
+    return h;
+  }
+
+  function qbFilteredQuestions() {
+    const tokens = state.examQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const markFilter = state.examMarkFilter || 'all';
+    let list = QUESTIONS.filter(q => {
+      if (state.examType !== 'all' && q.type !== state.examType) return false;
+      const mark = progress.marks[q.id] || '';
+      if (markFilter === 'wrong' && mark !== 'wrong') return false;
+      if (markFilter === 'mastered' && mark !== 'mastered') return false;
+      if (markFilter === 'unpracticed' && isAnswered(q)) return false;
+      if (tokens.length) {
+        const hay = qbSearchHaystack(q);
+        for (const t of tokens) if (!hay.includes(t)) return false;
+      }
+      return true;
+    });
+    if (state.examSort === 'wrong-first') {
+      const rank = q => (progress.marks[q.id] === 'wrong' ? 0 : isAnswered(q) ? 1 : 2);
+      list = list.map((q, i) => ({ q, i, r: rank(q) }))
+        .sort((a, b) => a.r - b.r || a.i - b.i).map(x => x.q);
+    } else if (state.examSort === 'chapter') {
+      list = list.map((q, i) => ({ q, i }))
+        .sort((a, b) => String(a.q.chapter || '').localeCompare(String(b.q.chapter || ''), 'zh-CN') || a.i - b.i)
+        .map(x => x.q);
+    }
+    return list;
+  }
+
+  function qbPageSlice(filtered) {
+    const size = state.examPageSize || 40;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / size));
+    if (state.examPage < 1) state.examPage = 1;
+    if (state.examPage > totalPages) state.examPage = totalPages;
+    const start = (state.examPage - 1) * size;
+    return { pageItems: filtered.slice(start, start + size), totalPages, start };
+  }
+
+  function qbStatusInfo(q) {
+    const mark = progress.marks[q.id] || '';
+    if (mark === 'wrong') return { label: '错题', cls: 'wrong' };
+    if (mark === 'mastered') return { label: '已掌握', cls: 'mastered' };
+    const r = progress.responses[q.id];
+    if (q.type === 'choice' && r && Number.isInteger(r.choice) && Number.isInteger(q.answerIndex)) {
+      return r.choice === q.answerIndex ? { label: '答对', cls: 'ok' } : { label: '答错', cls: 'bad' };
+    }
+    if (isAnswered(q)) return { label: '已练', cls: 'done' };
+    return { label: '未练', cls: 'idle' };
+  }
+
+  function qbSnippet(text, tokens) {
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!tokens.length || clean.length <= 130) return clean;
+    const lower = clean.toLowerCase();
+    let pos = -1;
+    for (const t of tokens) {
+      const idx = lower.indexOf(t);
+      if (idx !== -1 && (pos === -1 || idx < pos)) pos = idx;
+    }
+    if (pos === -1) return clean.slice(0, 128) + '…';
+    const start = Math.max(0, pos - 28);
+    const end = Math.min(clean.length, pos + 88);
+    return (start > 0 ? '…' : '') + clean.slice(start, end) + (end < clean.length ? '…' : '');
+  }
+
+  function qbHighlight(text, tokens) {
+    if (!tokens.length) return esc(text);
+    const lower = text.toLowerCase();
+    const ranges = [];
+    for (const t of tokens) {
+      if (!t) continue;
+      let from = 0;
+      while (from < lower.length) {
+        const idx = lower.indexOf(t, from);
+        if (idx === -1) break;
+        ranges.push([idx, idx + t.length]);
+        from = idx + t.length;
+      }
+    }
+    if (!ranges.length) return esc(text);
+    ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    const merged = [];
+    for (const r of ranges) {
+      const last = merged[merged.length - 1];
+      if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
+      else merged.push(r.slice());
+    }
+    let out = '';
+    let cursor = 0;
+    for (const [s, e] of merged) {
+      out += esc(text.slice(cursor, s)) + '<mark>' + esc(text.slice(s, e)) + '</mark>';
+      cursor = e;
+    }
+    return out + esc(text.slice(cursor));
+  }
+
+  function qbSearchClearBtnHtml() {
+    return state.examQuery
+      ? '<button type="button" class="qb-search-clear" data-qb-clear-search aria-label="清空搜索" title="清空搜索">×</button>'
+      : '<kbd class="qb-kbd" aria-hidden="true">/</kbd>';
+  }
+
+  function qbBannerHtml() {
+    const n = state.examNotice;
+    if (!n) return '';
+    return `
+      <div class="f-banner ${n.kind === 'warn' ? 'warn' : 'ok'}" role="status">
+        <span class="f-banner-icon" aria-hidden="true">${n.kind === 'warn' ? '!' : '✓'}</span>
+        <span class="f-banner-text">${esc(n.text)}</span>
+        <button type="button" class="f-banner-close" data-notice-close aria-label="关闭提示">×</button>
+      </div>`;
+  }
+
+  function qbBatchBarHtml() {
+    const count = Object.keys(state.examSelected || {}).length;
+    if (!count) return '';
+    return `
+      <div class="qb-batch-bar" role="region" aria-label="批量操作">
+        <div class="qb-batch-info">
+          <input type="checkbox" class="qb-batch-cb" checked tabindex="-1" aria-hidden="true" disabled>
+          <span>已选择 <strong>${count}</strong> 项</span>
+        </div>
+        <div class="qb-batch-actions">
+          <button type="button" data-qb-batch="wrong">标为错题</button>
+          <button type="button" data-qb-batch="mastered">标为已掌握</button>
+          <button type="button" data-qb-batch="clear">清除标记</button>
+          <span class="qb-batch-sep" aria-hidden="true"></span>
+          <button type="button" data-qb-deselect>取消</button>
+        </div>
+      </div>`;
+  }
+
+  function qbPageNumbersHtml(current, total) {
+    if (total <= 7) {
+      return Array.from({ length: total }, (_, i) => i + 1)
+        .map(p => `<button type="button" class="qb-page-num ${p === current ? 'active' : ''}" data-qb-page="${p}" aria-current="${p === current ? 'page' : 'false'}">${p}</button>`)
+        .join('');
+    }
+    const set = new Set([1, total, current - 1, current, current + 1]);
+    if (current <= 3) [2, 3, 4].forEach(p => set.add(p));
+    if (current >= total - 2) [total - 3, total - 2, total - 1].forEach(p => set.add(p));
+    const pages = [...set].filter(p => p >= 1 && p <= total).sort((a, b) => a - b);
+    let html = '';
+    let prev = 0;
+    for (const p of pages) {
+      if (prev && p - prev > 1) html += '<span class="qb-ellipsis">…</span>';
+      html += `<button type="button" class="qb-page-num ${p === current ? 'active' : ''}" data-qb-page="${p}" aria-current="${p === current ? 'page' : 'false'}">${p}</button>`;
+      prev = p;
+    }
+    return html;
+  }
+
+  function qbDetailRowHtml(q) {
+    const a = q.answer || {};
+    const freeAnswer = String(q.answerText || a.summary || '');
+    const redundantKeyOnly = q.type === 'choice' && (/^[A-D][．.。、]?$/i.test(freeAnswer.trim()) || freeAnswer.trim() === String(q.explanation || '').trim());
+    const showFreeAnswer = Boolean(freeAnswer.trim()) && !redundantKeyOnly;
+    const choiceAnswer = q.type === 'choice' && Number.isInteger(q.answerIndex)
+      ? `${'ABCDEFGH'[q.answerIndex] || ''}. ${q.options[q.answerIndex] || ''}` : '';
+    const mark = progress.marks[q.id] || '';
+    const meta = [
+      typeName(q.type),
+      SUBJECT_NAMES[q.subject] || '',
+      q.chapter || '',
+      q.periodId ? periodName(q.periodId) : '',
+      ...(q.examRefs || []).slice(0, 2)
+    ].filter(Boolean);
+    return `
+      <tr class="qb-detail-row">
+        <td colspan="4">
+          <div class="qb-detail-inner">
+            <div class="qb-detail-meta">
+              ${meta.map(m => `<span class="qb-meta-chip">${esc(m)}</span>`).join('')}
+              ${sourceLabel(q) ? `<span class="qb-detail-source">${esc(sourceLabel(q))}</span>` : ''}
+            </div>
+            <div class="qb-detail-stem">${questionHtml(q)}</div>
+            ${q.options?.length ? `<ul class="qb-detail-options">${q.options.map((o, i) => `<li class="${q.type === 'choice' && q.answerIndex === i ? 'is-right' : ''}"><strong>${'ABCD'[i] || i + 1}.</strong> ${esc(o)}</li>`).join('')}</ul>` : ''}
+            <div class="answer qb-detail-answer">
+              <h4>参考答案与解析</h4>
+              ${choiceAnswer ? `<div class="qb-choice-ans"><strong>正确答案：</strong>${esc(choiceAnswer)}</div>` : ''}
+              ${showFreeAnswer ? `<div class="ans-rich">${formatAnswerHtml(freeAnswer)}</div>` : ''}
+              ${a.points ? `<h4>得分点</h4><ul>${a.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+              ${q.explanation ? `<div class="qb-exp-block ans-rich">${formatAnswerHtml(q.explanation)}</div>` : ''}
+            </div>
+            <div class="qb-detail-actions">
+              <button type="button" class="btn" data-qb-mark-one="wrong" data-qid="${esc(q.id)}">${mark === 'wrong' ? '取消错题标记' : '标为错题'}</button>
+              <button type="button" class="btn" data-qb-mark-one="mastered" data-qid="${esc(q.id)}">${mark === 'mastered' ? '取消已掌握标记' : '标为已掌握'}</button>
+            </div>
+          </div>
+        </td>
+      </tr>`;
+  }
+
+  function qbResultsHtml(filterTypes, counts) {
+    const filtered = qbFilteredQuestions();
+    const { pageItems, totalPages, start } = qbPageSlice(filtered);
+    const end = Math.min(filtered.length, start + pageItems.length);
+    const tokens = state.examQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return `
+      <div class="qb-summary-bar">
+        <div class="qb-summary-left">
+          <strong>共 ${filtered.length} 题</strong>
+          ${filtered.length !== QUESTIONS.length ? `<span class="qb-filtered-hint">（已从 ${QUESTIONS.length} 题中筛选）</span>` : ''}
+          ${state.examQuery ? `<span class="qb-query-chip">关键词：${esc(state.examQuery)}</span>` : ''}
+        </div>
+        <div class="qb-summary-right">
+          <label class="qb-pagesize-label">每页
+            <select class="qb-pagesize" data-qb-page-size aria-label="每页题数">
+              ${[20, 40, 80].map(s => `<option value="${s}" ${state.examPageSize === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </label>
+          ${pageItems.length ? `<span class="qb-range-text">第 ${start + 1}–${end} 题 · 第 ${state.examPage}/${totalPages} 页</span>` : ''}
+        </div>
+      </div>
+      ${pageItems.length ? `
+        <div class="qb-table-wrap">
+          <table class="qb-table">
+            <thead>
+              <tr>
+                <th class="qb-col-check"><input type="checkbox" id="qbCheckAll" data-qb-check-all aria-label="全选本页题目"></th>
+                <th class="qb-col-stem">题目（点击展开答案与标记）</th>
+                <th class="qb-col-status">状态</th>
+                <th class="qb-col-act"><span class="qb-sr-only">展开</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pageItems.map(q => {
+                const id = q.id;
+                const selected = Boolean(state.examSelected[id]);
+                const expanded = Boolean(state.examExpanded[id]);
+                const st = qbStatusInfo(q);
+                const sub = [SUBJECT_NAMES[q.subject], q.chapter || typeName(q.type)].filter(Boolean).join(' · ');
+                return `
+                  <tr class="qb-row ${selected ? 'is-selected' : ''} ${expanded ? 'is-expanded' : ''}" data-qrow="${esc(id)}">
+                    <td class="qb-col-check"><input type="checkbox" data-qb-check="${esc(id)}" ${selected ? 'checked' : ''} aria-label="选择此题"></td>
+                    <td class="qb-col-stem">
+                      <button type="button" class="qb-stem-btn" data-qb-expand="${esc(id)}" aria-expanded="${expanded}">
+                        <span class="qb-type-tag t-${esc(q.type)}">${esc(typeName(q.type))}</span>
+                        <span class="qb-stem-text">${qbHighlight(qbSnippet(q.question, tokens), tokens)}</span>
+                      </button>
+                      <div class="qb-row-sub">${esc(sub)}</div>
+                    </td>
+                    <td class="qb-col-status"><span class="qb-status s-${st.cls}"><i></i>${st.label}</span></td>
+                    <td class="qb-col-act">
+                      <button type="button" class="qb-expand-btn" data-qb-expand="${esc(id)}" aria-expanded="${expanded}" aria-label="${expanded ? '收起' : '展开'}题目详情">
+                        <span class="qb-act-text">${expanded ? '收起' : '展开'}</span><span class="qb-chevron" aria-hidden="true">›</span>
+                      </button>
+                    </td>
+                  </tr>
+                  ${expanded ? qbDetailRowHtml(q) : ''}`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="qb-pagination no-print" aria-label="分页">
+          <button type="button" class="qb-page-nav" data-qb-page="prev" ${state.examPage <= 1 ? 'disabled' : ''}>上一页</button>
+          <div class="qb-page-nums">${qbPageNumbersHtml(state.examPage, totalPages)}</div>
+          <span class="qb-page-mobile-info">${state.examPage} / ${totalPages}</span>
+          <button type="button" class="qb-page-nav" data-qb-page="next" ${state.examPage >= totalPages ? 'disabled' : ''}>下一页</button>
+        </div>` : `
+        <div class="qb-empty">
+          <p>没有符合条件的题目。</p>
+          <button type="button" class="btn" data-qb-reset-filters>清空搜索与筛选条件</button>
+        </div>`}`;
+  }
+
+  function compactListExamView(counts, filterTypes) {
+    const wrongCount = Object.values(progress.marks).filter(v => v === 'wrong').length;
+    const masteredCount = Object.values(progress.marks).filter(v => v === 'mastered').length;
+    const unpracticedCount = QUESTIONS.filter(q => !isAnswered(q)).length;
+    return `
+      <div class="page-head">
+        <h1>题库自测</h1>
+        <p>共 ${QUESTIONS.length} 题 · 紧凑列表支持全文搜索、勾选批量标记与随机抽题练习，错题与练习进度保存在本机浏览器。</p>
+      </div>
+      <div class="exam-toolbar f-toolbar no-print">
+        <div class="f-tb-group">
+          ${examModeSwitch()}
+          <span class="f-tb-sep" aria-hidden="true"></span>
+          <button type="button" class="btn primary" data-qb-random>随机抽 20 题练习</button>
+        </div>
+        <div class="f-tb-group f-tb-right">
+          ${examResourceButtons()}
+          <span class="f-tb-sep" aria-hidden="true"></span>
+          <button type="button" class="btn" data-progress-export>导出进度</button>
+          <button type="button" class="btn" data-progress-import>导入进度</button>
+          <input type="file" id="progressImportFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <div id="qbNoticeSlot">${qbBannerHtml()}</div>
+      <section class="qb-panel no-print" aria-label="题库紧凑列表">
+        <div class="qb-controls">
+          <div class="qb-search-row">
+            <div class="qb-search" role="search">
+              <svg class="qb-search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+              </svg>
+              <input type="text" id="qbSearchInput" placeholder="搜索题干、答案、章节或院校来源" title="支持多关键词空格分隔（AND 关系），如：包豪斯 1925；按 / 快捷聚焦，Esc 清空" value="${esc(state.examQuery)}" autocomplete="off" aria-label="题库全文搜索">
+              <span id="qbSearchClearSlot">${qbSearchClearBtnHtml()}</span>
+            </div>
+            <label class="qb-field">
+              <span class="qb-field-label">状态</span>
+              <select class="qb-select" data-qb-mark-filter>
+                <option value="all" ${state.examMarkFilter === 'all' ? 'selected' : ''}>全部状态</option>
+                <option value="wrong" ${state.examMarkFilter === 'wrong' ? 'selected' : ''}>错题标记 (${wrongCount})</option>
+                <option value="mastered" ${state.examMarkFilter === 'mastered' ? 'selected' : ''}>已掌握 (${masteredCount})</option>
+                <option value="unpracticed" ${state.examMarkFilter === 'unpracticed' ? 'selected' : ''}>未练习 (${unpracticedCount})</option>
+              </select>
+            </label>
+            <label class="qb-field">
+              <span class="qb-field-label">排序</span>
+              <select class="qb-select" data-qb-sort>
+                <option value="default" ${state.examSort === 'default' ? 'selected' : ''}>默认题序</option>
+                <option value="wrong-first" ${state.examSort === 'wrong-first' ? 'selected' : ''}>错题优先</option>
+                <option value="chapter" ${state.examSort === 'chapter' ? 'selected' : ''}>按章节</option>
+              </select>
+            </label>
+          </div>
+          <div class="segmented qb-types" aria-label="题型筛选">
+            ${filterTypes.map(id => `
+              <button type="button" class="${state.examType === id ? 'active' : ''}" data-qtype="${esc(id)}">
+                ${id === 'all' ? `全部 ${QUESTIONS.length}` : `${typeName(id)} ${counts[id] || 0}`}
+              </button>`).join('')}
+          </div>
+        </div>
+        <div id="qbBatchBarHost">${qbBatchBarHtml()}</div>
+        <div id="qbResultsHost">${qbResultsHtml(filterTypes, counts)}</div>
+      </section>`;
+  }
+
+  function compactFilterContext() {
+    const counts = QUESTIONS.reduce((acc, q) => {
+      acc[q.type] = (acc[q.type] || 0) + 1;
+      return acc;
+    }, {});
+    const filterTypes = ['all', ...D.framework.questionTypes.map(x => x.id).filter(id => counts[id])];
+    Object.keys(counts).forEach(id => {
+      if (!filterTypes.includes(id)) filterTypes.push(id);
+    });
+    return { counts, filterTypes };
+  }
+
+  function refreshCompactResults() {
+    const host = document.getElementById('qbResultsHost');
+    if (!host) return;
+    const { counts, filterTypes } = compactFilterContext();
+    host.innerHTML = qbResultsHtml(filterTypes, counts);
+    syncQbMasterCheckbox();
+    const batchHost = document.getElementById('qbBatchBarHost');
+    if (batchHost) batchHost.innerHTML = qbBatchBarHtml();
+    const clearSlot = document.getElementById('qbSearchClearSlot');
+    if (clearSlot) clearSlot.innerHTML = qbSearchClearBtnHtml();
+  }
+
+  function syncQbMasterCheckbox() {
+    const master = document.getElementById('qbCheckAll');
+    if (!master) return;
+    const boxes = [...document.querySelectorAll('[data-qb-check]')];
+    const checkedCount = boxes.filter(b => b.checked).length;
+    master.checked = boxes.length > 0 && checkedCount === boxes.length;
+    master.indeterminate = checkedCount > 0 && checkedCount < boxes.length;
+  }
+
+  function setQbNotice(text, kind = 'ok') {
+    state.examNotice = { text, kind };
+    const slot = document.getElementById('qbNoticeSlot');
+    if (slot) slot.innerHTML = qbBannerHtml();
+  }
+
+  function applyMarks(ids, action) {
+    ids.forEach(id => {
+      if (!QUESTION_BY_ID.has(id)) return;
+      if (action === 'clear') delete progress.marks[id];
+      else if (progress.marks[id] === action) delete progress.marks[id];
+      else progress.marks[id] = action;
+    });
+    saveProgress();
+  }
+
+  function runRandomQuiz() {
+    const pool = qbFilteredQuestions();
+    if (!pool.length) {
+      setQbNotice('当前筛选条件下没有可抽取的题目，请先清空搜索或调整题型筛选。', 'warn');
+      return;
+    }
+    const shuffled = pool.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    state.examRandomIds = shuffled.slice(0, 20).map(q => q.id);
+    state.examType = 'all';
+    state.examMode = 'practice';
+    state.examNotice = null;
+    render();
+  }
+
+  function exportProgressFile() {
+    const payload = {
+      app: 'design-history-atlas',
+      format: 1,
+      exportedAt: new Date().toISOString(),
+      responses: progress.responses,
+      marks: progress.marks
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const day = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    a.href = url;
+    a.download = `design-atlas-progress-${day}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    setQbNotice('已导出学习进度与标记 JSON 备份文件。', 'ok');
+  }
+
+  async function importProgressFile(file) {
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (!parsed || typeof parsed !== 'object' || !parsed.responses || typeof parsed.responses !== 'object' || Array.isArray(parsed.responses)) {
+        throw new Error('invalid shape');
+      }
+      let restored = 0;
+      Object.entries(parsed.responses).forEach(([id, r]) => {
+        if (QUESTION_BY_ID.has(id) && r && typeof r === 'object') {
+          progress.responses[id] = r;
+          restored += 1;
+        }
+      });
+      if (parsed.marks && typeof parsed.marks === 'object' && !Array.isArray(parsed.marks)) {
+        Object.entries(parsed.marks).forEach(([id, m]) => {
+          if (!QUESTION_BY_ID.has(id)) return;
+          if (m === 'wrong' || m === 'mastered') progress.marks[id] = m;
+          else if (!m) delete progress.marks[id];
+        });
+      }
+      saveProgress();
+      render();
+      setQbNotice(`已合并导入进度备份，恢复 ${restored} 道题的作答/练习记录（其余本地题目记录保留）。`, 'ok');
+    } catch (err) {
+      setQbNotice('导入失败：所选文件不是有效的学习进度 JSON 备份。', 'warn');
+    }
+  }
+
   function examView() {
     if (state.examTab === 'maps' || state.examTab === 'priority') {
       const isMaps = state.examTab === 'maps';
@@ -1532,6 +2056,7 @@
       ? QUESTIONS
       : QUESTIONS.filter(q => q.type === state.examType);
 
+    if (state.examMode === 'list') return compactListExamView(counts, filterTypes);
     if (state.examMode === 'practice') return practiceExamView();
     return paperExamView(visibleQuestions, counts, filterTypes);
   }
@@ -2340,16 +2865,141 @@
       return;
     }
 
+    const qbBatchBtn = event.target.closest('[data-qb-batch]');
+    if (qbBatchBtn) {
+      const ids = Object.keys(state.examSelected || {});
+      if (ids.length) {
+        applyMarks(ids, qbBatchBtn.dataset.qbBatch);
+        state.examSelected = {};
+        state.examNotice = {
+          kind: 'ok',
+          text: qbBatchBtn.dataset.qbBatch === 'clear'
+            ? `已清除 ${ids.length} 道题的标记。`
+            : `已将 ${ids.length} 道题${qbBatchBtn.dataset.qbBatch === 'wrong' ? '标为错题' : '标为已掌握'}并保存到本机。`
+        };
+        render();
+      }
+      return;
+    }
+
+    const qbDeselectBtn = event.target.closest('[data-qb-deselect]');
+    if (qbDeselectBtn) {
+      state.examSelected = {};
+      const host = document.getElementById('qbBatchBarHost');
+      if (host) host.innerHTML = qbBatchBarHtml();
+      document.querySelectorAll('tr.qb-row.is-selected').forEach(tr => {
+        tr.classList.remove('is-selected');
+        const cb = tr.querySelector('[data-qb-check]');
+        if (cb) cb.checked = false;
+      });
+      syncQbMasterCheckbox();
+      return;
+    }
+
+    const qbPageBtn = event.target.closest('[data-qb-page]');
+    if (qbPageBtn) {
+      if (qbPageBtn.disabled) return;
+      const total = Math.max(1, Math.ceil(qbFilteredQuestions().length / (state.examPageSize || 40)));
+      const val = qbPageBtn.dataset.qbPage;
+      if (val === 'prev') state.examPage = Math.max(1, state.examPage - 1);
+      else if (val === 'next') state.examPage = Math.min(total, state.examPage + 1);
+      else state.examPage = Math.min(total, Math.max(1, Number(val) || 1));
+      refreshCompactResults();
+      document.querySelector('.qb-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    const qbExpandBtn = event.target.closest('[data-qb-expand]');
+    if (qbExpandBtn) {
+      const id = qbExpandBtn.dataset.qbExpand;
+      if (state.examExpanded[id]) delete state.examExpanded[id];
+      else state.examExpanded[id] = true;
+      const host = document.getElementById('qbResultsHost');
+      if (host) {
+        const ctx = compactFilterContext();
+        host.innerHTML = qbResultsHtml(ctx.filterTypes, ctx.counts);
+        syncQbMasterCheckbox();
+      }
+      if (event.detail === 0) document.querySelector(`.qb-stem-btn[data-qb-expand="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+      return;
+    }
+
+    const qbMarkOneBtn = event.target.closest('[data-qb-mark-one]');
+    if (qbMarkOneBtn) {
+      applyMarks([qbMarkOneBtn.dataset.qid], qbMarkOneBtn.dataset.qbMarkOne);
+      state.examNotice = { kind: 'ok', text: '已更新该题标记并保存到本机。' };
+      render();
+      return;
+    }
+
+    if (event.target.closest('[data-qb-random]')) {
+      runRandomQuiz();
+      return;
+    }
+
+    if (event.target.closest('[data-qb-exit-random]')) {
+      state.examRandomIds = null;
+      state.examMode = 'list';
+      render();
+      return;
+    }
+
+    if (event.target.closest('[data-qb-clear-search]')) {
+      state.examQuery = '';
+      state.examPage = 1;
+      const input = document.getElementById('qbSearchInput');
+      if (input) input.value = '';
+      refreshCompactResults();
+      input?.focus();
+      return;
+    }
+
+    if (event.target.closest('[data-qb-reset-filters]')) {
+      state.examQuery = '';
+      state.examType = 'all';
+      state.examMarkFilter = 'all';
+      state.examSort = 'default';
+      state.examPage = 1;
+      render();
+      return;
+    }
+
+    if (event.target.closest('[data-progress-export]')) {
+      exportProgressFile();
+      return;
+    }
+
+    if (event.target.closest('[data-progress-import]')) {
+      document.getElementById('progressImportFile')?.click();
+      return;
+    }
+
+    if (event.target.closest('[data-notice-close]')) {
+      state.examNotice = null;
+      const slot = document.getElementById('qbNoticeSlot');
+      if (slot) slot.innerHTML = '';
+      return;
+    }
+
     const typeBtn = event.target.closest('[data-qtype]');
     if (typeBtn) {
       state.examType = typeBtn.dataset.qtype;
-      render();
+      state.examPage = 1;
+      if (state.examMode === 'list') refreshCompactResults();
+      else render();
+      if (state.examMode === 'list') {
+        document.querySelectorAll('.qb-types [data-qtype]').forEach(b => {
+          b.classList.toggle('active', b.dataset.qtype === state.examType);
+        });
+      }
       return;
     }
 
     const examModeBtn = event.target.closest('[data-exam-mode]');
     if (examModeBtn) {
       state.examMode = examModeBtn.dataset.examMode;
+      state.examRandomIds = null;
+      state.examPage = 1;
       render();
       return;
     }
@@ -2538,6 +3188,89 @@
       event.preventDefault();
       const el = event.target.closest('[data-art-node], [data-style-node], [data-style-card]');
       el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }
+    if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      const tag = document.activeElement?.tagName || '';
+      const search = document.getElementById('qbSearchInput');
+      if (search && !/INPUT|TEXTAREA|SELECT/.test(tag)) {
+        event.preventDefault();
+        search.focus();
+      }
+    }
+    if (event.target && event.target.id === 'qbSearchInput' && event.key === 'Escape') {
+      event.preventDefault();
+      if (state.examQuery) {
+        state.examQuery = '';
+        event.target.value = '';
+        state.examPage = 1;
+        refreshCompactResults();
+      } else {
+        event.target.blur();
+      }
+    }
+  });
+
+  document.addEventListener('input', event => {
+    if (event.target && event.target.id === 'qbSearchInput') {
+      state.examQuery = event.target.value;
+      state.examPage = 1;
+      refreshCompactResults();
+    }
+  });
+
+  document.addEventListener('change', event => {
+    const el = event.target;
+    if (!el) return;
+    if (el.matches('[data-qb-check]')) {
+      const id = el.dataset.qbCheck;
+      if (el.checked) state.examSelected[id] = true;
+      else delete state.examSelected[id];
+      el.closest('tr.qb-row')?.classList.toggle('is-selected', el.checked);
+      const host = document.getElementById('qbBatchBarHost');
+      if (host) host.innerHTML = qbBatchBarHtml();
+      syncQbMasterCheckbox();
+      return;
+    }
+    if (el.matches('[data-qb-check-all]')) {
+      const { pageItems } = qbPageSlice(qbFilteredQuestions());
+      pageItems.forEach(q => {
+        if (el.checked) state.examSelected[q.id] = true;
+        else delete state.examSelected[q.id];
+      });
+      const batchHost = document.getElementById('qbBatchBarHost');
+      if (batchHost) batchHost.innerHTML = qbBatchBarHtml();
+      pageItems.forEach(q => {
+        const cb = document.querySelector(`[data-qb-check="${CSS.escape(q.id)}"]`);
+        if (cb) {
+          cb.checked = el.checked;
+          cb.closest('tr.qb-row')?.classList.toggle('is-selected', el.checked);
+        }
+      });
+      syncQbMasterCheckbox();
+      return;
+    }
+    if (el.matches('[data-qb-mark-filter]')) {
+      state.examMarkFilter = el.value;
+      state.examPage = 1;
+      refreshCompactResults();
+      return;
+    }
+    if (el.matches('[data-qb-sort]')) {
+      state.examSort = el.value;
+      state.examPage = 1;
+      refreshCompactResults();
+      return;
+    }
+    if (el.matches('[data-qb-page-size]')) {
+      state.examPageSize = Number(el.value) || 40;
+      state.examPage = 1;
+      refreshCompactResults();
+      return;
+    }
+    if (el.id === 'progressImportFile') {
+      const file = el.files && el.files[0];
+      el.value = '';
+      importProgressFile(file);
     }
   });
 

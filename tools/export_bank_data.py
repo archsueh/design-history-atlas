@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_private_preview as priv  # noqa: E402
+from normalize_question_typography import normalize_questions  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
@@ -42,6 +43,7 @@ def main() -> int:
     for q in questions:
         item = {k: v for k, v in q.items() if k != "private"}
         clean_questions.append(item)
+    clean_questions = normalize_questions(clean_questions)
     write_checked("question-bank.json", {
         "version": 1,
         "rawRecordCount": raw_count,
