@@ -43,7 +43,7 @@
     artAxisRegion: 'compare',
     artAxisPeriod: 'all',
     artAxisSelected: null,
-    artAxisFit: true,
+    artAxisFit: false,
     subject: D.framework.subjects[0]?.id,
     frameworkMode: 'panorama',
     designStyleSelected: null,
@@ -430,14 +430,14 @@
     'china-yuan': '元代文人画',
     'china-ming-qing': '明清画派',
     'world-renaissance': '文艺复兴',
-    'world-baroque-rococo': '巴洛克',
+    'world-baroque-rococo': '巴洛克洛可可',
     'world-neoclassicism': '新古典主义',
     'china-haipai-lingnan': '海派岭南',
     'china-yuefenpai': '月份牌',
     'world-romantic-realism': '浪漫现实印象',
     'world-post-impression': '后印象派',
     'china-woodcut': '新兴木刻',
-    'china-modernism': '现代主义',
+    'china-modernism': '中国现代主义',
     'world-avantgarde': '先锋派',
     'world-bauhaus': '构成与包豪斯',
     'world-dada-surrealism': '达达超现实',
@@ -491,11 +491,12 @@
     const rightPad = 56;
     const axisY = 150;
     const H = 296;
-    const minSlotW = focusPeriod !== 'all' ? 640 : 200;
+    const minSlotW = 200;
 
     let cursorX = leftPad;
     const nodes = [];
     const boundaries = activePeriods.map(period => {
+      const globalIndex = periods.findIndex(p => p.id === period.id);
       const regionItems = allMovements
         .filter(m => m.periodId === period.id)
         .filter(m => region === 'compare' ? true : (region === 'china' ? m.region === 'china' : m.region !== 'china'))
@@ -512,10 +513,13 @@
         }
       });
 
-      const maxTopLen = topItems.reduce((acc, m) => Math.max(acc, shortOf(m).length), 1);
-      const maxBottomLen = bottomItems.reduce((acc, m) => Math.max(acc, shortOf(m).length), 1);
-      const gapTop = Math.max(88, maxTopLen * 15 + 26);
-      const gapBottom = Math.max(88, maxBottomLen * 15 + 26);
+      const spanOf = str => Array.from(String(str || '')).reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? 14 : 8.2), 0);
+      const maxTopLabelSpan = topItems.reduce((acc, m) => Math.max(acc, spanOf(shortOf(m))), 60);
+      const maxBottomLabelSpan = bottomItems.reduce((acc, m) => Math.max(acc, spanOf(shortOf(m))), 60);
+      const maxTopYearSpan = topItems.reduce((acc, m) => Math.max(acc, spanOf(m.yearLabel)), 50);
+      const maxBottomYearSpan = bottomItems.reduce((acc, m) => Math.max(acc, spanOf(m.yearLabel)), 50);
+      const gapTop = Math.max(96, maxTopLabelSpan + 30, maxTopYearSpan + 28);
+      const gapBottom = Math.max(96, maxBottomLabelSpan + 30, maxBottomYearSpan + 28);
       const sideSpan = (k, gap) => (k > 1 ? (k - 1) * gap : 0) + 128;
       const slotW = Math.max(minSlotW, sideSpan(topItems.length, gapTop), sideSpan(bottomItems.length, gapBottom), 200);
       const startX = cursorX;
@@ -537,7 +541,7 @@
       };
       emitSide(topItems, gapTop, 'top');
       emitSide(bottomItems, gapBottom, 'bottom');
-      return { period, startX, endX };
+      return { period, globalIndex, startX, endX };
     });
 
     const axisW = cursorX - leftPad;
@@ -584,7 +588,7 @@
           <line x1="${x}" y1="${yStart}" x2="${x}" y2="${yEnd}" stroke="${stemColor}" stroke-width="${isSel ? 2.4 : 1.7}" stroke-linecap="round"></line>
           <polygon points="${x},${tipY} ${x - 4.5},${baseY} ${x + 4.5},${baseY}" fill="${stemColor}"></polygon>
           ${isSel ? `<rect x="${x - 4}" y="${layout.axisY - 4}" width="8" height="8" fill="#FF3B1F" stroke="#111111" stroke-width="1.5"></rect>` : `<circle cx="${x}" cy="${layout.axisY}" r="2.4" fill="${stemColor}"></circle>`}
-          <text x="${x}" y="${yearY}" text-anchor="middle" font-size="11.5" fill="${yearColor}" font-weight="500">${esc(node.movement.yearLabel)}</text>
+          <text x="${x}" y="${yearY}" text-anchor="middle" font-size="12.5" fill="${yearColor}" font-weight="500">${esc(node.movement.yearLabel)}</text>
           <text x="${x}" y="${labelY}" text-anchor="middle" font-size="16" font-weight="${isSel ? '700' : '600'}" fill="${labelColor}">${esc(node.shortName)}</text>
         </g>`;
     };
@@ -613,8 +617,8 @@
             </div>
           </div>
 
-          <div class="art-axis-scroll${fit ? ' fit' : ''}">
-            <svg class="art-axis-svg" viewBox="0 0 ${layout.W} ${layout.H}" ${fit ? '' : `width="${layout.W}" height="${layout.H}"`} style="${fit ? '' : `min-width:${layout.W}px`}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="艺术史主干交错时间轴">
+          <div class="art-axis-scroll${fit ? ' fit' : ''}" data-art-axis-scroll data-center-x="${selectedNode ? selectedNode.x : ''}" data-total-w="${layout.W}">
+            <svg class="art-axis-svg" viewBox="0 0 ${layout.W} ${layout.H}" ${fit ? `style="max-width:${layout.W}px;margin:0 auto"` : `width="${layout.W}" height="${layout.H}"`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="艺术史主干交错时间轴">
               <defs>
                 <marker id="artAxisArrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#FFFFFF"></path>
@@ -623,7 +627,7 @@
               ${layout.boundaries.map((b, idx) => `
                 <g>
                   ${idx > 0 ? `<line x1="${b.startX}" y1="16" x2="${b.startX}" y2="${layout.H - 14}" stroke="#262626" stroke-width="1"></line>` : ''}
-                  <text x="${b.startX + 10}" y="${layout.axisY - 14}" font-size="11" fill="#71717A" font-weight="600">${String(idx + 1).padStart(2, '0')}</text>
+                  <text x="${b.startX + 10}" y="${layout.axisY - 14}" font-size="12" fill="#A1A1AA" font-weight="600">${String(b.globalIndex + 1).padStart(2, '0')}</text>
                 </g>`).join('')}
               <line x1="${axisStartX}" y1="${layout.axisY}" x2="${axisEndX}" y2="${layout.axisY}" stroke="#FFFFFF" stroke-width="2.4" marker-end="url(#artAxisArrowHead)"></line>
               <text x="${axisStartX + 2}" y="${layout.axisY + 32}" font-size="13" fill="#A1A1AA" font-weight="500" letter-spacing="2">艺术史</text>
@@ -635,7 +639,7 @@
                 </g>` : ''}
             </svg>
           </div>
-          <div class="art-axis-board-foot">六大时期等宽分段 · 段内按起始年代先后排布（非线性年份比例） · ${focusPeriod === 'all' && fit ? '点击上方「全部六期」旁的阶段按钮可放大单期细读' : '点击任意流派查看人物、作品与评价'}</div>
+          <div class="art-axis-board-foot">六期按美术史归属分段（段宽随标签内容自适应） · 段内按起始年代升序（非线性年份比例） · 点击任意流派查看人物、作品与评价<br>口径说明：跨年长时段条目按教材主体归属归段，起止年份可能跨越段界（如佛教艺术约 4 世纪起、伊斯兰艺术延续至 18 世纪、明清与文艺复兴始于 15 世纪前后、欧洲先锋派 1905 年起、达达超现实延续至 1960s）；精确年代比例与重叠区间请切「年代刻度」核对。</div>
         </div>
 
         ${selected ? `
@@ -2178,11 +2182,22 @@
     if (location.hash !== nextHash) history.replaceState(null, '', nextHash);
   }
 
+  function centerArtAxisOnSelection() {
+    if (state.route !== 'art') return;
+    const scroller = document.querySelector('[data-art-axis-scroll]');
+    if (!scroller || scroller.classList.contains('fit')) return;
+    const cx = Number(scroller.dataset.centerX);
+    if (!Number.isFinite(cx) || cx <= 0) return;
+    const maxLeft = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+    scroller.scrollLeft = Math.max(0, Math.min(maxLeft, Math.round(cx - scroller.clientWidth / 2)));
+  }
+
   function render() {
     canonicalRoute();
     if (!views[state.route]) state.route = 'home';
     $('#view').innerHTML = `<div class="page-stack" data-route="${esc(state.route)}">${views[state.route]()}</div>`;
     updateChrome();
+    centerArtAxisOnSelection();
   }
 
   function go(route) {

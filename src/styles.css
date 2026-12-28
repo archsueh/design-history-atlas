@@ -1556,7 +1556,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .art-axis-fit-btn:hover{background:#1F1F22;border-color:#71717A;color:#FFFFFF}
 .art-axis-scroll{width:100%;max-width:100%}
 .art-axis-scroll.fit{overflow-x:hidden}
-.art-axis-scroll.fit .art-axis-svg{width:100%;height:auto;display:block}
+.art-axis-scroll.fit .art-axis-svg{width:100%;max-width:100%;height:auto;display:block;margin:0 auto}
 .art-axis-scroll:not(.fit){overflow-x:auto;padding-bottom:6px}
 .art-axis-svg text{font-family:inherit;user-select:none}
 .art-axis-node{cursor:pointer;outline:none}
@@ -1643,8 +1643,6 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
   .art-stage-chips button{white-space:nowrap;flex:0 0 auto}
   .art-axis-board{padding:14px 10px 10px;border-radius:12px}
   .art-axis-board-head{align-items:flex-start}
-  .art-axis-scroll.fit{overflow-x:auto;padding-bottom:4px}
-  .art-axis-scroll.fit .art-axis-svg{width:1320px;max-width:none;height:auto}
   .art-axis-detail-grid,.art-era-grid{grid-template-columns:1fr}
 }
 @media print{
