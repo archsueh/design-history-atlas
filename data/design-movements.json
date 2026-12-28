@@ -1,0 +1,1004 @@
+{
+ "version": 2,
+ "title": "世界现代设计运动年表",
+ "summary": "32 条主干运动已按中英对照人名与具体代表作清洗校对，并按起始年份升序排列；顶部章节号对应参考教材底本章节，供对照复习。",
+ "domain": {
+  "startYear": 1800,
+  "endYear": 2025
+ },
+ "phases": [
+  {
+   "id": 1,
+   "label": "维多利亚与折衷",
+   "color": "#7c5c8e"
+  },
+  {
+   "id": 2,
+   "label": "工艺美术改革",
+   "color": "#4a6e8a"
+  },
+  {
+   "id": 3,
+   "label": "新艺术运动",
+   "color": "#3d8a7a"
+  },
+  {
+   "id": 4,
+   "label": "现代主义与先锋",
+   "color": "#4f7c5b"
+  },
+  {
+   "id": 5,
+   "label": "战后现代与工业",
+   "color": "#8a8f3d"
+  },
+  {
+   "id": 6,
+   "label": "后现代与地域多元",
+   "color": "#b8832e"
+  },
+  {
+   "id": 7,
+   "label": "解构与数字时代",
+   "color": "#c45a3a"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "all",
+   "label": "全部"
+  },
+  {
+   "id": "1-4",
+   "label": "第1–4章 · 前现代与改革"
+  },
+  {
+   "id": "5",
+   "label": "第5章 · 现代主义"
+  },
+  {
+   "id": "6",
+   "label": "第6章 · 工业设计"
+  },
+  {
+   "id": "7",
+   "label": "第7章 · 消费时代"
+  },
+  {
+   "id": "8",
+   "label": "第8章 · 后现代"
+  },
+  {
+   "id": "9",
+   "label": "第9章 · 汽车设计"
+  },
+  {
+   "id": "10",
+   "label": "第10章 · 各国设计（一）"
+  },
+  {
+   "id": "11",
+   "label": "第11章 · 各国设计（二）"
+  }
+ ],
+ "movements": [
+  {
+   "id": "victorian",
+   "name": "维多利亚风格",
+   "fullTitle": "维多利亚风格（Victorian Design）",
+   "startYear": 1820,
+   "endYear": 1900,
+   "ongoing": false,
+   "yearLabel": "1820—1900",
+   "region": "英",
+   "chapter": "1-4",
+   "phaseId": 1,
+   "people": [
+    "阿尔伯特亲王（Prince Albert）",
+    "查尔斯·伊斯特莱克（Charles Eastlake）"
+   ],
+   "works": [
+    "1851年伦敦水晶宫万国博览会（Great Exhibition）",
+    "查尔斯·伊斯特莱克《装饰家居箴言》（Hints on Household Taste，1868）",
+    "维多利亚时期复合复兴风格家具"
+   ],
+   "evaluation": [
+    "工业革命批量生产与古典装饰叠加的典型时期",
+    "风格杂糅与过度装饰引发设计改革讨论",
+    "直接催生英国工艺美术运动与现代设计改革思潮"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "crafts",
+   "name": "工艺美术运动",
+   "fullTitle": "工艺美术运动（Arts and Crafts Movement）",
+   "startYear": 1860,
+   "endYear": 1910,
+   "ongoing": false,
+   "yearLabel": "1860—1910",
+   "region": "英",
+   "chapter": "1-4",
+   "phaseId": 2,
+   "people": [
+    "约翰·拉斯金（John Ruskin）",
+    "威廉·莫里斯（William Morris）",
+    "查尔斯·阿什比（C. R. Ashbee）",
+    "查尔斯·沃伊齐（C. F. A. Voysey）",
+    "古斯塔夫·斯提格利（Gustav Stickley，美国）"
+   ],
+   "works": [
+    "红屋（Red House，菲利普·韦伯设计，1859）",
+    "莫里斯商行壁纸与织物纹样（Morris & Co.）",
+    "凯尔姆斯科特出版社书籍装帧",
+    "美国《手工艺人》（The Craftsman）杂志（1901创刊）"
+   ],
+   "evaluation": [
+    "反对机器粗制滥造与历史折衷装饰，倡导手工艺与行会精神",
+    "莫里斯提出艺术为大众服务的社会主义设计理想",
+    "因排斥工业量产导致成本高企，但奠定现代设计伦理基础"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "artnouveau",
+   "name": "新艺术运动",
+   "fullTitle": "新艺术运动（Art Nouveau）",
+   "startYear": 1890,
+   "endYear": 1910,
+   "ongoing": false,
+   "yearLabel": "1890—1910",
+   "region": "欧",
+   "chapter": "1-4",
+   "phaseId": 3,
+   "people": [
+    "维克多·霍塔（Victor Horta）",
+    "埃克托尔·吉马尔德（Hector Guimard）",
+    "安东尼·高迪（Antoni Gaudí）",
+    "路易·康福特·蒂芙尼（Louis Comfort Tiffany）",
+    "阿方斯·穆夏（Alphonse Mucha）"
+   ],
+   "works": [
+    "塔塞尔住宅（Hôtel Tassel，维克多·霍塔，1893）",
+    "巴黎地铁入口铸铁装饰（埃克托尔·吉马尔德）",
+    "巴特罗之家与米拉之家（安东尼·高迪）",
+    "穆夏《吉斯蒙达》戏剧海报（1894）"
+   ],
+   "evaluation": [
+    "以自然曲线、植物花卉与铁艺玻璃工艺取代古典历史纹样",
+    "受日本浮世绘平面构图影响，法比曲线派与德奥直线派分化明显",
+    "标志现代设计从模仿历史转向探索新形式，未彻底走向功能主义"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "glasgow",
+   "name": "格拉斯哥四人组",
+   "fullTitle": "格拉斯哥四人组（The Glasgow Four）",
+   "startYear": 1895,
+   "endYear": 1915,
+   "ongoing": false,
+   "yearLabel": "1895—1915",
+   "region": "英",
+   "chapter": "1-4",
+   "phaseId": 3,
+   "people": [
+    "查尔斯·雷尼·麦金托什（Charles Rennie Mackintosh）",
+    "玛格丽特·麦克唐纳（Margaret Macdonald）",
+    "弗朗西斯·麦克唐纳（Frances Macdonald）",
+    "赫伯特·麦克奈尔（Herbert MacNair）"
+   ],
+   "works": [
+    "格拉斯哥艺术学院新楼（Glasgow School of Art，1897—1909）",
+    "杨柳茶室高背椅（Willow Tea Rooms，1903）",
+    "希尔住宅与几何玫瑰纹家具（Hill House）"
+   ],
+   "evaluation": [
+    "英国新艺术运动中的苏格兰直线派代表",
+    "将垂直高背直线与几何玫瑰曲线结合，风格克制冷峻",
+    "直接影响维也纳分离派，并为现代主义几何造型铺垫"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "jugend",
+   "name": "青年风格",
+   "fullTitle": "青年风格（Jugendstil）",
+   "startYear": 1896,
+   "endYear": 1905,
+   "ongoing": false,
+   "yearLabel": "1896—1905",
+   "region": "德",
+   "chapter": "1-4",
+   "phaseId": 3,
+   "people": [
+    "奥古斯特·恩德尔（August Endell）",
+    "奥托·埃克曼（Otto Eckmann）",
+    "彼得·贝伦斯（Peter Behrens）",
+    "约瑟夫·玛丽亚·奥布里希（Joseph Maria Olbrich）"
+   ],
+   "works": [
+    "《青年》（Jugend）杂志插画与字体设计（1896年慕尼黑创刊）",
+    "达姆施塔特婚礼塔（Hochzeitsturm，奥布里希，1908）",
+    "贝伦斯早期的书籍装帧与家居平面设计"
+   ],
+   "evaluation": [
+    "德国新艺术运动的名称与代表分支，受《青年》杂志命名",
+    "前期重曲线装饰，1900年后明显转向几何化与抽象构成",
+    "推动德国艺术家转向工业制品设计，衔接制造联盟"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "wiener",
+   "name": "维也纳分离派与工坊",
+   "fullTitle": "维也纳分离派与工坊（Vienna Secession & Wiener Werkstätte）",
+   "startYear": 1897,
+   "endYear": 1932,
+   "ongoing": false,
+   "yearLabel": "1897—1932（分离派1897年成立，工坊1903年成立）",
+   "region": "奥",
+   "chapter": "1-4",
+   "phaseId": 3,
+   "people": [
+    "古斯塔夫·克里姆特（Gustav Klimt）",
+    "奥托·瓦格纳（Otto Wagner）",
+    "约瑟夫·霍夫曼（Josef Hoffmann）",
+    "科罗曼·莫泽（Koloman Moser）"
+   ],
+   "works": [
+    "维也纳分离派展览馆（奥托·瓦格纳门生奥布里希设计，1898）",
+    "斯托克莱特宫（Stoclet Palace，约瑟夫·霍夫曼，1905—1911）",
+    "维也纳工坊（Wiener Werkstätte，1903年成立）的织物、首饰与家具"
+   ],
+   "evaluation": [
+    "口号「每个时代有它自己的艺术，艺术有它的自由」",
+    "从花卉曲线转向黑白方格与几何秩序",
+    "手工艺工坊尝试与工业生产合作，成为包豪斯工作坊教学的先驱"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "expressionism",
+   "name": "表现主义",
+   "fullTitle": "表现主义（Expressionism）",
+   "startYear": 1905,
+   "endYear": 1933,
+   "ongoing": false,
+   "yearLabel": "1905—1933",
+   "region": "德",
+   "chapter": "5",
+   "phaseId": 4,
+   "people": [
+    "恩斯特·路德维希·基希纳（Ernst Ludwig Kirchner）",
+    "瓦西里·康定斯基（Wassily Kandinsky）",
+    "弗兰茨·马克（Franz Marc）"
+   ],
+   "works": [
+    "桥社木刻版画与海报（Die Brücke，1905年成立）",
+    "《蓝骑士》年鉴（Der Blaue Reiter，1912年慕尼黑出版）",
+    "基希纳《柏林街景》系列绘画中的平面构成"
+   ],
+   "evaluation": [
+    "强调主观情感与精神张力，色彩与变形优先于客观再现",
+    "桥社版画复兴对现代招贴与书籍插图影响深远",
+    "包豪斯早期基础课程（伊顿、康定斯基）承接其色彩理论"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "plakatstil",
+   "name": "海报风格",
+   "fullTitle": "海报风格（Plakatstil）",
+   "startYear": 1906,
+   "endYear": 1925,
+   "ongoing": false,
+   "yearLabel": "1906—1925",
+   "region": "德",
+   "chapter": "1-4",
+   "phaseId": 4,
+   "people": [
+    "卢西安·伯恩哈德（Lucian Bernhard）",
+    "汉斯·吕迪·埃尔特（Hans Rudi Erdt）",
+    "路德维希·霍尔魏因（Ludwig Hohlwein）"
+   ],
+   "works": [
+    "伯恩哈德普里斯特火柴海报（Priester，1905/1906）",
+    "伯恩哈德欧宝（Opel）自行车与汽车海报",
+    "霍尔魏因早期石版印刷商业海报"
+   ],
+   "evaluation": [
+    "以高度简化的平面色块聚焦单一商品，彻底去掉历史叙事背景",
+    "开创现代商业广告海报的「对象物直接表现」传统",
+    "为后来的瑞士国际主义版面构图提供视觉经验"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "futurism",
+   "name": "未来主义",
+   "fullTitle": "未来主义（Futurism）",
+   "startYear": 1909,
+   "endYear": 1944,
+   "ongoing": false,
+   "yearLabel": "1909—1944",
+   "region": "意",
+   "chapter": "5",
+   "phaseId": 4,
+   "people": [
+    "菲利波·马里内蒂（Filippo Marinetti）",
+    "翁贝托·薄丘尼（Umberto Boccioni）",
+    "贾科莫·巴拉（Giacomo Balla）",
+    "卡洛·卡拉（Carlo Carrà）"
+   ],
+   "works": [
+    "马里内蒂《未来主义宣言》（1909年发表于《费加罗报》）",
+    "薄丘尼雕塑《空间连续性的独特形式》（1913）",
+    "巴拉绘画《链子上一条狗的动态》（1912）"
+   ],
+   "evaluation": [
+    "歌颂机器、速度与现代都市动力，主张打破传统博物馆与学院束缚",
+    "多视点动态叠加表现法影响构成主义与平面视觉语言",
+    "后期部分成员卷入政治狂热，二战前后影响力衰落"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "vorticism",
+   "name": "漩涡主义",
+   "fullTitle": "漩涡主义（Vorticism）",
+   "startYear": 1914,
+   "endYear": 1918,
+   "ongoing": false,
+   "yearLabel": "1914—1918",
+   "region": "英",
+   "chapter": "5",
+   "phaseId": 4,
+   "people": [
+    "温德姆·刘易斯（Wyndham Lewis）",
+    "埃兹拉·庞德（Ezra Pound，诗人与理论推手）",
+    "亨利·高迪耶-布尔泽斯卡（Henri Gaudier-Brzeska，雕塑家）"
+   ],
+   "works": [
+    "《BLAST》宣言杂志（1914—1915年出版）",
+    "温德姆·刘易斯几何机械抽象版画与封面设计"
+   ],
+   "evaluation": [
+    "英国现代主义先锋中少有的本土抽象运动",
+    "以几何尖角与机械力感表现漩涡式能量",
+    "因第一次世界大战爆发而迅速中断"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "dada",
+   "name": "达达主义",
+   "fullTitle": "达达主义（Dada）",
+   "startYear": 1916,
+   "endYear": 1924,
+   "ongoing": false,
+   "yearLabel": "1916—1924",
+   "region": "国际",
+   "chapter": "5",
+   "phaseId": 4,
+   "people": [
+    "马塞尔·杜尚（Marcel Duchamp）",
+    "汉娜·霍克（Hannah Höch）",
+    "拉乌尔·豪斯曼（Raoul Hausmann）",
+    "特里斯坦·查拉（Tristan Tzara）"
+   ],
+   "works": [
+    "伏尔泰酒馆海报与达达刊物版式（苏黎世，1916）",
+    "汉娜·霍克摄影蒙太奇《用达达的厨房刀割开德国最后的魏玛啤酒肚文化纪元》（1919）",
+    "杜尚现成品《泉》（1917）"
+   ],
+   "evaluation": [
+    "以反艺术、反理性、现成品与摄影拼贴回应战争荒诞",
+    "把排版与图像拼贴从装饰工具变为社会批判语言",
+    "直接开启超现实主义，并成为观念艺术源头"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "destijl",
+   "name": "风格派",
+   "fullTitle": "风格派（De Stijl）",
+   "startYear": 1917,
+   "endYear": 1931,
+   "ongoing": false,
+   "yearLabel": "1917—1931",
+   "region": "荷",
+   "chapter": "5",
+   "phaseId": 4,
+   "people": [
+    "皮特·蒙德里安（Piet Mondrian）",
+    "特奥·凡·杜斯伯格（Theo van Doesburg）",
+    "赫里特·里特费尔德（Gerrit Rietveld）"
+   ],
+   "works": [
+    "里特费尔德红蓝椅（Red and Blue Chair，1918）",
+    "施罗德住宅（Schröder House，乌得勒支，1924）",
+    "《风格》（De Stijl）杂志版式（1917创刊）"
+   ],
+   "evaluation": [
+    "以水平与垂直正交线、三原色加黑白灰表达普遍秩序",
+    "将二维几何构成直接转化为三维家具与建筑空间",
+    "为现代主义网格系统与极简形式语言奠定基础"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "constructivism",
+   "name": "构成主义",
+   "fullTitle": "构成主义（Constructivism）",
+   "startYear": 1917,
+   "endYear": 1935,
+   "ongoing": false,
+   "yearLabel": "1917—1935",
+   "region": "苏俄",
+   "chapter": "5",
+   "phaseId": 4,
+   "people": [
+    "弗拉基米尔·塔特林（Vladimir Tatlin）",
+    "亚历山大·罗德琴科（Alexander Rodchenko）",
+    "埃尔·利西茨基（El Lissitzky）",
+    "瓦拉瓦拉·斯捷帕诺娃（Varvara Stepanova）"
+   ],
+   "works": [
+    "塔特林《第三国际纪念碑》模型（1919—1920）",
+    "利西茨基《用红色楔形打击白色》（1919宣传海报）",
+    "罗德琴科构成主义书籍封面与摄影蒙太奇"
+   ],
+   "evaluation": [
+    "主张艺术服务社会生产与革命建设，走向「生产主义」",
+    "运用几何原素、工业材料与红黑对比色构建动态空间",
+    "深刻影响包豪斯课程与国际主义版面网格"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "bauhaus",
+   "name": "包豪斯",
+   "fullTitle": "包豪斯（Bauhaus）",
+   "startYear": 1919,
+   "endYear": 1933,
+   "ongoing": false,
+   "yearLabel": "1919—1933",
+   "region": "德",
+   "chapter": "5",
+   "phaseId": 4,
+   "people": [
+    "沃尔特·格罗皮乌斯（Walter Gropius）",
+    "汉内斯·迈耶（Hannes Meyer）",
+    "路德维希·密斯·凡·德·罗（Ludwig Mies van der Rohe）",
+    "拉兹洛·莫霍利-纳吉（László Moholy-Nagy）",
+    "马塞尔·布劳耶（Marcel Breuer）"
+   ],
+   "works": [
+    "德绍包豪斯校舍（Dessau Bauhaus，1925—1926）",
+    "布劳耶瓦西里椅（Wassily Chair，1925）",
+    "密斯巴塞罗那椅（Barcelona Chair，1929）",
+    "瓦根菲尔德MT8台灯（1923—1924）"
+   ],
+   "evaluation": [
+    "宗旨「艺术与技术的新统一」，建立双轨制车间作坊教学",
+    "历经魏玛表现主义、德绍理性构成到柏林结构主义三阶段",
+    "1933被迫关闭后师资流亡全球，成为现代设计教育范式"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "newtypo",
+   "name": "新排版运动",
+   "fullTitle": "新排版运动（New Typography）",
+   "startYear": 1925,
+   "endYear": 1938,
+   "ongoing": false,
+   "yearLabel": "1925—1938",
+   "region": "德/瑞士",
+   "chapter": "5",
+   "phaseId": 4,
+   "people": [
+    "扬·奇肖尔德（Jan Tschichold）",
+    "赫伯特·拜耶（Herbert Bayer）",
+    "莫霍利-纳吉（László Moholy-Nagy）",
+    "库尔特·施维特斯（Kurt Schwitters）"
+   ],
+   "works": [
+    "奇肖尔德《新排版》（Die Neue Typographie，1928）",
+    "拜耶在包豪斯设计的通用体小写字母（Universal，1925）",
+    "包豪斯丛书封面版式系统"
+   ],
+   "evaluation": [
+    "主张非对称网格、无衬线字体与功能性阅读优先",
+    "把构成主义几何秩序转化为清晰的现代文字信息层级",
+    "是瑞士国际主义风格最直接的先驱"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "artdeco",
+   "name": "装饰艺术运动",
+   "fullTitle": "装饰艺术运动（Art Deco）",
+   "startYear": 1925,
+   "endYear": 1940,
+   "ongoing": false,
+   "yearLabel": "1925—1940",
+   "region": "法/国际",
+   "chapter": "6",
+   "phaseId": 4,
+   "people": [
+    "卡桑德尔（A. M. Cassandre）",
+    "埃米尔-雅克·鲁尔曼（Émile-Jacques Ruhlmann）",
+    "埃尔特（Erté）",
+    "艾琳·格雷（Eileen Gray）"
+   ],
+   "works": [
+    "克莱斯勒大厦尖顶（威廉·范·艾伦，纽约，1930）",
+    "卡桑德尔《诺曼底号》邮轮海报（1935）",
+    "鲁尔曼几何象牙镶嵌家具"
+   ],
+   "evaluation": [
+    "得名于1925年巴黎国际装饰艺术博览会",
+    "融合几何阶梯、太阳放射线、奢华材料与现代工业技术",
+    "与包豪斯的精英功能主义并行，更易被大众商业社会接受"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "heroic",
+   "name": "社会现实主义与宣传美术",
+   "fullTitle": "社会现实主义与宣传美术（Social Realism & Socialist Realism）",
+   "startYear": 1930,
+   "endYear": 1955,
+   "ongoing": false,
+   "yearLabel": "1930—1955",
+   "region": "苏俄/美",
+   "chapter": "6",
+   "phaseId": 4,
+   "people": [
+    "迭戈·里维拉（Diego Rivera）",
+    "格兰特·伍德（Grant Wood）",
+    "雅各布·劳伦斯（Jacob Lawrence）"
+   ],
+   "works": [
+    "里维拉底特律工业美术馆壁画（1932—1933）",
+    "格兰特·伍德《美国哥特式》（1930）",
+    "劳伦斯《黑人大迁徙系列》60幅蛋彩画（1940—1941）"
+   ],
+   "evaluation": [
+    "以具象写实叙事表现阶级、工业化劳动与社会批判",
+    "构成现代主义抽象主流之外的另一条现代视觉路径",
+    "在大萧条新政公共艺术与国家宣传中得到大规模应用"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "streamline",
+   "name": "流线型风格",
+   "fullTitle": "流线型风格（Streamline Moderne）",
+   "startYear": 1933,
+   "endYear": 1945,
+   "ongoing": false,
+   "yearLabel": "1933—1945",
+   "region": "美",
+   "chapter": "6",
+   "phaseId": 5,
+   "people": [
+    "雷蒙德·罗维（Raymond Loewy）",
+    "诺曼·贝尔·盖迪斯（Norman Bel Geddes）",
+    "亨利·德雷夫斯（Henry Dreyfuss）"
+   ],
+   "works": [
+    "罗维冷点冰箱（Coldspot Refrigerator，1934—1935）",
+    "罗维宾夕法尼亚铁路S1蒸汽机车外壳（1937）",
+    "贝尔·盖迪斯《地平线》（Horizons，1932）流线交通展望"
+   ],
+   "evaluation": [
+    "源于空气动力学，后被商业外观造型泛化到家电与日常用品",
+    "泪滴曲面与水平镀铬线条成为美国大萧条后消费符号",
+    "美国职业工业设计师制度由此确立并推向市场主流"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "latemodern",
+   "name": "晚期现代主义与系统设计",
+   "fullTitle": "晚期现代主义与系统设计（Late Modernism）",
+   "startYear": 1945,
+   "endYear": 1980,
+   "ongoing": false,
+   "yearLabel": "1945—1980年代",
+   "region": "国际",
+   "chapter": "7",
+   "phaseId": 5,
+   "people": [
+    "马克斯·比尔（Max Bill）",
+    "托马斯·马尔多纳多（Tomás Maldonado）",
+    "迪特·拉姆斯（Dieter Rams）",
+    "保罗·兰德（Paul Rand）"
+   ],
+   "works": [
+    "乌尔姆设计学院（HfG Ulm，1953—1968）系统设计教育",
+    "拉姆斯博朗SK4留声机（1956）",
+    "拉姆斯提出的「好设计的十项原则」"
+   ],
+   "evaluation": [
+    "战后现代主义走向科学化、系统方法与人机工程学",
+    "德国乌尔姆学派与博朗合作确立理性家电美学",
+    "直接启发后来的苹果工业设计与现代软件界面"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "corporate",
+   "name": "企业形象识别（CI）",
+   "fullTitle": "企业形象识别（CI）（Corporate Identity）",
+   "startYear": 1950,
+   "endYear": 1975,
+   "ongoing": false,
+   "yearLabel": "1950—1975",
+   "region": "美",
+   "chapter": "7",
+   "phaseId": 5,
+   "people": [
+    "保罗·兰德（Paul Rand）",
+    "索尔·巴斯（Saul Bass）",
+    "莱斯特·比尔（Lester Beall）",
+    "沃尔特·多文·蒂格（Walter Dorwin Teague）"
+   ],
+   "works": [
+    "IBM 企业标志与视觉识别系统（保罗·兰德，1956起）",
+    "UPS 标志设计（保罗·兰德，1961）",
+    "CBS 眼形台标（威廉·戈尔登，1951）与AT&T贝尔系统识别（比尔）"
+   ],
+   "evaluation": [
+    "设计从单一产品外观上升为企业整体品牌与制度管理",
+    "形成标志、字体、色彩、应用规范统一的VI手册标准",
+    "推动视觉传达设计成为跨国企业核心资产"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "swiss",
+   "name": "瑞士国际主义平面风格",
+   "fullTitle": "瑞士国际主义平面风格（International Typographic Style）",
+   "startYear": 1950,
+   "endYear": 1985,
+   "ongoing": false,
+   "yearLabel": "1950—1985",
+   "region": "瑞士",
+   "chapter": "7",
+   "phaseId": 5,
+   "people": [
+    "约瑟夫·米勒-布罗克曼（Josef Müller-Brockmann）",
+    "阿明·霍夫曼（Armin Hofmann）",
+    "埃米尔·鲁德（Emil Ruder）",
+    "马克斯·米丁格（Max Miedinger）"
+   ],
+   "works": [
+    "苏黎世音乐厅与巴塞尔美术馆音乐会海报系列",
+    "Helvetica 字体（Max Miedinger，1957年发布）",
+    "米勒-布罗克曼《网格系统》（Grid Systems，1981出版）"
+   ],
+   "evaluation": [
+    "以数学网格、非对称对齐、无衬线字体与客观摄影组织信息",
+    "强调可读性、秩序感与国际通用性，剔除装饰性杂质",
+    "成为全球平面与界面排版教育的基础模板"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "japanese",
+   "name": "日本现代设计",
+   "fullTitle": "日本现代设计（Japanese Modern Design）",
+   "startYear": 1960,
+   "endYear": 1990,
+   "ongoing": false,
+   "yearLabel": "1960—1990",
+   "region": "日本",
+   "chapter": "10",
+   "phaseId": 6,
+   "people": [
+    "龟仓雄策（Yusaku Kamekura）",
+    "田中一光（Ikko Tanaka）",
+    "原研哉（Kenya Hara）",
+    "深泽直人（Naoto Fukasawa）"
+   ],
+   "works": [
+    "1964年东京奥运会视觉识别与海报（龟仓雄策团队）",
+    "原研哉策划的无印良品「RE-DESIGN」与「地平线」（2001起）",
+    "深泽直人 ±0 加湿器与MUJI壁挂式CD机"
+   ],
+   "evaluation": [
+    "将日本传统简素、留白与材质观成功转译为现代工业语言",
+    "战后从美国代工学习转向自主设计文化与品牌输出",
+    "原研哉提出「空」（Emptiness）作为容纳使用者意义的容器"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "psychedelia",
+   "name": "迷幻艺术与设计",
+   "fullTitle": "迷幻艺术与设计（Psychedelia）",
+   "startYear": 1965,
+   "endYear": 1975,
+   "ongoing": false,
+   "yearLabel": "1965—1975",
+   "region": "英/美",
+   "chapter": "8",
+   "phaseId": 6,
+   "people": [
+    "韦斯·威尔逊（Wes Wilson）",
+    "斯坦利·莫乌斯（Stanley Mouse）",
+    "海因茨·埃德尔曼（Heinz Edelmann）"
+   ],
+   "works": [
+    "旧金山菲尔莫尔音乐厅系列摇滚海报（Fillmore Posters）",
+    "披头士动画电影《黄色潜水艇》（Yellow Submarine，1968）",
+    "斯坦利·莫乌斯「骷髅与玫瑰」系列海报"
+   ],
+   "evaluation": [
+    "受反主流嬉皮文化与迷幻视觉经验启发，字体扭曲流动",
+    "高饱和度对比色与繁复插画背离国际主义理性网格",
+    "迅速被商业唱片与广告市场吸收，转为大众消费图像"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "revival",
+   "name": "后现代字体与历史折衷复兴",
+   "fullTitle": "后现代字体与历史折衷复兴（Postmodern Typography & Revivalism）",
+   "startYear": 1967,
+   "endYear": 1990,
+   "ongoing": false,
+   "yearLabel": "1967—1990",
+   "region": "国际",
+   "chapter": "8",
+   "phaseId": 6,
+   "people": [
+    "赫布·卢巴林（Herb Lubalin）",
+    "西摩·切瓦斯特（Seymour Chwast，图钉工作室联合创始人）"
+   ],
+   "works": [
+    "《Avant Garde》杂志封面与 Avant Garde Gothic 字体（卢巴林，1967起）",
+    "国际字体公司（ITC，1970年成立）的字库扩展",
+    "卢巴林的紧密字距与多字重连字排版实验"
+   ],
+   "evaluation": [
+    "照相排版技术摆脱铅字机械字距限制，释放连字、叠印与紧凑排字自由",
+    "重拾历史装饰字体与折衷趣味，反抗瑞士国际主义单一网格教条",
+    "为1980年代桌面出版革命提供字体与设计语言储备"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "basel",
+   "name": "新浪潮排版（巴塞尔学派）",
+   "fullTitle": "新浪潮排版（巴塞尔学派）（New Wave Typography）",
+   "startYear": 1970,
+   "endYear": 1988,
+   "ongoing": false,
+   "yearLabel": "1970—1988",
+   "region": "瑞士",
+   "chapter": "8",
+   "phaseId": 6,
+   "people": [
+    "沃尔夫冈·魏因加特（Wolfgang Weingart）",
+    "丹·弗里德曼（Dan Friedman）",
+    "艾普里尔·格赖曼（April Greiman）"
+   ],
+   "works": [
+    "魏因加特在巴塞尔工艺学校的先锋字体排印课程实验",
+    "格赖曼用早期Macintosh电脑创作的层叠海报与《Design Quarterly #133》（1986）",
+    "瑞士当代版式实验刊物《Typographische Monatsblätter》"
+   ],
+   "evaluation": [
+    "从内部解构瑞士网格，探索字距、行距与斜向重叠的可读边界",
+    "由单字母与斜线层叠拓展为多层次空间排版",
+    "直接催生1980年代美国加州「新部落」与后现代平面实验"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "postmodern",
+   "name": "后现代主义设计",
+   "fullTitle": "后现代主义设计（Postmodern Design）",
+   "startYear": 1972,
+   "endYear": 1995,
+   "ongoing": false,
+   "yearLabel": "1972—1995",
+   "region": "国际",
+   "chapter": "8",
+   "phaseId": 6,
+   "people": [
+    "罗伯特·文丘里（Robert Venturi）",
+    "查尔斯·詹克斯（Charles Jencks，理论批评）",
+    "迈克尔·格雷夫斯（Michael Graves）",
+    "菲利普·斯塔克（Philippe Starck）"
+   ],
+   "works": [
+    "母亲住宅（Vanna Venturi House，文丘里，1961—1964）",
+    "波特兰市政大楼（Michael Graves，1982）",
+    "阿莱西阿尔西纳水壶（格雷夫斯，1985）"
+   ],
+   "evaluation": [
+    "文丘里提出「少即是乏味」，主张复杂性与矛盾性",
+    "詹克斯用「双重编码」解释后现代与精英、大众沟通的并存",
+    "重新引入历史隐喻、象征装饰与通俗文化符号"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "punk",
+   "name": "朋克视觉",
+   "fullTitle": "朋克视觉（Punk Graphics）",
+   "startYear": 1975,
+   "endYear": 1985,
+   "ongoing": false,
+   "yearLabel": "1975—1985",
+   "region": "英",
+   "chapter": "8",
+   "phaseId": 6,
+   "people": [
+    "杰米·里德（Jamie Reid）",
+    "巴尼·布布罗（Barney Bubbles）",
+    "彼得·萨维尔（Peter Saville）"
+   ],
+   "works": [
+    "性手枪乐队《上帝保佑女王》封面剪贴涂鸦（杰米·里德，1977）",
+    "Joy Division《Unknown Pleasures》唱片封套（彼得·萨维尔，1979）",
+    "低成本复印与独立小志（Zine）拼贴文化"
+   ],
+   "evaluation": [
+    "用剪刀胶水、复印颗粒与现成字母剪报反抗精致商业排版",
+    "DIY「自己动手」美学把设计从专业精英拉回街头",
+    "其粗糙拼贴手法后来被主流唱片与时尚界广泛借用"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "memphis",
+   "name": "孟菲斯小组",
+   "fullTitle": "孟菲斯小组（Memphis Group）",
+   "startYear": 1981,
+   "endYear": 1988,
+   "ongoing": false,
+   "yearLabel": "1981—1988",
+   "region": "意",
+   "chapter": "8",
+   "phaseId": 6,
+   "people": [
+    "埃托雷·索特萨斯（Ettore Sottsass）",
+    "娜塔莉·杜·帕斯奎尔（Nathalie du Pasquier）",
+    "乔治·索登（George Sowden）",
+    "米歇尔·德·卢奇（Michele de Lucchi）"
+   ],
+   "works": [
+    "索特萨斯 Carlton 书架（1981）",
+    "孟菲斯1981年米兰首次展览（Belsito 公寓展厅）",
+    "杜·帕斯奎尔与索登设计的层压板茶几与台灯"
+   ],
+   "evaluation": [
+    "使用荧光色、艳俗色彩与装饰塑料层压板（Bacterio纹）",
+    "反功能主义与无装饰教条，强调物品的情感与符号游戏",
+    "虽于80年代末解散，却重塑了后现代视觉与时尚流行色"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "decon",
+   "name": "解构主义",
+   "fullTitle": "解构主义（Deconstructivism）",
+   "startYear": 1982,
+   "endYear": 2000,
+   "ongoing": false,
+   "yearLabel": "1982—2000年代",
+   "region": "国际",
+   "chapter": "8",
+   "phaseId": 7,
+   "people": [
+    "弗兰克·盖里（Frank Gehry）",
+    "扎哈·哈迪德（Zaha Hadid）",
+    "丹尼尔·里伯斯金（Daniel Libeskind）",
+    "彼得·埃森曼（Peter Eisenman）"
+   ],
+   "works": [
+    "维特拉消防站（Vitra Fire Station，扎哈·哈迪德，1993）",
+    "古根海姆博物馆毕尔巴鄂馆（弗兰克·盖里，1997）",
+    "柏林犹太博物馆（丹尼尔·里伯斯金，1999）"
+   ],
+   "evaluation": [
+    "受德里达解构哲学与俄国构成主义形式启发",
+    "以破碎几何、非对称倾斜与非线性曲面挑战稳定秩序",
+    "电脑三维建模使其复杂曲面具备可建造性"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "digital",
+   "name": "数字设计与桌面出版",
+   "fullTitle": "数字设计与桌面出版（Digital & Desktop Publishing）",
+   "startYear": 1984,
+   "endYear": 2000,
+   "ongoing": false,
+   "yearLabel": "1984—2000",
+   "region": "国际",
+   "chapter": "11",
+   "phaseId": 7,
+   "people": [
+    "艾普里尔·格赖曼（April Greiman）",
+    "大卫·卡森（David Carson）",
+    "内维尔·布罗迪（Neville Brody）",
+    "乔纳森·巴恩布鲁克（Jonathan Barnbrook）"
+   ],
+   "works": [
+    "苹果Macintosh电脑与PostScript字体排版革命（1984—1985）",
+    "卡森主编的《Ray Gun》音乐杂志自由版式（1992—1995）",
+    "格赖曼为NASA与洛杉矶奥运会所作的数字视觉实验"
+   ],
+   "evaluation": [
+    "个人电脑与数字字体工具彻底改变设计生产流程",
+    "卡森代表的「表现先于阅读」挑战传统网格与语法规则",
+    "推动设计对象从纸媒拓展到屏幕与网络交互"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "chaos",
+   "name": "数字混沌与网络拼贴",
+   "fullTitle": "数字混沌与网络拼贴（Digital Collage & Web Experiment）",
+   "startYear": 1995,
+   "endYear": 2005,
+   "ongoing": false,
+   "yearLabel": "1995—2005",
+   "region": "国际",
+   "chapter": "11",
+   "phaseId": 7,
+   "people": [
+    "鲁迪·范德兰斯（Rudy VanderLans）",
+    "大卫·卡森（David Carson）",
+    "乔纳森·巴恩布鲁克（Jonathan Barnbrook）"
+   ],
+   "works": [
+    "范德兰斯《Emigre》杂志的数字字体与自由版式实验",
+    "Flash 动画网站片头与交互拼贴（1996—2003）",
+    "MTV 音乐电视频道的故障艺术与动态识别实验"
+   ],
+   "evaluation": [
+    "早期网页与多媒体工具在网格约束下容纳拼贴与透明层叠",
+    "平面设计与屏幕动态媒介开始深度融合",
+    "为Web 2.0之后的规范化UI设计提供视觉实验基础"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  },
+  {
+   "id": "simplicity",
+   "name": "新简约与扁平化设计",
+   "fullTitle": "新简约与扁平化设计（New Simplicity & Flat Design）",
+   "startYear": 1995,
+   "endYear": null,
+   "ongoing": true,
+   "yearLabel": "1995—至今",
+   "region": "国际",
+   "chapter": "11",
+   "phaseId": 7,
+   "people": [
+    "原研哉（Kenya Hara）",
+    "深泽直人（Naoto Fukasawa）",
+    "乔纳森·艾维（Jony Ive）"
+   ],
+   "works": [
+    "原研哉无印良品「地平线」海报与「空」品牌理念（2003起）",
+    "苹果 iOS 7 扁平化界面改版（2013）",
+    "谷歌 Material Design 设计规范（2014）"
+   ],
+   "evaluation": [
+    "在信息过载与屏幕媒介环境下回归减法、留白与功能可读",
+    "扁平化去除拟物高光与纹理，强调界面信息层级",
+    "与材料质感、微动效结合，成为当代数字产品主流视觉"
+   ],
+   "editorNote": "已按中英对照清洗人名与代表作品字段（私有底稿，不进入公开仓库）；具体断代与归属仍以指定教材正文为准。"
+  }
+ ]
+}

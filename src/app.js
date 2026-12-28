@@ -77,12 +77,11 @@
     }
     return { ...q, options, answerIndex };
   };
-  const PRIVATE_SOURCE_CATALOG = window.PRIVATE_SOURCE_CATALOG || { documents: [] };
-  const PRIVATE_MINDMAP_TREES = window.PRIVATE_MINDMAP_TREES || { trees: [] };
-  const PRIVATE_TIMELINE = window.PRIVATE_DESIGN_TIMELINE || { movements: [] };
+  const SOURCE_CATALOG = D.sourceCatalog || { documents: [] };
+  const MINDMAP_TREES = D.mindmapTrees || { trees: [] };
+  const MOVEMENT_TIMELINE = D.movementTimeline || { movements: [] };
   const ART_TIMELINE = D.artTimeline || { movements: [] };
-  const IS_PRIVATE_BUILD = Array.isArray(window.PRIVATE_QUESTIONS);
-  const questionSource = IS_PRIVATE_BUILD ? window.PRIVATE_QUESTIONS : D.questions;
+  const questionSource = D.bankQuestions || [];
   const QUESTIONS = questionSource.map(normalizeQuestion);
 
   const typeName = id => D.framework.questionTypes.find(x => x.id === id)?.name || id;
@@ -110,7 +109,7 @@
       }];
     }
     return refs.map(ref => {
-      const catalogDoc = PRIVATE_SOURCE_CATALOG.documents.find(x => x.shaPrefix === ref.docId);
+      const catalogDoc = SOURCE_CATALOG.documents.find(x => x.shaPrefix === ref.docId);
       const title = ref.title || catalogDoc?.title || ref.docId || '未登记底本';
       return {
         ...ref,
@@ -192,7 +191,7 @@
               <button class="nav-btn" data-route="sources">资料来源</button>
             </div>
             <div class="side-note">
-              代码、结构化数据和构建脚本分离；最终可构建为一个无外部依赖的 HTML。个人教材语料与商业题库不进入公开数据目录。
+              代码、结构化数据和构建脚本分离；最终可构建为一个无外部依赖的 HTML。题库、导图与运动年表以结构化 JSON 存于 data/ 并随构建内嵌。
             </div>
           </aside>
           <main class="main"><div class="container" id="view"></div></main>
@@ -210,7 +209,6 @@
     );
     const questionCount = QUESTIONS.length;
     const doneCount = QUESTIONS.filter(isAnswered).length;
-    const hasPrivateExams = IS_PRIVATE_BUILD && QUESTIONS.length > 3;
     return `
       <div class="page-head">
         <h1>学习总览</h1>
@@ -260,7 +258,7 @@
           <div class="home-step-no">04</div>
           <div>
             <h2>题库检验</h2>
-            <p>${hasPrivateExams ? `当前载入私有解析题库共 ${questionCount} 题；支持试卷与自测卡片两种模式，进度只存本机浏览器。` : `当前为公开示例题 ${questionCount} 题；支持试卷与自测卡片两种模式，学习进度只保存在当前浏览器。`}</p>
+            <p>题库共 ${questionCount} 题（重复题已合并，含答案、解析与底本页码溯源）；支持试卷与自测卡片两种模式，学习进度只保存在本机浏览器。</p>
             <div class="actions">
               <button class="btn primary" data-go="exam">进入题库自测</button>
               <button class="btn" data-go="sources">资料来源与书目</button>
@@ -269,7 +267,7 @@
         </section>
       </div>
       <div class="notice">
-        <strong>版权边界：</strong>公开构建只包含自编结构化框架与示例题；教材 OCR、商业题库和外部资料导图仅在本机私有预览文件中加载（题库自测页内「资料导图 / 章节题量」入口仅私有可见），不提交公开仓库。
+        <strong>来源与版权说明：</strong>题库整理自公开流传的考研复习资料，已做同题合并、OCR 常见错字校正与底本页码溯源；仍可能残留少量解析偏差，页面保留底本页码与「解析待校对」标记供核对，版权归原作者所有。
       </div>`;
   }
 
@@ -1202,7 +1200,7 @@
 
   function frameworkView() {
     const subject = D.framework.subjects.find(x => x.id === state.subject) || D.framework.subjects[0];
-    const hasMovements = (PRIVATE_TIMELINE.movements || []).length > 0;
+    const hasMovements = (MOVEMENT_TIMELINE.movements || []).length > 0;
     let mode = state.frameworkMode || 'panorama';
     if (mode === 'movements' && !hasMovements) mode = 'panorama';
     const isStyles = mode === 'styles' && subject.id === 'world';
@@ -1211,7 +1209,7 @@
     return `
       <div class="page-head">
         <h1>中外设计史框架</h1>
-        <p>按历史线索组织中国工艺美术史与世界现代设计史；设计学理论、方法与批评见独立的「设计学概论」模块。世界现代设计史支持风格时间轴、全景长图与顺序列表三种公开视角。</p>
+        <p>按历史线索组织中国工艺美术史与世界现代设计史；设计学理论、方法与批评见独立的「设计学概论」模块。世界现代设计史支持风格时间轴、全景长图、列表框架与运动年表四种视角。</p>
       </div>
       <div class="fw-toolbar no-print">
         <div class="segmented">
@@ -1221,7 +1219,7 @@
           <button class="${isStyles ? 'active' : ''}" data-framework-mode="styles">风格时间轴</button>
           <button class="${!isStyles && !isList && !isMovements ? 'active' : ''}" data-framework-mode="panorama">全景长图</button>
           <button class="${isList ? 'active' : ''}" data-framework-mode="list">列表框架</button>
-          ${hasMovements ? `<button class="${isMovements ? 'active' : ''}" data-framework-mode="movements">运动年表（私有）</button>` : ''}
+          ${hasMovements ? `<button class="${isMovements ? 'active' : ''}" data-framework-mode="movements">运动年表</button>` : ''}
         </div>
       </div>
       ${isMovements ? designMovementsView() : (isStyles ? designStyleAxisView() : (isList ? frameworkListView(subject) : frameworkPanoramaView(subject)))}`;
@@ -1285,7 +1283,7 @@
     return `
       <div class="page-head">
         <h1>题库自测</h1>
-        <p>共 ${QUESTIONS.length} 题；其中私有解析资料仅在本机预览文件中注入，学习进度保存在当前浏览器。扫描件和自动解析题目标记为“待校对”。</p>
+        <p>共 ${QUESTIONS.length} 题（名词解释、填空、简答、论述与选择题去重合并，附底本页码溯源）；自动解析题目标注「解析待校对」供核对，学习进度保存在当前浏览器。</p>
       </div>
       <div class="exam-toolbar no-print">
         ${examModeSwitch()}
@@ -1311,8 +1309,7 @@
           q.chapter || '',
           sourceLabel(q),
           ...(q.examRefs || []).slice(0, 2),
-          q.reviewStatus === 'needs_proofread' ? '解析待校对' : '',
-          q.private ? '私有资料' : ''
+          q.reviewStatus === 'needs_proofread' ? '解析待校对' : ''
         ];
         return `
           <section class="card q-card ${esc(q.type)}" data-qid="${esc(q.id)}">
@@ -1468,9 +1465,9 @@
       </div>
       <section class="exam-sheet">
         <header class="paper-header">
-          <div class="paper-kicker">${IS_PRIVATE_BUILD ? 'DESIGN HISTORY QUESTION BANK · PRIVATE STUDY COPY' : 'DESIGN HISTORY ATLAS · SAMPLE PAPER'}</div>
+          <div class="paper-kicker">DESIGN HISTORY QUESTION BANK · COMPREHENSIVE PAPER</div>
           <h2>${esc(scopeName)}</h2>
-          <p class="paper-subtitle">${IS_PRIVATE_BUILD ? '题库排版预览 · 非特定院校真题原卷；未结构化的分值、科目代码与考试时间不做虚构。' : '公开示例题排版演示 · 完整题库与解析仅在私有本地构建中加载。'}</p>
+          <p class="paper-subtitle">题库综合试卷 · 按题型与底本页码组织；非特定院校真题原卷，未标注分值与考试时间不做虚构。</p>
           <div class="paper-info-grid">
             <label>姓名<span></span></label>
             <label>学号<span></span></label>
@@ -1498,17 +1495,17 @@
             ${section.questions.map((q, i) => paperQuestion(q, i + 1, answerMode)).join('')}
           </section>
         `).join('')}
-        <footer class="paper-footer">${IS_PRIVATE_BUILD ? '史论与设计坐标总库 · 私有解析版 · 原始资料版权归原作者及出版机构所有' : '史论与设计坐标总库 · 公开示例版 · 完整题库与解析不包含在公开构建中'}</footer>
+        <footer class="paper-footer">史论与设计坐标总库 · 题库综合卷 · 整理自公开流传复习资料，版权归原作者所有</footer>
       </section>`;
   }
 
   function examView() {
-    if (IS_PRIVATE_BUILD && (state.examTab === 'maps' || state.examTab === 'priority')) {
+    if (state.examTab === 'maps' || state.examTab === 'priority') {
       const isMaps = state.examTab === 'maps';
       return `
         <div class="page-head">
           <h1>${isMaps ? '资料导图' : '章节题量优先级'}</h1>
-          <p>私有资料专属页 · 不属于公开主干模块，仅在本机私有预览文件中显示。</p>
+          <p>外部复习资料的结构化导图与题库章节分布 · 供核对来源索引与安排复习优先级。</p>
         </div>
         <div class="exam-toolbar no-print">
           <div class="segmented">
@@ -1517,7 +1514,7 @@
             <button type="button" class="${!isMaps ? 'active' : ''}" data-exam-tab="priority">章节题量</button>
           </div>
         </div>
-        ${isMaps ? externalMindmapView() : (mindmapPriorityView() || '<section class="card"><p>暂无带章节标签的私有题目可供统计。</p></section>')}`;
+        ${isMaps ? externalMindmapView() : (mindmapPriorityView() || '<section class="card"><p>暂无带章节标签的题目可供统计。</p></section>')}`;
     }
     const counts = QUESTIONS.reduce((acc, q) => {
       acc[q.type] = (acc[q.type] || 0) + 1;
@@ -1535,9 +1532,9 @@
     return paperExamView(visibleQuestions, counts, filterTypes);
   }
 
-  function privateSourceGroups() {
+  function examSourceGroups() {
     const groups = new Map();
-    QUESTIONS.filter(q => q.private).forEach(q => {
+    QUESTIONS.forEach(q => {
       sourceRefsOf(q).forEach(r => {
         const key = r.docId || r.title || r.shortTitle;
         if (!key) return;
@@ -1555,7 +1552,7 @@
     });
 
     return [...groups.values()].map(g => {
-      const catalogDoc = PRIVATE_SOURCE_CATALOG.documents.find(x => x.shaPrefix === g.docId);
+      const catalogDoc = SOURCE_CATALOG.documents.find(x => x.shaPrefix === g.docId);
       const pages = [...g.pages].sort((a, b) => a - b);
       const pageRange = pages.length
         ? (pages.length <= 8 ? pages.join('、') : `${pages[0]}–${pages[pages.length - 1]}（题目起始页覆盖 ${pages.length} 页）`)
@@ -1667,12 +1664,12 @@
   }
 
   function designMovementsView() {
-    const data = PRIVATE_TIMELINE || {};
+    const data = MOVEMENT_TIMELINE || {};
     const movements = data.movements || [];
     if (!movements.length) {
       return `
-        <section class="card"><h2>运动年表（私有）</h2><p>尚未注入私有结构化时间线数据。</p></section>
-        <div class="notice">请先运行时间线导入脚本并重新构建私有 HTML。</div>`;
+        <section class="card"><h2>运动年表</h2><p>尚未配置结构化运动年表数据。</p></section>
+        <div class="notice">请先运行 tools/export_bank_data.py 导出运动年表数据后重新构建。</div>`;
     }
 
     const domain = data.domain || { startYear: 1820, endYear: 2025 };
@@ -1720,7 +1717,7 @@
 
     return `
       <section class="card art-scale-intro">
-        <h2>运动年表（私有底稿）</h2>
+        <h2>${esc(data.title || '世界现代设计运动年表')}</h2>
         <p>${esc(data.summary || '')}</p>
       </section>
 
@@ -1950,18 +1947,18 @@
   }
 
   function externalMindmapView() {
-    const rawTrees = PRIVATE_MINDMAP_TREES.trees || [];
+    const rawTrees = MINDMAP_TREES.trees || [];
     const trees = rawTrees.filter(x => x.tree && ((x.tree.sections || []).length || (x.tree.groups || []).length));
     const active = trees.find(x => x.id === state.mapCollection) || trees[0] || null;
     const registered = D.mindmaps?.collections || [];
     return `
       <section class="card map-summary">
         <div>
-          <span class="source-kind">私有外部资料</span>
+          <span class="source-kind">外部复习资料</span>
           <strong>${esc(active?.title || '外部考研资料结构化导图')}</strong>
-          <p>这里只放外部资料本身解析出的导图树，不再重复渲染概论、设计史、艺术史本体页的导图。</p>
+          <p>这里展示外部复习资料本身解析出的导图树；未完成结构化的资料仅保留书名与页码索引，不贴扫描位图。</p>
         </div>
-        <div class="map-count">${trees.length} 份可用结构化树</div>
+        <div class="map-count">${trees.length} 份结构化导图</div>
       </section>
       ${trees.length > 1 ? `
         <div class="segmented map-tabs no-print">
@@ -1984,7 +1981,6 @@
   }
 
   function examResourceButtons() {
-    if (!IS_PRIVATE_BUILD) return '';
     return `
       <div class="segmented">
         <button type="button" data-exam-tab="maps">资料导图</button>
@@ -1995,7 +1991,7 @@
   function mindmapChapterPriority(subject, limit = 5) {
     const counts = new Map();
     QUESTIONS.forEach(q => {
-      if (!q.private || q.subject !== subject || !q.chapter) return;
+      if (q.subject !== subject || !q.chapter) return;
       const chapter = String(q.chapter).trim();
       counts.set(chapter, (counts.get(chapter) || 0) + 1);
     });
@@ -2005,7 +2001,7 @@
   }
 
   function mindmapPriorityView() {
-    if (!Array.isArray(window.PRIVATE_QUESTIONS) || !window.PRIVATE_QUESTIONS.length) return '';
+    if (!QUESTIONS.length) return '';
 
     const groups = [
       ['china', '中国工艺美术史'],
@@ -2020,7 +2016,7 @@
         <div class="map-section-head">
           <div>
             <h2>结构化优先级</h2>
-            <p>按当前私有题库的章节题量排序，只决定先提取哪一章；章节命名仍需按指定教材版本归并。</p>
+            <p>按当前题库各章节的题目数量排序，辅助判断复习优先级；章节命名仍需按指定教材版本归并。</p>
           </div>
         </div>
         <div class="grid cols-2">
@@ -2039,7 +2035,7 @@
   }
 
   function sourcesView() {
-    const privateGroups = privateSourceGroups();
+    const sourceGroups = examSourceGroups();
     const academic = D.academicSources;
     const academicHtml = academic ? `
       <section class="card source-academic">
@@ -2091,10 +2087,10 @@
         <p>题后院校年份是原书收录的真题来源；底本出处记录书目名称、PDF/OCR 物理页码和资料形态。本机绝对路径不作为来源展示。</p>
       </div>
       ${academicHtml}
-      ${privateGroups.length ? `
+      ${sourceGroups.length ? `
         <section class="card">
           <h2>题库影印与文本底本</h2>
-          ${privateGroups.map(x => `
+          ${sourceGroups.map(x => `
             <div class="source-item">
               <span class="source-kind">${esc(x.mediumLabel || '题库底本')}</span>
               <strong>${esc(x.title || x.shortTitle)}</strong>
@@ -2107,7 +2103,7 @@
             </div>`).join('')}
         </section>` : ''}
       <section class="card">
-        <h2>本地解析集合</h2>
+        <h2>底本与资料说明</h2>
         ${D.sources.local.map(x => `
           <div class="source-item">
             <span class="source-kind">${esc(x.kind || '资料集合')}</span><strong>${esc(x.title)}</strong>
@@ -2171,11 +2167,11 @@
       nextHash = '#/art';
     } else if (state.route === 'timeline') {
       state.subject = 'world';
-      state.frameworkMode = (PRIVATE_TIMELINE.movements || []).length ? 'movements' : 'styles';
+      state.frameworkMode = (MOVEMENT_TIMELINE.movements || []).length ? 'movements' : 'styles';
       state.route = 'framework';
       nextHash = '#/framework';
     } else if (state.route === 'maps') {
-      state.examTab = IS_PRIVATE_BUILD ? 'maps' : 'quiz';
+      state.examTab = 'maps';
       state.route = 'exam';
       nextHash = '#/exam';
     }

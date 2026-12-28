@@ -1,12 +1,12 @@
 # 史论与设计坐标总库
 
-一个本地优先、数据驱动的综合史论学习网站框架，把设计史、世界史、艺术史、中外历史地图对照和题库自测放在同一个单文件产物中。
+一个本地优先、数据驱动的综合史论学习库，把设计史、世界史、艺术史、中外历史地图对照、艺术学/设计学概论和 **848 题完整题库**放在同一个单文件产物 `dist/index.html` 中。
 
-当前版本是可继续扩充的网站骨架：时期、条目、题目、地图年份和资料来源均由 `data/*.json` 驱动；不依赖后端、数据库或在线字体。题库解析资料属于私有学习数据，不进入公开构建。
+自 `0.9.17` 起采用**单一完整版**：GitHub 公开仓库构建出的 `dist/index.html` 直接内置 848 道去重题库、外部资料思维导图和清洗后的 32 条设计运动年表，不再区分「公开 3 题版」与「私有 848 题版」。时期、条目、题目、地图年份和资料来源均由 `data/*.json` 驱动；不依赖后端、数据库或在线字体。原始 PDF 影印件、OCR 缓存和原始解析 JSONL 仍留在本机 `private-data/` 不提交 Git，但清洗结构化后的题目 JSON 随仓库公开。
 
 ## 页面预览
 
-以下截图来自公开构建 `dist/index.html`。
+以下截图来自统一完整版构建 `dist/index.html`。
 
 ![总览页](docs/screenshots/01-overview.png)
 
@@ -18,9 +18,9 @@
 | --- | --- |
 | ![设计学概论](docs/screenshots/04-design-theory.png) | ![历史地图页签](docs/screenshots/16-history-map-tabs.png) |
 
-| 示例试卷排版 | 资料来源与版权边界 |
+| 848 题试卷排版 | 资料来源与版权边界 |
 | --- | --- |
-| ![示例试卷](docs/screenshots/07-exam-paper.png) | ![资料来源](docs/screenshots/08-sources.png) |
+| ![848 题试卷](docs/screenshots/07-exam-paper.png) | ![资料来源](docs/screenshots/08-sources.png) |
 
 | 艺术史主干时间轴 | 艺术史单期聚焦 |
 | --- | --- |
@@ -32,19 +32,19 @@
 
 ## 当前模块
 
-公开构建与私有预览共用同一套 **9 个一级入口**（三组骨架完全一致，派生视图收在父页面内页签，私有差异只在页签或工具条按钮体现）：
+全站固定 **9 个一级入口**（三组骨架；派生视图收在父页面内页签，旧书签 hash 自动兼容重定向）：
 
 1. **总览**：按「时空坐标 → 理论总纲 → 史论展开 → 题库检验」四步学习路径组织的总览卡，含世界史时期数、设计史单元数、概论节点数与已练题数统计。
 2. **世界史坐标**：父页面内含「坐标内容 / 时间轴展板」页签；六时期政治/制度/经济、中国脉络、设计史连接、关键事件与打印展板（`world-timeline.html`）。
 3. **艺术学概论**：艺术本质、文化系统、门类语言、发展思潮、创作作品与接受批评的独立理论框架。
 4. **艺术史框架**：父页面内含「主干框架 / 年代刻度 / 时期明细」三个页签——主干框架为黑底白朱极简交错轴；年代刻度为 32 条按真实年份比例展开的线性横条轴；时期明细为六期中外门类对照。
 5. **设计学概论**：设计学学科本体、方法、设计师与批评、中国设计思想和当代议题的独立专题框架。
-6. **设计史框架**：父页面内含「风格时间轴 / 全景长图 / 列表框架」页签；全景长图底部「十六种风格时间轨道」与重点流派深展直接使用公开 `design-framework.json` 的 `styleAxis` 数据并可回跳风格轴。私有预览在外国设计史下额外提供「运动年表（私有）」页签。
+6. **设计史框架**：父页面内含「风格时间轴 / 全景长图 / 列表框架」页签；全景长图底部「十六种风格时间轨道」与重点流派深展使用 `design-framework.json` 的 `styleAxis` 数据并可回跳风格轴；外国设计史下提供「运动年表」页签（32 条清洗运动按起始年份升序排列）。
 7. **历史地图**：父页面内含「中外同年对照 / 专题历史地图」页签——前者同一年份并排加载江山时序中国地图与世界地图，后者保留中国史地点/事件深度链接与世界史时期链接；两页切换时侧边栏「历史地图」持续高亮。
-8. **题库自测**：公开 3 道示例题或私有 848 题解析题库，支持试卷/自测卡片与答案卷切换。私有构建在工具条额外提供「资料导图」（仅展示外部考研资料本身解析出的导图树，不再重复渲染本体页树；其余未结构化资料列出索引）与「章节题量」入口。
+8. **题库自测**：内置 848 道去重题（选择 40、填空 295、名词解释 246、简答 211、论述 56），支持试卷/自测卡片与答案卷切换；工具条提供「资料导图」（展示外部考研资料本身解析出的导图树）与「章节题量」入口。
 9. **资料来源**：记录学术中译本优先级、本地资料、公开大纲、论文工具和版权边界。
 
-**路由与旧链接兼容**：派生路由 `#/world-board`、`#/atlas` 由父导航高亮；旧链接 `#/art-timeline` 自动重定向到 `#/art` 的「年代刻度」，旧 `#/timeline` 重定向到 `#/framework`（私有落「运动年表」，公开落「风格时间轴」），旧 `#/maps` 重定向到 `#/exam`（私有打开「资料导图」）。
+**路由与旧链接兼容**：派生路由 `#/world-board`、`#/atlas` 由父导航高亮；旧链接 `#/art-timeline` 自动重定向到 `#/art` 的「年代刻度」，旧 `#/timeline` 重定向到 `#/framework` 的「运动年表」，旧 `#/maps` 重定向到 `#/exam` 的「资料导图」。
 
 ## 视觉规范
 
@@ -62,17 +62,20 @@ data/
   design-framework.json     # 中外设计史章节框架与题型骨架
   design-theory.json        # 设计学概论专题导图、文献依据与来源关联
   mindmaps.json             # 导图集合、章节顺序、结构化状态和页数索引
-  questions.sample.json     # 可公开的示例题
+  question-bank.json        # 848 道去重题库（含答案解析与底本页码 locator）
+  mindmap-trees.json        # 外部资料思维导图结构树
+  design-movements.json     # 32 条世界现代设计运动年表（清洗版）
   atlas.json                # 中国/世界地图与中外对照年份
-  sources.json              # 资料来源和版权说明
+  sources.json              # 资料来源、题库底本书目和版权说明
   academic-sources.json     # 学术中译本、版本核验与论文工具边界
 src/
   template.html             # 单文件 HTML 模板
   styles.css                # 全部样式
   app.js                    # 原生 JS 路由、状态和渲染
 tools/
-  build.py                  # 校验 JSON 并生成 dist/index.html
-  build_private_preview.py  # 合并私有 JSONL、结构化导图/时间线 JSON、构建层 OCR 清洗与底本页码，生成不公开 HTML
+  export_bank_data.py       # 从本机 JSONL/清洗稿导出 data/ 下题库、导图与运动年表 JSON
+  build.py                  # 校验 JSON 并生成含 848 题的完整版 dist/index.html
+  build_private_preview.py  # 兼容旧书签：将 dist/index.html 同步复制到 private-data/ 旧 HTML 路径
   import_legacy_timeline.py # 从归档的旧版交互式时间线 HTML 提取结构化运动数据
   ocr_corrections.json      # 可追溯的构建层 OCR 校正规则与资料来源
   source_catalog.json       # 不含本机路径的底本书目、资料形态和公开核验链接
@@ -87,21 +90,22 @@ tools/
   parse_shengcai_bank.py    # 题库文本解析
   build_timeline_board.py   # 可选：世界史时间轴展板/PDF 生成器
 dist/
-  index.html                # 公开单文件构建，不含私有题库
+  index.html                # 统一完整版单文件构建（内置 848 题库）
   world-timeline.html       # 世界史时间轴展板构建产物
-private-data/               # OCR、解析 JSONL、结构化导图/时间线、旧 HTML 归档、私有 HTML；禁止提交/公开发布
+private-data/               # 本机原始 PDF/OCR 缓存、原始解析 JSONL 与旧书签镜像副本；Git 忽略
 ```
 
 ## 常用命令
 
 ```bash
-# 校验数据并构建公开网站
+# 校验数据并构建统一完整版 dist/index.html（直接内置 848 题库，仓库克隆后即可独立构建）
 python3 tools/build.py
 
-# 从归档旧 HTML 重建设计运动时间线 JSON（仅在旧稿更新后需要重跑）
-python3 tools/import_legacy_timeline.py
+# 仅当本机原始解析稿或清洗稿更新后，重新导出 data/ 下的题库、导图与运动年表 JSON 再构建
+python3 tools/export_bank_data.py
+python3 tools/build.py
 
-# 从 private-data/*.jsonl、mindmap-trees/*.json 和 design-timeline.json 重建私有题库版
+# 可选：把同一份 dist/index.html 同步复制到 private-data/ 旧私有 HTML 路径（兼容旧书签，内容完全一致）
 python3 tools/build_private_preview.py
 
 # 文本型 PDF 抽取与题库解析（输出均位于 private-data/）
@@ -151,7 +155,7 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 
 ### 新增题目
 
-公开示例题写入 `data/questions.sample.json`。私有 OCR/解析结果使用 JSONL，字段至少包括：
+完整题库以 `data/question-bank.json` 为正式数据源（由 `tools/export_bank_data.py` 导出并写入 `BANK_DATA.bankQuestions`）。日常改错字或直接补题可直接编辑该 JSON 后运行 `python3 tools/build.py`；批量 OCR / 解析新资料时，中间结果写入本机 `private-data/*.jsonl`，字段至少包括：
 
 ```json
 {
@@ -165,19 +169,20 @@ python3 "<html-skill>/scripts/shot.py" dist/index.html --only desktop
 }
 ```
 
-自动解析结果必须保留 `needs_proofread`。`build_private_preview.py` 只在生成私有 HTML 时应用 `ocr_corrections.json`、来源括号清洗、填空空位补示、OCR 坐标间隙定位和短答案分隔符规整，不回写原始 JSONL；答案键粘连、多题未拆分等结构问题标记为 `needs_structural_split`。扫描版填空题若丢失横线但 OCR 片段间保留明显水平间隙，`ocr_blank_repair.py` 仅在左右文本锚点能唯一映射回题干时插入空位；无法可靠定位的记录继续保留 `blank-position-unknown` 校对标记。已知选择题答案键粘连块会由 `source_block_repair.py` 尝试从本地文本抽取页按题号、选项、答案和解析重建；无法完整匹配时保留坏记录并在前端隐藏粘连正文，仍需回原卷处理。
+自动解析结果必须保留 `needs_proofread`。`tools/export_bank_data.py` 在导出时统一应用 `ocr_corrections.json`、来源括号清洗、填空空位补示、OCR 坐标间隙定位和短答案分隔符规整，不回写原始 JSONL；答案键粘连、多题未拆分等结构问题标记为 `needs_structural_split`。扫描版填空题若丢失横线但 OCR 片段间保留明显水平间隙，`ocr_blank_repair.py` 仅在左右文本锚点能唯一映射回题干时插入空位；无法可靠定位的记录继续保留 `blank-position-unknown` 校对标记。已知选择题答案键粘连块会由 `source_block_repair.py` 尝试从本地文本抽取页按题号、选项、答案和解析重建；无法完整匹配时保留坏记录并在前端隐藏粘连正文，仍需回原卷处理。
 
-题目来源分三层展示：题内 `examRefs` 是原书收录的院校/年份真题来源；`source_catalog.json` 记录题库底本书目、扫描影印或文本 PDF 形态；`pageStart` 映射为 PDF 物理页，扫描件同时给出 OCR 页编号。私有「资料导图」页显示外部资料名称、章节顺序和结构化状态，私有节点放在 `private-data/mindmap-trees/*.json`，构建时注入为 `window.PRIVATE_MINDMAP_TREES`，不再把 PDF/截图位图注入 HTML。旧版设计运动年表原始稿由 `tools/import_legacy_timeline.py` 从 `private-data/legacy-html/` 归档稿提取，经本机清洗（人名中英对应、代表作具体化、按起始年份排序、修正流派年代）存于 `private-data/design-timeline.json`，构建时注入为 `window.PRIVATE_DESIGN_TIMELINE`，作为私有「运动年表」页签数据源。构建产物和审计 CSV 不展示 `/Users/...` 本机绝对路径；原始资料路径只保留在被 Git 忽略的解析 manifest 中。运行 `python3 tools/audit_ocr_quality.py` 可生成带底本书名和页码的 `private-data/ocr-quality-audit.csv`。
+题目来源分三层展示：题内 `examRefs` 是原书收录的院校/年份真题来源；`source_catalog.json` 记录题库底本书目、扫描影印或文本 PDF 形态；`pageStart` 映射为 PDF 物理页，扫描件同时给出 OCR 页编号。「资料导图」页显示外部资料名称、章节顺序和结构化状态，导图树存于 `data/mindmap-trees.json` 并注入为 `BANK_DATA.mindmapTrees`，不注入 PDF/截图位图。设计运动年表由原始稿清洗（人名中英对应、代表作具体化、按起始年份排序、修正流派年代）后存于 `data/design-movements.json`，注入为 `BANK_DATA.movementTimeline`，作为「运动年表」页签数据源。构建产物和审计 CSV 不展示 `/Users/...` 本机绝对路径；原始资料路径只保留在被 Git 忽略的解析 manifest 中。运行 `python3 tools/audit_ocr_quality.py` 可生成带底本书名和页码的 `private-data/ocr-quality-audit.csv`。
 
 ## 地图与版权边界
 
 - 地图通过在线 iframe 和深度链接接入 [江山时序](https://github.com/DeanChensj/jiangshan-map) 及其世界视图分支 [Geeprox/jiangshan-map](https://github.com/Geeprox/jiangshan-map)。
 - 当前仓库不复制上游代码、CHGIS 数据、Cliopatria 政权几何、瓦片或其他地理数据。
 - 上游代码、CHGIS 派生数据、Cliopatria 数据和 Natural Earth 数据分别适用 GPL-3.0、学术非商用/不得再分发、CC BY 4.0 和公共领域等不同条款；若未来改为离线内嵌或公开发布，必须逐项复核许可证。
-- 私有题库、OCR 文本、源 PDF 渲染图和解析 JSONL 只用于个人学习校对，不提交公开 Git 远端，不重新分发商业题库原文。
+- 经用户确认，清洗去重后的 848 题结构化题库（`data/question-bank.json`）可随公开仓库提交与分发（内容源自互联网公开流传的复习资料，版权归原作者与出版方所有，仅作学习交流）。原始扫描 PDF、页面渲染图、原始 OCR 文本和未清洗 JSONL 缓存仍只保留在本机 `private-data/`，不提交 Git 远端。构建器强制检查内嵌数据不含 `/Users/` 等本机绝对路径。
 
 ## 版本记录
 
+- `0.9.17`：按用户明确决定（题库内容来自互联网公开资料，可推 GitHub），把 848 道去重题库、外部资料导图树和清洗后的 32 条设计运动年表统一内嵌进唯一正式构建产物 `dist/index.html`，终结「公开 3 题 / 私有 848 题」双文件切换。删除 `data/questions.sample.json`，新增 `data/question-bank.json`、`data/mindmap-trees.json`、`data/design-movements.json` 与导出脚本 `tools/export_bank_data.py`；`build.py` 直接注入 `BANK_DATA.bankQuestions` / `mindmapTrees` / `movementTimeline` 并新增 `/Users/` 路径硬校验；移除全部 `IS_PRIVATE_BUILD`、`window.PRIVATE_*` 分支和界面「私有」字样；修复统一数据源时暴露的 `q.private` 旧过滤（章节题量优先级与资料来源底本汇总）。旧私有 HTML 路径改为同步同一份 `dist/index.html` 的镜像，旧书签不失效。
 - `0.9.16`：系统性梳理信息架构并采用「对称史论主线」：公开与私有统一为 9 个一级入口（世界史坐标 → 艺术学概论 → 艺术史框架 → 设计学概论 → 设计史框架），原「知识导图」撤下独立一级入口，四个本体镜像树删除；原「艺术时间线」收进艺术史「年代刻度」页签，「中外地图对照 + 专题历史地图」合并为「历史地图」父子页签；公开全景长图底部轨道与重点流派深展改为读取公开 `styleAxis` 数据（修复公开版底部断档），首页改为四步学习路径卡。同步修复 `timelineBoardHref` 缺失导致「世界史坐标」渲染抛错的回归问题，并在 `tools/build.py` 增加模板插值函数定义硬校验。私有预览将清洗后的 32 条设计运动收编为「运动年表（私有）」页签，外部资料导图与章节题量移入私有题库自测工具条，旧 hash 全部保留兼容重定向。
 - `0.9.15`：艺术史「时间轴框架」改现代极简配色——纯黑平面底板（去蓝灰渐变、去投影与半透明光晕），纯白（世界）/高纯朱红 `#FF3B1F`（中国与选中）双主色替换暗橄榄金与砖红，选中定位改为几何圆环。
 - `0.9.14`：补入《人类简史》三处宏观机制导读（艺术起源的符号叙事视角、古代世界「农业剩余—分工—工匠」设计语境、风格时间轴更迭动力导读），均标注非考点解释视角；资料来源页登记中信 2014 年版林俊宏译本。

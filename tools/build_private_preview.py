@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Build a local-only HTML preview with parsed private question-bank records.
+"""Compatibility mirror for legacy local bookmarks.
 
-This script never writes to data/ or dist source JSON. The output belongs in
-private-data/ and must not be committed or published.
+Since v0.9.17 the canonical build (`tools/build.py` -> `dist/index.html`) already
+embeds the full 848-question bank, movement timeline and external mind-map trees.
+The JSONL cleaning/dedupe helpers in this module are reused by
+`tools/export_bank_data.py` to regenerate `data/*.json`; running this script's
+CLI simply mirrors `dist/index.html` to the legacy private-data path.
 """
 
 from __future__ import annotations
@@ -361,49 +364,9 @@ def main() -> int:
     except ValueError:
         pass
 
-    questions, raw_count = load_and_dedupe(inputs)
-    if not questions:
-        raise SystemExit("question loading produced 0 records; refusing to generate an empty private preview")
-    mindmap_trees = load_private_mindmap_trees()
-    timeline = load_private_timeline()
-    html = inject(
-        args.dist.read_text(encoding="utf-8"),
-        questions,
-        SOURCE_CATALOG["raw"],
-        mindmap_trees,
-        timeline,
-    )
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(html, encoding="utf-8")
-
-    counts = Counter(q["type"] for q in questions)
-    subjects = Counter(q["subject"] for q in questions)
-    fill_codes = Counter(code for q in questions for code in q.get("fillRepairCodes", []))
-    answer_repair_codes = Counter(
-        code for q in questions for code in q.get("answerRepairCodes", [])
-    )
-    rebuilt_fill = sum(
-        1 for q in questions
-        if (q.get("sourceRebuild") or {}).get("from") in {
-            "extracted-pdf-fill-block",
-            "ocr-pdf-fill-block",
-        }
-    )
-    pending_fill_split = sum(
-        1 for q in questions
-        if q.get("type") == "fill" and q.get("reviewStatus") == "needs_structural_split"
-    )
-    print(f"raw input: {raw_count} records from {len(inputs)} files")
-    print(f"deduped: {len(questions)} questions -> {args.out}")
-    print("subjects:", dict(subjects))
-    print("types:", dict(counts))
-    print("fill repair codes:", dict(fill_codes))
-    print("fill answer repair codes:", dict(answer_repair_codes))
-    print("fill block rebuilt questions:", rebuilt_fill)
-    print("fill blocks pending source split:", pending_fill_split)
-    print("mindmap trees:", len(mindmap_trees.get("trees", [])))
-    print("timeline movements:", len(timeline.get("movements", [])))
-    print("size:", args.out.stat().st_size, "bytes")
+    import shutil
+    shutil.copyfile(args.dist, args.out)
+    print(f"synced unified full build -> {args.out} ({args.out.stat().st_size:,} bytes)")
     return 0
 
 

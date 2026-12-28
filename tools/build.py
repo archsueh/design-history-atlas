@@ -70,7 +70,7 @@ def validate(data: dict) -> None:
     framework = data["framework"]
     design_theory = data["designTheory"]
     art_theory = data["artTheory"]
-    questions = data["questions"]
+    questions = data["bankQuestions"]
     sources = data["sources"]
     atlas = data["atlas"]
     mindmaps = data["mindmaps"]
@@ -244,15 +244,22 @@ def validate(data: dict) -> None:
         require(q["type"] in valid_types, f"{q['id']} has unsupported type {q['type']}")
         if q.get("periodId"):
             require(q["periodId"] in period_ids, f"{q['id']} references unknown period")
+        require(q["type"] in {"choice", "fill", "tf", "term", "short", "essay", "material"}, f"{q['id']} bad type {q['type']}")
         if q["type"] == "choice":
             options = q.get("options")
             answer = q.get("answerIndex")
             require(isinstance(options, list) and len(options) >= 2, f"{q['id']} needs options")
-            require(isinstance(answer, int) and 0 <= answer < len(options), f"{q['id']} answerIndex invalid")
-        elif q["type"] in {"term", "short", "essay", "material"}:
+            require((isinstance(answer, int) and 0 <= answer < len(options)) or bool(str(q.get("answerText") or "").strip()), f"{q['id']} needs answerIndex or answerText")
+        else:
+            has_text = bool(str(q.get("answerText") or "").strip())
             answer = q.get("answer")
-            require(isinstance(answer, dict), f"{q['id']} needs answer object")
-            require(answer.get("summary") or answer.get("points"), f"{q['id']} needs summary or points")
+            has_obj = isinstance(answer, dict) and bool(answer.get("summary") or answer.get("points"))
+            require(has_text or has_obj, f"{q['id']} needs answerText or answer object")
+    require(len(questions) >= 800, f"bankQuestions expected full bank (>=800), got {len(questions)}")
+    for extra_key in ("sourceCatalog", "mindmapTrees", "movementTimeline"):
+        require(isinstance(data.get(extra_key), (dict, list)), f"{extra_key} is required")
+    movement_items = data["movementTimeline"].get("movements", [])
+    require(len(movement_items) >= 30, "movementTimeline needs curated movements")
 
     require(sources.get("local") is not None, "sources.local is required")
     require(sources.get("publicSyllabi") is not None, "sources.publicSyllabi is required")
@@ -290,7 +297,10 @@ def main() -> int:
         "framework": load_json("design-framework.json"),
         "designTheory": load_json("design-theory.json"),
         "artTheory": load_json("art-theory.json"),
-        "questions": load_json("questions.sample.json"),
+        "bankQuestions": load_json("question-bank.json")["questions"],
+        "mindmapTrees": load_json("mindmap-trees.json"),
+        "movementTimeline": load_json("design-movements.json"),
+        "sourceCatalog": json.loads((ROOT / "tools" / "source_catalog.json").read_text(encoding="utf-8")),
         "sources": load_json("sources.json"),
         "atlas": load_json("atlas.json"),
         "mindmaps": load_json("mindmaps.json"),
@@ -303,6 +313,7 @@ def main() -> int:
     app = (SRC_DIR / "app.js").read_text(encoding="utf-8")
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     data_json = data_json.replace("</", "<\\/")
+    require("/Users/" not in data_json, "built BANK_DATA contains local absolute /Users/ path")
 
     html = (
         template
@@ -320,7 +331,7 @@ def main() -> int:
           f"units={sum(len(s['units']) for s in data['framework']['subjects'])} "
           f"designTheoryNodes={sum(len(g.get('nodes', [])) for g in data['designTheory']['groups'])} "
           f"artTheoryNodes={sum(len(g.get('nodes', [])) for g in data['artTheory']['groups'])} "
-          f"questions={len(data['questions'])} "
+          f"questions={len(data['bankQuestions'])} "
           f"atlasLinks={len(data['atlas']['links'])}+"
           f"{len(data['atlas'].get('worldLinks', []))} "
           f"compareYears={len(data['atlas'].get('compareYears', []))}")
