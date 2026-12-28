@@ -1979,6 +1979,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .qb-summary-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 18px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--panel)}
 .qb-summary-left,.qb-summary-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .qb-summary-left strong{color:var(--ink);font-size:13px}
+.qb-bulk-toggle-btn{min-height:28px;padding:0 10px}
 .qb-query-chip{padding:2px 8px;background:var(--accent-soft);color:var(--accent);font-weight:600;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qb-pagesize-label{display:inline-flex;align-items:center;gap:6px}
 .qb-pagesize{height:28px;border:1px solid var(--line);background:#fff;font-size:12px;color:var(--ink);font-family:inherit;padding:0 6px}
@@ -4147,6 +4148,8 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
           ${state.examUnitFilter && state.examUnitFilter !== 'all' ? `<span class="qb-query-chip">${esc(state.examUnitFilter === '__unmapped__' ? '框架单元：未硬绑（留空）' : `框架单元：${UNIT_INDEX_MAP.get(state.examUnitFilter)?.shortTitle || state.examUnitFilter}`)}</span>` : ''}
         </div>
         <div class="qb-summary-right">
+          ${pageItems.length ? `<button type="button" class="qb-page-nav qb-bulk-toggle-btn no-print" data-qb-expand-page="1" ${pageItems.every(q => state.examExpanded[q.id]) ? 'disabled' : ''}>展开本页</button>
+          <button type="button" class="qb-page-nav qb-bulk-toggle-btn no-print" data-qb-collapse-all="1" ${Object.keys(state.examExpanded).length ? '' : 'disabled'}>全部收起</button>` : ''}
           <label class="qb-pagesize-label">每页
             <select class="qb-pagesize" data-qb-page-size aria-label="每页题数">
               ${[20, 40, 80].map(s => `<option value="${s}" ${state.examPageSize === s ? 'selected' : ''}>${s}</option>`).join('')}
@@ -5364,6 +5367,19 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
       else state.examPage = Math.min(total, Math.max(1, Number(val) || 1));
       refreshCompactResults();
       document.querySelector('.qb-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    if (event.target.closest('[data-qb-expand-page]')) {
+      const { pageItems } = qbPageSlice(qbFilteredQuestions());
+      pageItems.forEach(q => { state.examExpanded[q.id] = true; });
+      refreshCompactResults();
+      return;
+    }
+
+    if (event.target.closest('[data-qb-collapse-all]')) {
+      state.examExpanded = {};
+      refreshCompactResults();
       return;
     }
 

@@ -1942,6 +1942,8 @@
           ${state.examUnitFilter && state.examUnitFilter !== 'all' ? `<span class="qb-query-chip">${esc(state.examUnitFilter === '__unmapped__' ? '框架单元：未硬绑（留空）' : `框架单元：${UNIT_INDEX_MAP.get(state.examUnitFilter)?.shortTitle || state.examUnitFilter}`)}</span>` : ''}
         </div>
         <div class="qb-summary-right">
+          ${pageItems.length ? `<button type="button" class="qb-page-nav qb-bulk-toggle-btn no-print" data-qb-expand-page="1" ${pageItems.every(q => state.examExpanded[q.id]) ? 'disabled' : ''}>展开本页</button>
+          <button type="button" class="qb-page-nav qb-bulk-toggle-btn no-print" data-qb-collapse-all="1" ${Object.keys(state.examExpanded).length ? '' : 'disabled'}>全部收起</button>` : ''}
           <label class="qb-pagesize-label">每页
             <select class="qb-pagesize" data-qb-page-size aria-label="每页题数">
               ${[20, 40, 80].map(s => `<option value="${s}" ${state.examPageSize === s ? 'selected' : ''}>${s}</option>`).join('')}
@@ -3159,6 +3161,19 @@
       else state.examPage = Math.min(total, Math.max(1, Number(val) || 1));
       refreshCompactResults();
       document.querySelector('.qb-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    if (event.target.closest('[data-qb-expand-page]')) {
+      const { pageItems } = qbPageSlice(qbFilteredQuestions());
+      pageItems.forEach(q => { state.examExpanded[q.id] = true; });
+      refreshCompactResults();
+      return;
+    }
+
+    if (event.target.closest('[data-qb-collapse-all]')) {
+      state.examExpanded = {};
+      refreshCompactResults();
       return;
     }
 
