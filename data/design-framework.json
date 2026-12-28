@@ -328,26 +328,6 @@
       "title": "世界现代设计史 · 完整知识框架",
       "subtitle": "五组主线串联章节；章节关键词来自框架数据。",
       "mainLine": "近代早期工艺、新古典与批量日用品 → 工业化矛盾与手工艺改革 → 新艺术和装饰艺术 → 现代主义制度和形式 → 战后系统设计与消费主义 → 后现代多元转向 → 可持续、交互与智能设计。",
-      "timelineIds": [
-        "victorian",
-        "crafts",
-        "artnouveau",
-        "bauhaus",
-        "streamline",
-        "swiss",
-        "memphis",
-        "digital"
-      ],
-      "focusIds": [
-        "crafts",
-        "artnouveau",
-        "bauhaus",
-        "streamline",
-        "swiss",
-        "memphis",
-        "decon",
-        "digital"
-      ],
       "phases": [
         {
           "title": "前现代、工业化与设计改革",
@@ -407,8 +387,6 @@
       "title": "中国设计史 / 工艺美术史 · 框架长图",
       "subtitle": "按历史时段合并单元，突出材料、器物、制度、纹样、技术与中外交流。",
       "mainLine": "史前器物意识 → 青铜礼制与手工技艺 → 陶瓷、漆器、丝织和家具高峰 → 近现代工业化与设计教育转型 → 当代品牌、视觉传达与数字设计。",
-      "timelineIds": [],
-      "focusIds": [],
       "phases": [
         {
           "title": "先秦至秦汉",

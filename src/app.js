@@ -56,8 +56,9 @@
     compareLoaded: false,
     examType: 'all',
     examMode: 'paper',
+    examTab: 'quiz',
     examAnswers: false,
-    mapCollection: 'framework-tree',
+    mapCollection: null,
     timelineChapter: 'all',
     timelineRegion: 'all',
     timelineSelected: null,
@@ -173,24 +174,20 @@
         <div class="layout">
           <aside class="sidebar">
             <div class="nav-group">
-              <h3>总览与导图</h3>
+              <h3>总览</h3>
               <button class="nav-btn" data-route="home">总览</button>
-              <button class="nav-btn" data-route="maps">知识导图</button>
             </div>
             <div class="nav-group">
               <h3>史论框架</h3>
               <button class="nav-btn" data-route="history">世界史坐标</button>
               <button class="nav-btn" data-route="art-theory">艺术学概论</button>
               <button class="nav-btn" data-route="art">艺术史框架</button>
-              <button class="nav-btn" data-route="art-timeline">艺术时间线</button>
               <button class="nav-btn" data-route="theory">设计学概论</button>
               <button class="nav-btn" data-route="framework">设计史框架</button>
-              ${PRIVATE_TIMELINE.movements?.length ? '<button class="nav-btn" data-route="timeline">设计时间线</button>' : ''}
             </div>
             <div class="nav-group">
-              <h3>地图与题库</h3>
-              <button class="nav-btn" data-route="compare">中外地图对照</button>
-              <button class="nav-btn" data-route="atlas">专题历史地图</button>
+              <h3>工具与题库</h3>
+              <button class="nav-btn" data-route="compare">历史地图</button>
               <button class="nav-btn" data-route="exam">题库自测</button>
               <button class="nav-btn" data-route="sources">资料来源</button>
             </div>
@@ -206,50 +203,83 @@
 
   function homeView() {
     const periodCount = D.worldHistory.periods.length;
-    const historyUnitCount = D.framework.subjects.reduce((sum, x) => sum + x.units.length, 0);
-    const theoryUnitCount = Object.values(THEORY_MODULES).reduce(
+    const designUnitCount = D.framework.subjects.reduce((sum, x) => sum + x.units.length, 0);
+    const theoryNodeCount = Object.values(THEORY_MODULES).reduce(
       (sum, module) => sum + module.groups.reduce((groupSum, group) => groupSum + (group.nodes || []).length, 0),
       0
     );
-    const unitCount = historyUnitCount + theoryUnitCount;
     const questionCount = QUESTIONS.length;
     const doneCount = QUESTIONS.filter(isAnswered).length;
+    const hasPrivateExams = IS_PRIVATE_BUILD && QUESTIONS.length > 3;
     return `
       <div class="page-head">
-        <h1>从世界史与地图坐标出发，进入艺术学理论、艺术史、设计史和题库训练</h1>
-        <p>时间线与地图负责定位，世界史提供语境，理论模块建立学科框架，艺术史和设计史展开流派、作品与人物，题目用于检验记忆。网站内容按 JSON 数据模块扩展，题库进度只保存在当前浏览器。</p>
+        <h1>学习总览</h1>
+        <p>按「时空坐标 → 理论总纲 → 史论展开 → 题库检验」四步推进：时间轴与地图负责定位，概论建立答题语言，史论框架展开流派、作品与人物。</p>
       </div>
       <div class="grid cols-4 stat-grid">
         <div class="card stat"><div class="num">${periodCount}</div><div class="lbl">世界史时期</div></div>
-        <div class="card stat"><div class="num">${unitCount}</div><div class="lbl">通用知识单元</div></div>
-        <div class="card stat"><div class="num">${questionCount}</div><div class="lbl">可用题目</div></div>
-        <div class="card stat"><div class="num">${doneCount}/${questionCount}</div><div class="lbl">已记录掌握度</div></div>
+        <div class="card stat"><div class="num">${designUnitCount}</div><div class="lbl">设计史框架单元</div></div>
+        <div class="card stat"><div class="num">${theoryNodeCount}</div><div class="lbl">概论理论节点</div></div>
+        <div class="card stat"><div class="num">${doneCount}/${questionCount}</div><div class="lbl">已练题数 / 可用题目</div></div>
       </div>
-      <div class="grid cols-2">
-        <section class="card hero">
-          <h2>从历史坐标进入</h2>
-          <p>按古代、中古、近代、两次大战之间和战后六个阶段，查看政治经济脉络如何影响工艺、设计运动和职业设计师的出现。</p>
-          <div class="actions">
-            <button class="btn dark" data-go="history">世界史坐标</button>
-            <button class="btn" data-go="art-theory">艺术学概论</button>
-            <button class="btn" data-go="art">艺术史框架</button>
-            <button class="btn" data-go="art-timeline">艺术时间线</button>
-            <button class="btn" data-go="theory">设计学概论</button>
-            <button class="btn" data-go="framework">设计史框架</button>
-            ${PRIVATE_TIMELINE.movements?.length ? '<button class="btn" data-go="timeline">设计时间线</button>' : ''}
-            <button class="btn" data-go="maps">知识导图</button>
-            <button class="btn primary" data-go="compare">中外地图对照</button>
-            <button class="btn" data-go="atlas">专题地图</button>
+      <div class="home-path-grid">
+        <section class="card home-step">
+          <div class="home-step-no">01</div>
+          <div>
+            <h2>时空坐标</h2>
+            <p>用世界史六期看政治经济与技术背景，用历史地图把设计现象放回疆域与地理格局。</p>
+            <div class="actions">
+              <button class="btn dark" data-go="history">世界史坐标</button>
+              <button class="btn" data-go="compare">历史地图</button>
+            </div>
           </div>
         </section>
-        <section class="card">
-          <h2>题库闭环</h2>
-          <p>选择题自动判分；名词解释、简答和论述先自己回忆，再展开得分点并记录自评等级。进度只保存在当前浏览器。</p>
-          <div class="actions"><button class="btn primary" data-go="exam">进入题库</button></div>
+        <section class="card home-step">
+          <div class="home-step-no">02</div>
+          <div>
+            <h2>理论总纲</h2>
+            <p>先建立学科概念、理论范畴与文献依据，答题时能有概念框架而不只背年代。</p>
+            <div class="actions">
+              <button class="btn" data-go="art-theory">艺术学概论</button>
+              <button class="btn" data-go="theory">设计学概论</button>
+            </div>
+          </div>
+        </section>
+        <section class="card home-step">
+          <div class="home-step-no">03</div>
+          <div>
+            <h2>史论展开</h2>
+            <p>艺术史含「主干框架 / 年代刻度 / 时期明细」；设计史含「风格时间轴 / 全景长图 / 列表框架」。</p>
+            <div class="actions">
+              <button class="btn dark" data-go="art">艺术史框架</button>
+              <button class="btn dark" data-go="framework">设计史框架</button>
+            </div>
+          </div>
+        </section>
+        <section class="card home-step">
+          <div class="home-step-no">04</div>
+          <div>
+            <h2>题库检验</h2>
+            <p>${hasPrivateExams ? `当前载入私有解析题库共 ${questionCount} 题；支持试卷与自测卡片两种模式，进度只存本机浏览器。` : `当前为公开示例题 ${questionCount} 题；支持试卷与自测卡片两种模式，学习进度只保存在当前浏览器。`}</p>
+            <div class="actions">
+              <button class="btn primary" data-go="exam">进入题库自测</button>
+              <button class="btn" data-go="sources">资料来源与书目</button>
+            </div>
+          </div>
         </section>
       </div>
       <div class="notice">
-        <strong>版权边界：</strong>当前只包含自编示例题和结构化框架。教材 OCR、商业题库、机构讲义与来源不明真题应放在 <code>private-data/</code> 或通过后续导入功能使用，不直接提交公开仓库。
+        <strong>版权边界：</strong>公开构建只包含自编结构化框架与示例题；教材 OCR、商业题库和外部资料导图仅在本机私有预览文件中加载（题库自测页内「资料导图 / 章节题量」入口仅私有可见），不提交公开仓库。
+      </div>`;
+  }
+
+  function mapToolTabs(active) {
+    return `
+      <div class="actions no-print" style="margin-bottom:14px">
+        <div class="segmented" role="tablist" aria-label="历史地图视图">
+          <button type="button" class="${active === 'compare' ? 'active' : ''}" data-go="compare">中外同年对照</button>
+          <button type="button" class="${active === 'atlas' ? 'active' : ''}" data-go="atlas">专题历史地图</button>
+        </div>
       </div>`;
   }
 
@@ -421,19 +451,22 @@
   };
 
   function artView() {
-    const mode = state.artFrameworkMode === 'detail' ? 'detail' : 'axis';
+    const mode = ['axis', 'scale', 'detail'].includes(state.artFrameworkMode) ? state.artFrameworkMode : 'axis';
     const region = state.artAxisRegion || 'compare';
+    const modeDesc = {
+      axis: '主干框架按六个时期分组，纯黑底白线标世界艺术、朱红线标中国艺术（切单地区时上下交错），看流派结构关系。',
+      scale: '年代刻度按真实线性年份比例展开 32 条中外流派与文明条目，适合核对前后重叠年代与持续时长。',
+      detail: '时期明细按六个时期分门类列出中国与世界代表作品、流派与「设计史连接」。'
+    }[mode];
     return `
       <div class="page-head">
         <h1>艺术史框架</h1>
-        <p>一条主干时间轴看清中外艺术先后：纯黑底上以纯白牵引线标世界/外国艺术、高纯朱红牵引线标中国艺术（切到单地区时上下交错）。点击节点查看人物与作品，或切换「时期明细」对照各门类。</p>
-        <div class="actions no-print">
-          <button class="btn primary" data-go="art-timeline">打开艺术时间线</button>
-        </div>
+        <p>${modeDesc}</p>
       </div>
       <div class="fw-toolbar no-print">
         <div class="segmented" role="tablist" aria-label="艺术史框架视图">
-          <button type="button" class="${mode === 'axis' ? 'active' : ''}" data-art-fw-mode="axis">时间轴框架</button>
+          <button type="button" class="${mode === 'axis' ? 'active' : ''}" data-art-fw-mode="axis">主干框架</button>
+          <button type="button" class="${mode === 'scale' ? 'active' : ''}" data-art-fw-mode="scale">年代刻度</button>
           <button type="button" class="${mode === 'detail' ? 'active' : ''}" data-art-fw-mode="detail">时期明细</button>
         </div>
         ${mode === 'axis' ? `
@@ -443,7 +476,7 @@
             <button type="button" class="${region === 'china' ? 'active' : ''}" data-art-axis-region="china">中国艺术</button>
           </div>` : ''}
       </div>
-      ${mode === 'axis' ? artAxisFrameworkView() : artDetailView()}`;
+      ${mode === 'axis' ? artAxisFrameworkView() : (mode === 'scale' ? artTimelineScaleView() : artDetailView())}`;
   }
 
   function artAxisLayout() {
@@ -735,6 +768,7 @@
       <div class="page-head">
         <h1>中外历史同年对照地图</h1>
         <p>选择关键年份，并排查看中国疆域沿革与世界政权格局。两侧地图来自同一上游项目的不同视图，边界、政权口径和数据精度并不完全相同。</p>
+        ${mapToolTabs('compare')}
       </div>
       <div class="notice">
         <strong>${esc(provider.name)}</strong><br>
@@ -780,6 +814,7 @@
       <div class="page-head">
         <h1>专题历史地图</h1>
         <p>${intro}</p>
+        ${mapToolTabs('atlas')}
       </div>
       <div class="segmented" role="tablist" aria-label="地图范围">
         <button type="button" class="${scope === 'china' ? 'active' : ''}" data-atlas-scope="china">中国史地图</button>
@@ -852,12 +887,11 @@
 
   function frameworkPanoramaView(subject) {
     const config = frameworkPanoramaConfig(subject);
-    const movementMap = new Map((PRIVATE_TIMELINE.movements || []).map(item => [item.id, item]));
-    const timelineItems = (config.timelineIds || []).map(id => movementMap.get(id)).filter(Boolean);
-    const focusItems = (config.focusIds || []).map(id => movementMap.get(id)).filter(Boolean);
-    const panoramaSubtitle = timelineItems.length || focusItems.length
-      ? `${config.subtitle || ''} 时间轴、人物作品与重点流派深展来自已注入的结构化时间线。`.trim()
-      : (config.baseSubtitle || config.subtitle || '');
+    const styleItems = subject.id === 'world' ? (D.framework.styleAxis?.items || []) : [];
+    const timelineItems = styleItems;
+    const focusIds = ['crafts', 'bauhaus', 'streamline', 'swiss', 'memphis', 'digital'];
+    const focusItems = focusIds.map(id => styleItems.find(s => s.id === id)).filter(Boolean);
+    const panoramaSubtitle = config.subtitle || config.baseSubtitle || '';
 
     let unitOrder = 0;
     const renderUnitCard = (unit, order) => {
@@ -906,27 +940,31 @@
         </div>
 
         ${timelineItems.length ? `
-          <section class="fw-pano-rail" aria-label="时间轴">
-            ${timelineItems.map(item => `
-              <div class="fw-rail-item">
-                <i style="background:${esc((PRIVATE_TIMELINE.phases || []).find(p => p.id === item.phaseId)?.color || '#8a94a6')}"></i>
-                <b>${esc(item.yearLabel)}</b>
-                <span>${esc(item.name)}</span>
-              </div>
-            `).join('')}
+          <section class="fw-pano-rail-wrap">
+            <div class="fw-section-title">十六种风格时间轨道（点击色点跳到风格时间轴）</div>
+            <div class="fw-pano-rail" aria-label="风格时间轨道">
+              ${timelineItems.map(item => `
+                <button type="button" class="fw-rail-item fw-rail-btn no-print" data-list-style="${esc(item.id)}" title="在风格时间轴中查看${esc(item.name)}">
+                  <i style="background:${esc(item.color)}"></i>
+                  <b>${esc(item.yearLabel)}</b>
+                  <span>${esc(item.shortName)}</span>
+                </button>
+              `).join('')}
+            </div>
           </section>` : ''}
 
         ${focusItems.length ? `
           <section class="fw-pano-focus">
-            <div class="fw-section-title">重点流派 / 运动深展</div>
+            <div class="fw-section-title">重点流派 / 运动深展（公开风格轴数据）</div>
             <div class="fw-focus-grid">
               ${focusItems.map(item => `
                 <article class="fw-focus-card">
                   <h4>${esc(item.name)}</h4>
                   <div class="fw-focus-year">${esc(item.yearLabel)} · ${esc(item.region)}</div>
-                  <p><b>人物：</b>${esc((item.people || []).slice(0, 3).join('；'))}</p>
+                  <p><b>人物：</b>${esc((item.people || []).slice(0, 3).join('、'))}</p>
                   <p><b>作品/事件：</b>${esc((item.works || []).slice(0, 3).join('；'))}</p>
-                  <p><b>评价：</b>${esc((item.evaluation || []).slice(0, 2).join('；'))}</p>
+                  <p><b>考点：</b>${esc((item.notes || []).slice(0, 2).join('；'))}</p>
+                  <button type="button" class="btn sm no-print" data-list-style="${esc(item.id)}">在风格时间轴查看 →</button>
                 </article>
               `).join('')}
             </div>
@@ -951,7 +989,7 @@
         </section>
 
         <footer class="fw-pano-footer">
-          数据来源：design-framework.json${focusItems.length ? '、design-timeline.json' : ''}；仅作学习整理，节点表述以教材和课程大纲为准。
+          数据来源：design-framework.json（全部来自公开数据）；仅作学习整理，节点表述以教材和课程大纲为准。
         </footer>
       </section>`;
   }
@@ -1164,13 +1202,16 @@
 
   function frameworkView() {
     const subject = D.framework.subjects.find(x => x.id === state.subject) || D.framework.subjects[0];
-    const mode = state.frameworkMode || 'panorama';
+    const hasMovements = (PRIVATE_TIMELINE.movements || []).length > 0;
+    let mode = state.frameworkMode || 'panorama';
+    if (mode === 'movements' && !hasMovements) mode = 'panorama';
     const isStyles = mode === 'styles' && subject.id === 'world';
-    const isList = mode === 'list' && !isStyles;
+    const isMovements = mode === 'movements' && hasMovements && subject.id === 'world';
+    const isList = mode === 'list';
     return `
       <div class="page-head">
         <h1>中外设计史框架</h1>
-        <p>按历史线索组织中国工艺美术史与世界现代设计史；设计概论、方法、批评和当代议题已拆到独立的“设计学概论”模块。世界现代设计史支持「风格时间轴」「全景长图」「列表框架」三种视角。</p>
+        <p>按历史线索组织中国工艺美术史与世界现代设计史；设计学理论、方法与批评见独立的「设计学概论」模块。世界现代设计史支持风格时间轴、全景长图与顺序列表三种公开视角。</p>
       </div>
       <div class="fw-toolbar no-print">
         <div class="segmented">
@@ -1178,11 +1219,12 @@
         </div>
         <div class="segmented">
           <button class="${isStyles ? 'active' : ''}" data-framework-mode="styles">风格时间轴</button>
-          <button class="${!isStyles && !isList ? 'active' : ''}" data-framework-mode="panorama">全景长图</button>
+          <button class="${!isStyles && !isList && !isMovements ? 'active' : ''}" data-framework-mode="panorama">全景长图</button>
           <button class="${isList ? 'active' : ''}" data-framework-mode="list">列表框架</button>
+          ${hasMovements ? `<button class="${isMovements ? 'active' : ''}" data-framework-mode="movements">运动年表（私有）</button>` : ''}
         </div>
       </div>
-      ${isStyles ? designStyleAxisView() : (isList ? frameworkListView(subject) : frameworkPanoramaView(subject))}`;
+      ${isMovements ? designMovementsView() : (isStyles ? designStyleAxisView() : (isList ? frameworkListView(subject) : frameworkPanoramaView(subject)))}`;
   }
 
   function choiceBody(q, r) {
@@ -1247,6 +1289,7 @@
       </div>
       <div class="exam-toolbar no-print">
         ${examModeSwitch()}
+        ${examResourceButtons()}
       </div>
       <div class="segmented exam-filters">
         ${filterTypes.map(id => `
@@ -1410,6 +1453,7 @@
       </div>
       <div class="exam-toolbar no-print">
         ${examModeSwitch()}
+        ${examResourceButtons()}
         <div class="segmented">
           <button class="${!answerMode ? 'active' : ''}" data-exam-answers="hide">试题卷</button>
           <button class="${answerMode ? 'active' : ''}" data-exam-answers="show">答案卷</button>
@@ -1459,6 +1503,22 @@
   }
 
   function examView() {
+    if (IS_PRIVATE_BUILD && (state.examTab === 'maps' || state.examTab === 'priority')) {
+      const isMaps = state.examTab === 'maps';
+      return `
+        <div class="page-head">
+          <h1>${isMaps ? '资料导图' : '章节题量优先级'}</h1>
+          <p>私有资料专属页 · 不属于公开主干模块，仅在本机私有预览文件中显示。</p>
+        </div>
+        <div class="exam-toolbar no-print">
+          <div class="segmented">
+            <button type="button" data-exam-tab="quiz">返回题库练习</button>
+            <button type="button" class="${isMaps ? 'active' : ''}" data-exam-tab="maps">资料导图</button>
+            <button type="button" class="${!isMaps ? 'active' : ''}" data-exam-tab="priority">章节题量</button>
+          </div>
+        </div>
+        ${isMaps ? externalMindmapView() : (mindmapPriorityView() || '<section class="card"><p>暂无带章节标签的私有题目可供统计。</p></section>')}`;
+    }
     const counts = QUESTIONS.reduce((acc, q) => {
       acc[q.type] = (acc[q.type] || 0) + 1;
       return acc;
@@ -1521,30 +1581,6 @@
     return { title, detail: rest.join('：') };
   }
 
-  function frameworkMindTree() {
-    const groups = D.framework.subjects.flatMap(subject => {
-      const itemsByGroup = new Map();
-      subject.units.forEach(unit => {
-        const node = frameworkUnitItem(unit);
-        const groupTitle = typeof unit === 'object' && unit.group ? unit.group : subject.name;
-        if (!itemsByGroup.has(groupTitle)) itemsByGroup.set(groupTitle, []);
-        itemsByGroup.get(groupTitle).push(node);
-      });
-
-      return [...itemsByGroup.entries()].map(([title, items]) => ({
-        title,
-        detail: subject.groupSources?.[title] || '',
-        items
-      }));
-    });
-
-    return {
-      root: '中外设计史',
-      summary: '按中国工艺美术史与世界现代设计史两条历史线索组织；设计理论已独立为“设计理论”类别。',
-      sections: [{ title: '历史主干', groups }]
-    };
-  }
-
   function theoryMindTree(module) {
     const works = D.academicSources?.works || [];
     return {
@@ -1581,87 +1617,6 @@
 
   function artTheoryView() {
     return theoryView('art');
-  }
-
-  function artMindTree() {
-    return {
-      root: '中外艺术史',
-      summary: '按六个时期、中外双线组织；每条线索再分为风格流派、代表作品和设计连接，作为艺术史时间线的框架索引。',
-      sections: (D.artHistory.periods || []).map(period => ({
-        title: `${period.title}｜${period.range}`,
-        groups: (period.tracks || []).map(track => ({
-          title: track.name,
-          tag: track.id === 'china' ? '中国' : '世界',
-          tone: track.id,
-          detail: `主要媒介：${(track.media || []).join('、')}`,
-          items: [
-            { title: '风格 / 流派', children: (track.movements || []).map(title => ({ title })) },
-            { title: '代表作品 / 现象', children: (track.works || []).map(title => ({ title })) },
-            { title: '与设计的连接', children: (track.designLinks || []).map(title => ({ title })) }
-          ]
-        }))
-      }))
-    };
-  }
-
-  function mindmapCollections() {
-    const publicCollections = D.mindmaps?.collections || [];
-    const privateTrees = PRIVATE_MINDMAP_TREES.trees || [];
-    const framework = {
-      id: 'framework-tree',
-      title: '设计史结构树',
-      sourceTitle: 'design-framework.json',
-      medium: '结构化框架',
-      note: '中国史与世界史的历史主干；不使用 PDF 截图，由章节 JSON 原生渲染。',
-      tree: frameworkMindTree()
-    };
-    const theoryFramework = {
-      id: 'theory-tree',
-      title: '设计学概论结构树',
-      sourceTitle: 'design-theory.json',
-      medium: '结构化框架',
-      note: '按设计理论专题组织，与设计史和时间线并列；文献版本见“资料来源”。',
-      tree: theoryMindTree(THEORY_MODULES.design)
-    };
-    const artTheoryFramework = {
-      id: 'art-theory-tree',
-      title: '艺术学概论结构树',
-      sourceTitle: 'art-theory.json',
-      medium: '结构化框架',
-      note: '按艺术一般原理、门类、发展、创作与接受组织，不并入艺术史时间线。',
-      tree: theoryMindTree(THEORY_MODULES.art)
-    };
-    const artFramework = {
-      id: 'art-history-tree',
-      title: '艺术史结构树',
-      sourceTitle: 'art-history.json',
-      medium: '结构化框架',
-      note: '由六时期中外艺术史数据自动生成，并与艺术时间线共用时期口径。',
-      tree: artMindTree()
-    };
-
-    const registeredIds = new Set(publicCollections.map(x => x.id));
-    const extraTrees = privateTrees
-      .filter(x => x.id && !registeredIds.has(x.id))
-      .map(x => ({
-        id: x.id,
-        title: x.title || x.id,
-        sourceTitle: x.sourceTitle || '私有结构化导图',
-        medium: '结构化导图',
-        note: x.note || '',
-        tree: x.tree
-      }));
-
-    const registered = publicCollections.map(meta => {
-      const localTree = privateTrees.find(x => x.id === meta.id);
-      return {
-        ...meta,
-        tree: localTree?.tree || null,
-        treeNote: localTree?.note || ''
-      };
-    });
-
-    return [framework, theoryFramework, artTheoryFramework, artFramework, ...registered, ...extraTrees];
   }
 
   function renderMindTree(tree, options = {}) {
@@ -1711,15 +1666,12 @@
       </div>`;
   }
 
-  function timelineView() {
+  function designMovementsView() {
     const data = PRIVATE_TIMELINE || {};
     const movements = data.movements || [];
     if (!movements.length) {
       return `
-        <div class="page-head">
-          <h1>设计运动时间线</h1>
-          <p>尚未注入结构化时间线数据。</p>
-        </div>
+        <section class="card"><h2>运动年表（私有）</h2><p>尚未注入私有结构化时间线数据。</p></section>
         <div class="notice">请先运行时间线导入脚本并重新构建私有 HTML。</div>`;
     }
 
@@ -1756,7 +1708,7 @@
 
     const position = year => Math.max(0, Math.min(100, ((year - startYear) / span) * 100));
     const ticks = [];
-    for (let year = Math.ceil(startYear / 20) * 20; year <= 2020; year += 20) {
+    for (let year = Math.ceil(startYear / 20) * 20; year <= Math.min(endYear, 2025); year += 20) {
       ticks.push(year);
     }
 
@@ -1767,10 +1719,10 @@
       </section>` : '';
 
     return `
-      <div class="page-head">
-        <h1>${esc(data.title || '设计运动时间线')}</h1>
+      <section class="card art-scale-intro">
+        <h2>运动年表（私有底稿）</h2>
         <p>${esc(data.summary || '')}</p>
-      </div>
+      </section>
 
       <section class="card tl-filters no-print">
         <div class="segmented">
@@ -1852,15 +1804,12 @@
     `;
   }
 
-  function artTimelineView() {
+  function artTimelineScaleView() {
     const data = ART_TIMELINE || {};
     const movements = [...(data.movements || [])].sort((a, b) => a.startYear - b.startYear || a.endYear - b.endYear);
     if (!movements.length) {
       return `
-        <div class="page-head">
-          <h1>艺术史时间线</h1>
-          <p>尚未配置结构化时间线数据。</p>
-        </div>`;
+        <section class="card"><h2>年代刻度</h2><p>尚未配置结构化时间线数据。</p></section>`;
     }
 
     const domain = data.domain || { startYear: -3500, endYear: 2025 };
@@ -1908,13 +1857,10 @@
       </section>` : '';
 
     return `
-      <div class="page-head">
-        <h1>${esc(data.title || '艺术史时间线')}</h1>
+      <section class="card art-scale-intro">
+        <h2>年代刻度 · ${esc(data.title || '中外艺术史')}</h2>
         <p>${esc(data.summary || '')}</p>
-        <div class="actions no-print">
-          <button class="btn" data-go="art">返回艺术史框架</button>
-        </div>
-      </div>
+      </section>
 
       <section class="card tl-filters no-print">
         <div class="segmented">
@@ -2003,6 +1949,49 @@
     `;
   }
 
+  function externalMindmapView() {
+    const rawTrees = PRIVATE_MINDMAP_TREES.trees || [];
+    const trees = rawTrees.filter(x => x.tree && ((x.tree.sections || []).length || (x.tree.groups || []).length));
+    const active = trees.find(x => x.id === state.mapCollection) || trees[0] || null;
+    const registered = D.mindmaps?.collections || [];
+    return `
+      <section class="card map-summary">
+        <div>
+          <span class="source-kind">私有外部资料</span>
+          <strong>${esc(active?.title || '外部考研资料结构化导图')}</strong>
+          <p>这里只放外部资料本身解析出的导图树，不再重复渲染概论、设计史、艺术史本体页的导图。</p>
+        </div>
+        <div class="map-count">${trees.length} 份可用结构化树</div>
+      </section>
+      ${trees.length > 1 ? `
+        <div class="segmented map-tabs no-print">
+          ${trees.map(x => `
+            <button type="button" class="${x.id === active?.id ? 'active' : ''}" data-map-collection="${esc(x.id)}">${esc(x.title || x.id)}</button>
+          `).join('')}
+        </div>` : ''}
+      ${active ? renderMindTree(active.tree, { compact: true }) : `
+        <section class="card">
+          <h2>尚无已完成结构化的外部导图树</h2>
+          <p>以下为已登记的外部导图资料，需完成结构化校对后才会在本页显示：</p>
+          <ul>${registered.map(c => `<li><strong>${esc(c.title)}</strong>（${esc(String(c.expectedPages || '—'))} 页）：${esc(c.sourceTitle || '')}</li>`).join('') || '<li>暂无登记资料</li>'}</ul>
+        </section>`}
+      ${registered.length && active ? `
+        <section class="card">
+          <h2>其余已登记但未结构化的外部资料</h2>
+          <p>仅保留来源索引，避免把未校对的扫描页当作已解析内容展示：</p>
+          <ul>${registered.filter(c => !trees.some(t => t.id === c.id)).map(c => `<li><strong>${esc(c.title)}</strong> · ${esc(String(c.expectedPages || '—'))} 页 · ${esc(c.sourceTitle || '')}</li>`).join('')}</ul>
+        </section>` : ''}`;
+  }
+
+  function examResourceButtons() {
+    if (!IS_PRIVATE_BUILD) return '';
+    return `
+      <div class="segmented">
+        <button type="button" data-exam-tab="maps">资料导图</button>
+        <button type="button" data-exam-tab="priority">章节题量</button>
+      </div>`;
+  }
+
   function mindmapChapterPriority(subject, limit = 5) {
     const counts = new Map();
     QUESTIONS.forEach(q => {
@@ -2047,44 +2036,6 @@
             </div>`).join('')}
         </div>
       </section>`;
-  }
-
-  function mapsView() {
-    const collections = mindmapCollections();
-    const available = collections.filter(x => x.tree);
-    if (!available.some(x => x.id === state.mapCollection)) {
-      state.mapCollection = available[0]?.id || '';
-    }
-    const active = available.find(x => x.id === state.mapCollection);
-    const treeCount = active?.tree?.sections?.reduce(
-      (sum, section) => sum + (section.groups?.length || 0), 0
-    ) || 0;
-
-    return `
-      <div class="page-head">
-        <h1>知识导图</h1>
-        <p>按学科主干、历史时期和中外线索生成可检索节点；未完成结构化校对的扫描资料不在本页占位。</p>
-      </div>
-      ${available.length ? `
-        <div class="segmented map-tabs no-print">
-          ${available.map(x => `
-            <button type="button" class="${x.id === active?.id ? 'active' : ''}" data-map-collection="${esc(x.id)}">
-              ${esc(x.title)}
-            </button>`).join('')}
-        </div>` : ''}
-      ${active ? `
-        <section class="card map-summary">
-          <div>
-            <span class="source-kind">${esc(active.medium || '结构化导图')}</span>
-            <strong>${esc(active.sourceTitle || active.title)}</strong>
-            <p>${esc(active.tree?.summary || active.treeNote || active.note || '')}</p>
-          </div>
-          <div class="map-count">${treeCount} 个分支卡片</div>
-        </section>
-        ${renderMindTree(active.tree, { compact: true })}
-      ` : '<div class="notice">暂无可直接展示的结构化导图。</div>'}
-
-      ${mindmapPriorityView()}`;
   }
 
   function sourcesView() {
@@ -2180,14 +2131,11 @@
     history: historyView,
     'world-board': worldBoardView,
     art: artView,
-    'art-timeline': artTimelineView,
     compare: compareView,
     atlas: atlasView,
     framework: frameworkView,
     theory: designTheoryView,
     'art-theory': artTheoryView,
-    timeline: timelineView,
-    maps: mapsView,
     exam: examView,
     sources: sourcesView
   };
@@ -2200,7 +2148,8 @@
 
   function updateChrome() {
     let activeNav = null;
-    const activeRoute = state.route === 'world-board' ? 'history' : state.route;
+    const activeRouteMap = { 'world-board': 'history', atlas: 'compare' };
+    const activeRoute = activeRouteMap[state.route] || state.route;
     document.querySelectorAll('.sidebar [data-route]').forEach(btn => {
       const active = btn.dataset.route === activeRoute;
       btn.classList.toggle('active', active);
@@ -2214,7 +2163,27 @@
     updateBackToTop();
   }
 
+  function canonicalRoute() {
+    let nextHash = `#/${state.route}`;
+    if (state.route === 'art-timeline') {
+      state.artFrameworkMode = 'scale';
+      state.route = 'art';
+      nextHash = '#/art';
+    } else if (state.route === 'timeline') {
+      state.subject = 'world';
+      state.frameworkMode = (PRIVATE_TIMELINE.movements || []).length ? 'movements' : 'styles';
+      state.route = 'framework';
+      nextHash = '#/framework';
+    } else if (state.route === 'maps') {
+      state.examTab = IS_PRIVATE_BUILD ? 'maps' : 'quiz';
+      state.route = 'exam';
+      nextHash = '#/exam';
+    }
+    if (location.hash !== nextHash) history.replaceState(null, '', nextHash);
+  }
+
   function render() {
+    canonicalRoute();
     if (!views[state.route]) state.route = 'home';
     $('#view').innerHTML = `<div class="page-stack" data-route="${esc(state.route)}">${views[state.route]()}</div>`;
     updateChrome();
@@ -2396,7 +2365,7 @@
     const frameworkModeBtn = event.target.closest('[data-framework-mode]');
     if (frameworkModeBtn) {
       state.frameworkMode = frameworkModeBtn.dataset.frameworkMode;
-      if (state.frameworkMode === 'styles') state.subject = 'world';
+      if (state.frameworkMode === 'styles' || state.frameworkMode === 'movements') state.subject = 'world';
       if (state.frameworkMode !== 'list') state.frameworkHighlightIndex = null;
       render();
       return;
@@ -2406,7 +2375,7 @@
     if (subjectBtn) {
       state.subject = subjectBtn.dataset.subject;
       state.frameworkHighlightIndex = null;
-      if (state.subject === 'china' && state.frameworkMode === 'styles') state.frameworkMode = 'panorama';
+      if (state.subject === 'china' && (state.frameworkMode === 'styles' || state.frameworkMode === 'movements')) state.frameworkMode = 'panorama';
       render();
       return;
     }
@@ -2453,6 +2422,13 @@
           document.querySelector('.ds-axis-board')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       }
+      return;
+    }
+
+    const examTabBtn = event.target.closest('[data-exam-tab]');
+    if (examTabBtn) {
+      state.examTab = examTabBtn.dataset.examTab;
+      render();
       return;
     }
 
@@ -2566,6 +2542,6 @@
 
   document.getElementById('app').innerHTML = shell();
   const initialRoute = location.hash.replace(/^#\//, '');
-  if (views[initialRoute]) state.route = initialRoute;
+  if (initialRoute) state.route = initialRoute;
   render();
 })();

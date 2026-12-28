@@ -1920,3 +1920,21 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .ds-driver-points{margin:0 0 10px;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.7;color:#2f3742}
 .ds-driver-caveat{margin:0;padding-top:8px;border-top:1px dashed #e2dccd;font-size:12px;line-height:1.65;color:#7a6b4d}
 @media print{.ds-driver-note{break-inside:avoid}}
+
+
+/* Home learning path cards (v0.9.16 IA) */
+.home-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.home-step{display:flex;gap:16px;align-items:flex-start;border-top:3px solid var(--ink)}
+.home-step-no{font-size:26px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.1;padding-top:2px}
+.home-step h2{margin:0 0 6px;font-size:17px}
+.home-step p{margin:0 0 12px;font-size:13px;line-height:1.65;color:#4b5563}
+.art-scale-intro{margin-bottom:14px;padding-bottom:14px}
+.art-scale-intro h2{margin:0 0 6px;font-size:16px}
+.art-scale-intro p{margin:0;font-size:13px;line-height:1.65;color:#4b5563}
+.fw-pano-rail-wrap{margin-top:18px}
+.fw-pano-rail-wrap .fw-section-title{margin-bottom:8px}
+.fw-pano-rail{flex-wrap:wrap}
+.fw-rail-btn{font:inherit;cursor:pointer;border-radius:6px;border:1px solid rgba(15,23,42,.12);background:#fff;text-align:left;color:inherit}
+.fw-rail-btn:hover{background:#f1f5f9;border-color:#94a3b8}
+.fw-focus-card .btn{margin-top:8px}
+@media(max-width:860px){.home-path-grid{grid-template-columns:1fr}}

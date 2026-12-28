@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -53,6 +54,15 @@ def validate_theory(module: dict, expected_id: str, label: str, min_groups: int,
 
 
 def validate(data: dict) -> None:
+    # Guard against template-interpolated helper calls whose definition was removed
+    app_js = (ROOT / "src" / "app.js").read_text(encoding="utf-8")
+    for fname in sorted(set(re.findall(r"\$\{\s*([a-zA-Z_]\w*)\s*\(", app_js))):
+        has_def = (
+            re.search(rf"\bfunction\s+{re.escape(fname)}\b", app_js)
+            or re.search(rf"\b(?:const|let|var)\s+{re.escape(fname)}\b", app_js)
+            or fname in {"String", "Number", "Math", "Object", "Array"}
+        )
+        require(bool(has_def), f"src/app.js template calls undefined helper: {fname}()")
     meta = data["meta"]
     history = data["worldHistory"]
     art = data["artHistory"]
