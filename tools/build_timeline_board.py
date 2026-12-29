@@ -62,8 +62,14 @@ def render_period(period: dict, index: int, total: int, source_title: str) -> st
         "并列出与设计史的连接。"
     )
 
+    has_lens = bool(lens_items)
+    lens_strip = (
+        f'<section class="lens-strip" aria-label="宏观解释视角（解释层 · 非年表结论）">{lens_items}</section>'
+        if lens_items else ""
+    )
+    page_class = "page has-lens" if has_lens else "page"
     return f"""
-  <section class="page" id="period-{esc(period.get('id'))}" aria-labelledby="title-{esc(period.get('id'))}">
+  <section class="{page_class}" id="period-{esc(period.get('id'))}" aria-labelledby="title-{esc(period.get('id'))}">
     <p class="sr-only">{description}</p>
     <header class="page-head">
       <div class="title-block">
@@ -92,9 +98,9 @@ def render_period(period: dict, index: int, total: int, source_title: str) -> st
       <article class="lane design-lane">
         <h3>设计史连接</h3>
         <ul>{design_items}</ul>
-        {lens_items}
       </article>
     </div>
+    {lens_strip}
 
     <footer class="page-foot">
       <span>资料结构：{source_title}；年代保留“约”“世纪”等原始口径。</span>
@@ -268,10 +274,16 @@ def build(data: dict) -> str:
       background: #F8FBFF; border-color: #D4DEF0;
     }}
     .design-lane li::before {{ background: var(--ink); }}
+    .lens-strip {{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }}
+    .page.has-lens .timeline, .page.has-lens .node {{ height: 232px; }}
+    .page.has-lens .timeline {{ --axis-y: 116px; }}
+    .lens-strip .lens-note strong {{ display: inline; margin: 0 0 0 8px; font-size: 12.5px; }}
+    .lens-strip .lens-note p {{ margin: 4px 0 3px; }}
     .lens-note {{
-      margin-top: 10px; padding: 9px 12px;
+      flex: 1 1 520px; min-width: 0;
+      margin-top: 0; padding: 9px 13px;
       background: #FFF8EC; border: 1px solid #EAD9B5;
-      border-radius: 4px; font-size: 12px; line-height: 1.48; color: #2B2B28;
+      border-radius: 4px; font-size: 12px; line-height: 1.45; color: #2B2B28;
     }}
     .lens-note strong {{ display: block; margin: 5px 0 3px; font-size: 12.5px; }}
     .lens-note p {{ margin: 0 0 4px; }}

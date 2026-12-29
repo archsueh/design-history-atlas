@@ -623,9 +623,9 @@
           <article class="wb-lane wb-design">
             <h3>设计史连接</h3>
             <ul>${(period.designContext || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>
-            ${renderLensCards(period.lensNotes, { compact: true, title: '宏观解释视角' })}
           </article>
         </div>
+        ${period.lensNotes?.length ? `<div class="wb-lens-strip">${renderLensCards(period.lensNotes, { compact: true, title: '宏观解释视角（解释层 · 非年表结论）' })}</div>` : ''}
 
         <footer class="wb-foot">
           <span>资料结构：${esc(sourceTitle)}；年代保留“约”“世纪”等原始口径。</span>
